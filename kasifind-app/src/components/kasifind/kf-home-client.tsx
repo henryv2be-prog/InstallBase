@@ -1,7 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+} from "react";
 import { ChevronDown, Loader2, Search, SlidersHorizontal, Store, X } from "lucide-react";
 import type { KfCategory, KfSearchResult } from "@/components/kasifind/types";
 import { categoryIconForSlug } from "@/components/kasifind/category-icons";
@@ -91,6 +99,16 @@ function ResultSkeletons() {
 
 type LandingVeilPhase = "pending" | "fading" | "off";
 
+function initialLandingVeilPhase(): LandingVeilPhase {
+  if (typeof window === "undefined") return "pending";
+  return shouldPlayHomeLandingVeil() ? "pending" : "off";
+}
+
+function initialHomeRevealed(): boolean {
+  if (typeof window === "undefined") return false;
+  return !shouldPlayHomeLandingVeil();
+}
+
 export function KfHomeClient({
   dbConfigured,
   initialBrowseResults = [],
@@ -160,17 +178,23 @@ export function KfHomeClient({
   });
   const [searchHasRun, setSearchHasRun] = useState(hasInitialBrowse);
   const skipSeededBrowseFetchRef = useRef(hasInitialBrowse);
-  const [landingVeil, setLandingVeil] = useState<LandingVeilPhase>("off");
+  const [landingVeil, setLandingVeil] = useState<LandingVeilPhase>(initialLandingVeilPhase);
+  const [homeRevealed, setHomeRevealed] = useState(initialHomeRevealed);
 
   useLayoutEffect(() => {
-    if (!shouldPlayHomeLandingVeil()) return;
-    setLandingVeil("pending");
+    if (!shouldPlayHomeLandingVeil()) {
+      setLandingVeil("off");
+      setHomeRevealed(true);
+      return;
+    }
+    if (landingVeil === "off") setLandingVeil("pending");
   }, []);
 
   useLayoutEffect(() => {
     if (landingVeil !== "pending") return;
     const paintHold = window.setTimeout(() => {
       markHomeLandingVeilPlayed();
+      setHomeRevealed(true);
       setLandingVeil("fading");
     }, HOME_LANDING_VEIL_PAINT_HOLD_MS);
     return () => window.clearTimeout(paintHold);
@@ -567,12 +591,17 @@ export function KfHomeClient({
   }
 
   return (
-    <div className="kf-home-landing pb-2">
+    <div className={`kf-home-landing pb-2${homeRevealed ? " kf-home-landing--revealed" : ""}`}>
       {landingVeil !== "off" ? (
         <div
           className={`kf-home-landing-veil kf-category-flash--page-veil${
             landingVeil === "fading" ? " kf-home-landing-veil--reveal" : ""
           }`}
+          style={
+            landingVeil === "fading"
+              ? ({ "--kf-home-landing-fade-ms": `${HOME_LANDING_FADE_MS}ms` } as CSSProperties)
+              : undefined
+          }
           aria-hidden
           role="presentation"
         />
