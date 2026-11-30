@@ -281,7 +281,7 @@
 }
 
 .kf-home-landing-veil--reveal {
-  animation: kf-home-landing-veil-reveal 1400ms ease-in-out forwards;
+  animation: kf-home-landing-veil-reveal var(--kf-home-landing-fade-ms, 1400ms) ease-in-out forwards;
 }
 
 @keyframes kf-home-landing-veil-reveal {
@@ -518,6 +518,16 @@
   display: flex;
   flex-direction: column;
   gap: var(--kf-space-3);
+}
+
+/* Hold entrance animations until the session landing veil lifts — avoids a flash then fade. */
+.kf-home-landing:not(.kf-home-landing--revealed) .kf-animate-in {
+  animation: none;
+  opacity: 0;
+}
+
+.kf-home-landing.kf-home-landing--revealed .kf-animate-in {
+  animation: kf-fade-up var(--kf-duration-slow) var(--kf-ease) both;
 }
 
 .kf-home-search-stack {
