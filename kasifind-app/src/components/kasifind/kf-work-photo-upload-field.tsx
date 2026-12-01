@@ -28,6 +28,9 @@ type Props = {
   adminEditListingId?: string;
   addListingPhoto: (formData: FormData) => Promise<AddPhotoResult>;
   onPhotoAttached: () => void;
+  /** Wizard photos step: full-width tap target and shorter copy on mobile. */
+  variant?: "default" | "wizard";
+  className?: string;
 };
 
 function shortFileName(name: string): string {
@@ -42,6 +45,8 @@ export function KfWorkPhotoUploadField({
   adminEditListingId,
   addListingPhoto,
   onPhotoAttached,
+  variant = "default",
+  className,
 }: Props) {
   const toast = useKfToast();
   const [jobs, setJobs] = useState<WorkPhotoUploadJob[]>([]);
@@ -159,8 +164,19 @@ export function KfWorkPhotoUploadField({
 
   const hasFinished = jobs.some((j) => j.phase === "done" || j.phase === "error");
 
+  const idleLabel =
+    variant === "wizard"
+      ? activeCount > 0
+        ? "Add more work photos"
+        : "Add work photos from your gallery"
+      : activeCount > 0
+        ? "Add more photos"
+        : "Tap to add photos (select several at once)";
+
   return (
-    <div className="kf-work-photo-upload">
+    <div
+      className={`kf-work-photo-upload${variant === "wizard" ? " kf-work-photo-upload--wizard" : ""}${className ? ` ${className}` : ""}`}
+    >
       <label className="relative mt-2 block">
         <span className="kf-file-input">
           <input
@@ -173,11 +189,7 @@ export function KfWorkPhotoUploadField({
               e.target.value = "";
             }}
           />
-          {atPhotoLimit
-            ? "Maximum work photos reached"
-            : activeCount > 0
-              ? "Add more photos"
-              : "Tap to add photos (select several at once)"}
+          {atPhotoLimit ? "Maximum work photos reached" : idleLabel}
         </span>
       </label>
 
