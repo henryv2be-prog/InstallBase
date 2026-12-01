@@ -13,13 +13,11 @@ import { useKfToast } from "@/components/kasifind/kf-toast";
 export function KfGuestListingRegisterPanel({
   formRef,
   pendingPhotos,
-  publishIntent,
   onCancel,
   onComplete,
 }: {
   formRef: React.RefObject<HTMLFormElement | null>;
   pendingPhotos?: GuestPendingPhotos;
-  publishIntent: boolean;
   onCancel: () => void;
   onComplete: (result: { listingId: string; published: boolean }) => void;
 }) {
@@ -30,10 +28,7 @@ export function KfGuestListingRegisterPanel({
     <div className="kf-card space-y-4 p-5">
       <div className="flex items-start gap-2 text-sm text-[var(--kf-muted)]">
         <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[var(--kf-forest)]" aria-hidden />
-        <p>
-          Create a free account to {publishIntent ? "publish your listing" : "save your draft"} — one
-          listing per email.
-        </p>
+        <p>Create a free account to publish your listing — one listing per email.</p>
       </div>
       <div>
         <label className="kf-label" htmlFor="kf-guest-name">
@@ -78,55 +73,53 @@ export function KfGuestListingRegisterPanel({
           disabled={pending}
           className="kf-btn kf-btn-primary flex-1"
           onClick={() => {
-          const form = formRef.current;
-          if (!form) return;
-          for (let step = 0; step <= 2; step += 1) {
-            const panel = form.querySelector(`[data-wizard-step="${step}"]`);
-            if (!panel) continue;
-            const fields = panel.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>(
-              "input:not([type=hidden]):not([type=file]), textarea"
-            );
-            for (const field of fields) {
-              if (!field.checkValidity()) {
-                field.reportValidity();
-                return;
+            const form = formRef.current;
+            if (!form) return;
+            for (let step = 0; step <= 2; step += 1) {
+              const panel = form.querySelector(`[data-wizard-step="${step}"]`);
+              if (!panel) continue;
+              const fields = panel.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>(
+                "input:not([type=hidden]):not([type=file]), textarea"
+              );
+              for (const field of fields) {
+                if (!field.checkValidity()) {
+                  field.reportValidity();
+                  return;
+                }
               }
             }
-          }
-          const guestName = (document.getElementById("kf-guest-name") as HTMLInputElement | null)?.value ?? "";
-          const guestEmail = (document.getElementById("kf-guest-email") as HTMLInputElement | null)?.value?.trim();
-          const guestPassword = (document.getElementById("kf-guest-password") as HTMLInputElement | null)?.value;
-          if (!guestEmail || !guestPassword) {
-            toast.error("Enter your email and password to continue.");
-            return;
-          }
+            const guestName = (document.getElementById("kf-guest-name") as HTMLInputElement | null)?.value ?? "";
+            const guestEmail = (document.getElementById("kf-guest-email") as HTMLInputElement | null)?.value?.trim();
+            const guestPassword = (document.getElementById("kf-guest-password") as HTMLInputElement | null)?.value;
+            if (!guestEmail || !guestPassword) {
+              toast.error("Enter your email and password to continue.");
+              return;
+            }
 
-          startTransition(async () => {
-            const formData = new FormData(form);
-            formData.set("publish", "false");
-            formData.set("guestName", guestName);
-            formData.set("guestEmail", guestEmail);
-            formData.set("guestPassword", guestPassword);
-            const result = await kfRegisterProviderWithListing(formData);
-            if ("error" in result && result.error) {
-              toast.error(result.error);
-              return;
-            }
-            const listingId =
-              "listingId" in result && typeof result.listingId === "string" ? result.listingId : null;
-            if (!listingId) {
-              toast.error("Could not create your listing — try again.");
-              return;
-            }
-            if (pendingPhotos) {
-              const attach = await attachGuestPendingPhotos(pendingPhotos);
-              if (attach.error) {
-                toast.error(attach.error);
+            startTransition(async () => {
+              const formData = new FormData(form);
+              formData.set("publish", "false");
+              formData.set("guestName", guestName);
+              formData.set("guestEmail", guestEmail);
+              formData.set("guestPassword", guestPassword);
+              const result = await kfRegisterProviderWithListing(formData);
+              if ("error" in result && result.error) {
+                toast.error(result.error);
                 return;
               }
-            }
-            let published = false;
-            if (publishIntent) {
+              const listingId =
+                "listingId" in result && typeof result.listingId === "string" ? result.listingId : null;
+              if (!listingId) {
+                toast.error("Could not create your listing — try again.");
+                return;
+              }
+              if (pendingPhotos) {
+                const attach = await attachGuestPendingPhotos(pendingPhotos);
+                if (attach.error) {
+                  toast.error(attach.error);
+                  return;
+                }
+              }
               const publishForm = new FormData(form);
               publishForm.set("publish", "true");
               const upsert = await kfUpsertListing(publishForm);
@@ -134,24 +127,20 @@ export function KfGuestListingRegisterPanel({
                 toast.error(upsert.error);
                 return;
               }
-              published = true;
-            }
-            clearGuestListingDraft();
-            onComplete({ listingId, published });
-          });
-        }}
-      >
-        {pending ? (
-          <>
-            <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
-            {publishIntent ? "Publishing…" : "Saving…"}
-          </>
-        ) : publishIntent ? (
-          "Create account & publish"
-        ) : (
-          "Create account & save draft"
-        )}
-      </button>
+              clearGuestListingDraft();
+              onComplete({ listingId, published: true });
+            });
+          }}
+        >
+          {pending ? (
+            <>
+              <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
+              Publishing…
+            </>
+          ) : (
+            "Create account & publish"
+          )}
+        </button>
       </div>
     </div>
   );

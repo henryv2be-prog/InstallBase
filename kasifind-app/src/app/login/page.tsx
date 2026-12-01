@@ -33,7 +33,7 @@ export default async function KfLoginPage({ searchParams }: Props) {
         <ul>
           <li>Free listing — reach customers in your area</li>
           <li>WhatsApp and call buttons on your profile</li>
-          <li>Save drafts and publish when you are ready</li>
+          <li>Publish your listing when you are ready</li>
         </ul>
       </div>
       <p className="text-center text-sm">
