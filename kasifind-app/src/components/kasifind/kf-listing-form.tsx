@@ -402,7 +402,7 @@ export function KfListingForm({
     }
 
     if (formData.get("locationConfirmed") !== "true") {
-      toast.error("Set your location on the Location step before saving.");
+      toast.error("Set your area on the map before saving.");
       goToStep(1);
       return;
     }
@@ -532,18 +532,14 @@ export function KfListingForm({
           className={stepPanelClass(activeStep === 1)}
           hidden={stepIsHidden(1)}
         >
-          <h2 className="kf-location-step-title">Area you serve</h2>
-          <p className="kf-wizard-step-lead kf-wizard-step-lead--compact">
-            Name your area, choose how much to show on the map, then confirm the pin.
-          </p>
           <div className="kf-wizard-fields kf-listing-flow-stack kf-listing-flow-stack--map">
             <label className="kf-label">
-              Area name (shown on your listing)
+              Area
               <input
                 name="locationLabel"
                 required
                 defaultValue={listing?.locationLabel ?? ""}
-                placeholder="e.g. Soweto, Alexandra, Sandton"
+                placeholder="e.g. Soweto"
                 className="kf-input kf-input-compact mt-1"
               />
             </label>

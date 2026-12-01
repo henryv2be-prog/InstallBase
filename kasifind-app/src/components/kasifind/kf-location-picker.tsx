@@ -1,7 +1,7 @@
 "use client";
 
-import { useCallback, useState } from "react";
-import { Loader2, MapPin, Navigation, Shield } from "lucide-react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { Loader2 } from "lucide-react";
 import { KfLocationMap } from "@/components/kasifind/kf-location-map";
 import { APPROXIMATE_MAP_RADIUS_M } from "@/lib/kasifind/location-display";
 import {
@@ -28,6 +28,8 @@ export function KfLocationPicker({
   mapInteractive = true,
 }: Props) {
   const toast = useKfToast();
+  const gpsAutoStartedRef = useRef(false);
+
   const hasSavedPin =
     initialLatitude !== null &&
     initialLongitude !== null &&
@@ -39,7 +41,6 @@ export function KfLocationPicker({
   const [longitude, setLongitude] = useState(initialLongitude ?? SA_MAP_DEFAULT_VIEW.longitude);
   const [hideExactLocation, setHideExactLocation] = useState(initialHideExactLocation);
   const [locating, setLocating] = useState(false);
-  const [privacyChosen, setPrivacyChosen] = useState(hasSavedPin);
 
   const approximate = hideExactLocation;
 
@@ -55,26 +56,23 @@ export function KfLocationPicker({
     setLocating(false);
     if (position.ok === true) {
       applyPosition(position.latitude, position.longitude);
-      return;
+      return true;
     }
     toast.error(publishLocationErrorMessage(position.reason));
+    return false;
   }, [applyPosition, toast]);
 
-  const chooseApproximate = () => {
-    setHideExactLocation(true);
-    setPrivacyChosen(true);
-  };
+  useEffect(() => {
+    if (pinPlaced || gpsAutoStartedRef.current) return;
+    gpsAutoStartedRef.current = true;
+    void useMyLocation();
+  }, [pinPlaced, useMyLocation]);
 
-  const chooseExact = () => {
-    setHideExactLocation(false);
-    setPrivacyChosen(true);
-    if (!pinPlaced && !locating) {
+  const setVisibility = (nextApproximate: boolean) => {
+    setHideExactLocation(nextApproximate);
+    if (!nextApproximate && !pinPlaced && !locating) {
       void useMyLocation();
     }
-  };
-
-  const reopenPrivacyChoice = () => {
-    setPrivacyChosen(false);
   };
 
   return (
@@ -84,106 +82,65 @@ export function KfLocationPicker({
       <input type="hidden" name="locationConfirmed" value={pinPlaced ? "true" : "false"} readOnly />
       <input type="hidden" name="hideExactLocation" value={hideExactLocation ? "true" : "false"} />
 
-      {!privacyChosen ? (
-        <fieldset className="kf-location-privacy m-0 min-w-0 border-none p-0">
-          <legend className="kf-label mb-2 block w-full">
-            Share your exact location, or only an approximate area?
-          </legend>
-          <div className="kf-location-privacy-options">
-            <button
-              type="button"
-              className="kf-location-privacy-option"
-              onClick={chooseApproximate}
-            >
-              <Shield className="h-5 w-5 shrink-0 text-[var(--kf-forest)]" aria-hidden />
-              <span className="min-w-0 text-left">
-                <span className="block text-sm font-semibold text-[var(--kf-charcoal)]">
-                  Approximate area
-                </span>
-                <span className="mt-0.5 block text-xs leading-snug text-[var(--kf-muted)]">
-                  Customers see a ~1&nbsp;km circle — your street stays private.
-                </span>
-              </span>
-            </button>
-            <button
-              type="button"
-              className="kf-location-privacy-option"
-              onClick={chooseExact}
-            >
-              <MapPin className="h-5 w-5 shrink-0 text-[var(--kf-forest)]" aria-hidden />
-              <span className="min-w-0 text-left">
-                <span className="block text-sm font-semibold text-[var(--kf-charcoal)]">
-                  Exact location
-                </span>
-                <span className="mt-0.5 block text-xs leading-snug text-[var(--kf-muted)]">
-                  Pin your shop or workplace — we can use GPS to place it.
-                </span>
-              </span>
-            </button>
-          </div>
-        </fieldset>
+      <div className="kf-location-visibility" role="radiogroup" aria-label="Map visibility">
+        <label
+          className={`kf-location-visibility-btn${hideExactLocation ? " kf-location-visibility-btn--active" : ""}`}
+        >
+          <input
+            type="radio"
+            name="locationVisibilityChoice"
+            className="sr-only"
+            checked={hideExactLocation}
+            onChange={() => setVisibility(true)}
+          />
+          Approximate
+        </label>
+        <label
+          className={`kf-location-visibility-btn${!hideExactLocation ? " kf-location-visibility-btn--active" : ""}`}
+        >
+          <input
+            type="radio"
+            name="locationVisibilityChoice"
+            className="sr-only"
+            checked={!hideExactLocation}
+            onChange={() => setVisibility(false)}
+          />
+          Exact
+        </label>
+      </div>
+
+      {showMap ? (
+        <div className="kf-location-map-preview">
+          {locating ? (
+            <p className="kf-location-map-preview-status" role="status">
+              <Loader2 className="inline h-3.5 w-3.5 animate-spin" aria-hidden /> Locating…
+            </p>
+          ) : null}
+          <KfLocationMap
+            latitude={latitude}
+            longitude={longitude}
+            pinPlaced={pinPlaced}
+            approximate={approximate}
+            radiusMeters={approximate && pinPlaced ? APPROXIMATE_MAP_RADIUS_M : null}
+            interactive={mapInteractive}
+            onLocationChange={applyPosition}
+          />
+        </div>
       ) : (
-        <>
-          <div className="kf-location-privacy-summary">
-            <p className="m-0 text-sm text-[var(--kf-charcoal)]">
-              Showing{" "}
-              <strong>{hideExactLocation ? "approximate area" : "exact pin"}</strong> on your
-              listing map.
-            </p>
-            <button type="button" className="kf-link text-xs font-semibold" onClick={reopenPrivacyChoice}>
-              Change
-            </button>
-          </div>
-
-          {showMap ? (
-            <KfLocationMap
-              latitude={latitude}
-              longitude={longitude}
-              pinPlaced={pinPlaced}
-              approximate={approximate}
-              radiusMeters={approximate && pinPlaced ? APPROXIMATE_MAP_RADIUS_M : null}
-              interactive={mapInteractive}
-              onLocationChange={applyPosition}
-            />
-          ) : (
-            <p className="kf-help m-0 rounded-lg border border-dashed border-[var(--kf-border)] bg-[var(--kf-ivory)] px-3 py-2 text-center text-xs">
-              Map hidden on small screens so you can scroll. Use <strong>My location</strong> or edit
-              on desktop to move the pin.
-            </p>
-          )}
-
-          <button
-            type="button"
-            className="kf-btn kf-btn-outline w-full min-h-[2.75rem] text-sm"
-            disabled={locating}
-            onClick={() => void useMyLocation()}
-          >
-            {locating ? (
-              <>
-                <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
-                Getting GPS…
-              </>
-            ) : (
-              <>
-                <Navigation className="h-4 w-4" aria-hidden />
-                Use my location
-              </>
-            )}
-          </button>
-
-          {!pinPlaced ? (
-            <p className="kf-help m-0 text-center" role="status">
-              {hideExactLocation
-                ? "Tap the map or use My location to confirm your area."
-                : "Allow GPS or tap the map to place your pin."}
-            </p>
-          ) : (
-            <p className="kf-help m-0 text-center text-[var(--kf-forest)]" role="status">
-              Location set — drag the pin if you need to adjust it.
-            </p>
-          )}
-        </>
+        <p className="kf-help m-0 rounded-lg border border-dashed border-[var(--kf-border)] bg-[var(--kf-ivory)] px-3 py-2 text-center text-xs">
+          Map hidden on small screens in admin — open on desktop to adjust the pin.
+        </p>
       )}
+
+      {!pinPlaced && !locating ? (
+        <p className="kf-help m-0 text-center" role="status">
+          Tap the map if GPS did not place your pin.
+        </p>
+      ) : pinPlaced ? (
+        <p className="kf-help m-0 text-center text-[var(--kf-muted)]" role="status">
+          This is what customers will see — drag the pin to adjust.
+        </p>
+      ) : null}
     </div>
   );
 }
