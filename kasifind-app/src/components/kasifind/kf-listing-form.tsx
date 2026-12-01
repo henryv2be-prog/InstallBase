@@ -32,6 +32,7 @@ import { KfWorkPhotoGallery } from "@/components/kasifind/kf-work-photo-gallery"
 import { KfEmptyState } from "@/components/kasifind/kf-empty-state";
 import { KfProfilePhotoField } from "@/components/kasifind/kf-profile-photo-field";
 import { KfWorkPhotoUploadField } from "@/components/kasifind/kf-work-photo-upload-field";
+import { KfWizardPhotosProgress } from "@/components/kasifind/kf-wizard-photos-progress";
 import {
   KfFormStepper,
   LISTING_FORM_STEPS,
@@ -629,12 +630,13 @@ export function KfListingForm({
         <section
           id="kf-step-photos"
           data-wizard-step="3"
-          className={stepPanelClass(activeStep === 3)}
+          className={`${stepPanelClass(activeStep === 3)} kf-wizard-photos-step`}
           hidden={stepIsHidden(3)}
         >
-          <p className="kf-wizard-step-lead">
+          <p className="kf-wizard-step-lead kf-wizard-step-lead--photos">
             Add your logo or profile photo and photos of your work — customers choose with their eyes.
           </p>
+          <KfWizardPhotosProgress workCount={photoCount} hasProfile={hasProfilePhoto} />
           <p className="kf-wizard-photos-nudge" role="note">
             Listings with <strong>4+ photos</strong> of real work get significantly more enquiries.
           </p>
@@ -644,15 +646,37 @@ export function KfListingForm({
             <>
           {listing?.listingId ? (
             <>
-              <div className="kf-profile-photo-field--flow mb-2">
-                <KfProfilePhotoField
-                  listingId={listing.listingId}
-                  profileImageUrl={listing.profileImageUrl ?? null}
-                  disabled={formBusy}
-                  wizardFormRef={formRef}
-                  assistanceRequestId={adminAssist?.assistanceRequestId}
-                  adminEditListingId={adminEdit?.listingId}
-                />
+              <div className="kf-wizard-photos-card">
+                <div className="kf-wizard-photos-card-section kf-wizard-photos-card-section--profile">
+                  <div className="kf-profile-photo-field--flow">
+                    <KfProfilePhotoField
+                      listingId={listing.listingId}
+                      profileImageUrl={listing.profileImageUrl ?? null}
+                      disabled={formBusy}
+                      wizardFormRef={formRef}
+                      assistanceRequestId={adminAssist?.assistanceRequestId}
+                      adminEditListingId={adminEdit?.listingId}
+                    />
+                  </div>
+                </div>
+                {photoCount === 0 ? (
+                  <div className="kf-wizard-photos-card-section kf-wizard-photos-card-section--work">
+                    <p className="kf-wizard-photos-work-title">Photos of your work</p>
+                    <p className="kf-wizard-photos-work-hint">
+                      Pick several at once from your phone — finished jobs, team on site, or before &amp; after.
+                    </p>
+                    <KfWorkPhotoUploadField
+                      variant="wizard"
+                      className="kf-wizard-work-upload-cta"
+                      existingPhotoCount={photoCount}
+                      disabled={formBusy}
+                      assistanceRequestId={adminAssist?.assistanceRequestId}
+                      adminEditListingId={adminEdit?.listingId}
+                      addListingPhoto={addListingPhoto}
+                      onPhotoAttached={() => router.refresh()}
+                    />
+                  </div>
+                ) : null}
               </div>
               {photoCount > 0 ? (
                 <>
@@ -708,14 +732,17 @@ export function KfListingForm({
                 />
                 </>
               ) : null}
-              <KfWorkPhotoUploadField
-                existingPhotoCount={photoCount}
-                disabled={pending}
-                assistanceRequestId={adminAssist?.assistanceRequestId}
-                adminEditListingId={adminEdit?.listingId}
-                addListingPhoto={addListingPhoto}
-                onPhotoAttached={() => router.refresh()}
-              />
+              {photoCount > 0 ? (
+                <KfWorkPhotoUploadField
+                  variant="wizard"
+                  existingPhotoCount={photoCount}
+                  disabled={formBusy}
+                  assistanceRequestId={adminAssist?.assistanceRequestId}
+                  adminEditListingId={adminEdit?.listingId}
+                  addListingPhoto={addListingPhoto}
+                  onPhotoAttached={() => router.refresh()}
+                />
+              ) : null}
             </>
           ) : (
             <KfEmptyState

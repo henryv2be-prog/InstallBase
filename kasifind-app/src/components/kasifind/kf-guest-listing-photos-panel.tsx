@@ -87,10 +87,9 @@ export function KfGuestListingPhotosPanel({
       <p className="text-xs leading-snug text-[var(--kf-muted)]">
         Photos are saved when you create your free account on the last step.
       </p>
-      <p className="kf-wizard-photos-nudge" role="note">
-        Listings with <strong>4+ photos</strong> of real work get significantly more enquiries.
-      </p>
 
+      <div className="kf-wizard-photos-card">
+        <div className="kf-wizard-photos-card-section kf-wizard-photos-card-section--profile">
       <div className="kf-profile-photo-field--flow">
       <div className="kf-profile-photo-field">
         <div className="kf-profile-photo-preview">
@@ -123,21 +122,51 @@ export function KfGuestListingPhotosPanel({
           <p className="text-xs leading-relaxed text-[var(--kf-muted)]">
             Shown at the top of your listing — your logo, storefront, or a clear photo of you at work.
           </p>
-          <label htmlFor={profileInputId} className="kf-btn kf-btn-outline mt-3 inline-flex cursor-pointer">
-            {pending.profileFile ? "Change logo or profile photo" : "Add logo or profile photo"}
+          <label htmlFor={profileInputId} className="relative mt-3 block">
+            <span className="kf-file-input">
+              <input
+                id={profileInputId}
+                type="file"
+                accept="image/*"
+                onChange={(e) => {
+                  onProfilePick(e.target.files?.[0]);
+                  e.target.value = "";
+                }}
+              />
+              {pending.profileFile ? "Replace logo or profile photo" : "Add logo or profile photo"}
+            </span>
           </label>
-          <input
-            id={profileInputId}
-            type="file"
-            accept="image/*"
-            className="sr-only"
-            onChange={(e) => {
-              onProfilePick(e.target.files?.[0]);
-              e.target.value = "";
-            }}
-          />
         </div>
       </div>
+      </div>
+        </div>
+
+        {workCount === 0 ? (
+          <div className="kf-wizard-photos-card-section kf-wizard-photos-card-section--work">
+            <p className="kf-wizard-photos-work-title">Photos of your work</p>
+            <p className="kf-wizard-photos-work-hint">
+              Pick several at once from your phone — finished jobs, team on site, or before &amp; after.
+            </p>
+            <div className="kf-work-photo-upload kf-work-photo-upload--wizard kf-wizard-work-upload-cta">
+              <label htmlFor={workInputId} className="relative mt-0 block">
+                <span className="kf-file-input">
+                  <input
+                    id={workInputId}
+                    type="file"
+                    accept="image/*"
+                    multiple
+                    disabled={atWorkLimit}
+                    onChange={(e) => {
+                      onWorkPick(e.target.files);
+                      e.target.value = "";
+                    }}
+                  />
+                  {atWorkLimit ? "Maximum work photos reached" : "Add work photos from your gallery"}
+                </span>
+              </label>
+            </div>
+          </div>
+        ) : null}
       </div>
 
       {workCount > 0 ? (
@@ -192,26 +221,26 @@ export function KfGuestListingPhotosPanel({
         </>
       ) : null}
 
-      <div className="kf-work-photo-upload">
-        <label htmlFor={workInputId} className="relative mt-2 block">
-          <span className="kf-file-input">
-            <input
-              id={workInputId}
-              type="file"
-              accept="image/*"
-              multiple
-              disabled={atWorkLimit}
-              onChange={(e) => {
-                onWorkPick(e.target.files);
-                e.target.value = "";
-              }}
-            />
-            {atWorkLimit
-              ? "Maximum work photos reached"
-              : "Tap to add photos (select several at once)"}
-          </span>
-        </label>
-      </div>
+      {workCount > 0 ? (
+        <div className="kf-work-photo-upload kf-work-photo-upload--wizard">
+          <label htmlFor={`${workInputId}-more`} className="relative mt-2 block">
+            <span className="kf-file-input">
+              <input
+                id={`${workInputId}-more`}
+                type="file"
+                accept="image/*"
+                multiple
+                disabled={atWorkLimit}
+                onChange={(e) => {
+                  onWorkPick(e.target.files);
+                  e.target.value = "";
+                }}
+              />
+              {atWorkLimit ? "Maximum work photos reached" : "Add more work photos"}
+            </span>
+          </label>
+        </div>
+      ) : null}
     </div>
   );
 }
