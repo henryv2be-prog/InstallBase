@@ -27,7 +27,7 @@ import {
   publishLocationErrorMessage,
   requestCurrentPositionForPublish,
 } from "@/lib/kasifind/request-current-position";
-import { KfLocationPicker } from "@/components/kasifind/kf-location-picker";
+import { KfWizardLocationStep } from "@/components/kasifind/kf-wizard-location-step";
 import { KfWorkPhotoGallery } from "@/components/kasifind/kf-work-photo-gallery";
 import { KfEmptyState } from "@/components/kasifind/kf-empty-state";
 import { KfProfilePhotoField } from "@/components/kasifind/kf-profile-photo-field";
@@ -552,28 +552,14 @@ export function KfListingForm({
           className={stepPanelClass(activeStep === 1)}
           hidden={stepIsHidden(1)}
         >
-          <div className="kf-wizard-fields kf-listing-flow-stack kf-listing-flow-stack--map">
-            <label className="kf-label">
-              Area
-              <input
-                name="locationLabel"
-                required
-                defaultValue={listing?.locationLabel ?? ""}
-                placeholder="e.g. Soweto"
-                className="kf-input kf-input-compact mt-1"
-              />
-            </label>
-            <div className="kf-location-map--flow">
-              <KfLocationPicker
-                key={`${listing?.latitude ?? "new"}-${listing?.longitude ?? "new"}-${listing?.hideExactLocation ?? true}`}
-                initialLatitude={listing?.latitude ?? null}
-                initialLongitude={listing?.longitude ?? null}
-                initialHideExactLocation={listing?.hideExactLocation ?? true}
-                showMap={!adminMobileUnfold}
-                mapInteractive={!adminMobileUnfold}
-              />
-            </div>
-          </div>
+          <KfWizardLocationStep
+            defaultLocationLabel={listing?.locationLabel ?? ""}
+            initialLatitude={listing?.latitude ?? null}
+            initialLongitude={listing?.longitude ?? null}
+            initialHideExactLocation={listing?.hideExactLocation ?? true}
+            showMap={!adminMobileUnfold}
+            mapInteractive={!adminMobileUnfold}
+          />
         </section>
 
         <section

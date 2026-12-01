@@ -6767,6 +6767,55 @@ body.kf-listing-flow-active .kf-classic-wizard-body {
   color: var(--kf-muted);
 }
 
+.kf-wizard-area-field {
+  padding: 0.65rem 0.75rem;
+  background: var(--kf-surface);
+  border: 1px solid color-mix(in srgb, var(--kf-forest) 22%, var(--kf-border));
+  border-radius: var(--kf-radius-lg);
+  box-shadow: var(--kf-shadow-sm);
+}
+
+.kf-wizard-area-label {
+  margin-bottom: 0.15rem;
+  font-size: var(--kf-text-sm);
+  font-weight: 700;
+  color: var(--kf-charcoal);
+}
+
+.kf-wizard-area-lead {
+  margin: 0 0 0.5rem;
+  font-size: var(--kf-text-xs);
+  line-height: 1.4;
+  color: var(--kf-muted);
+}
+
+.kf-wizard-area-input {
+  font-size: var(--kf-text-base);
+  font-weight: 600;
+  border-color: color-mix(in srgb, var(--kf-forest) 30%, var(--kf-border));
+  background: var(--kf-ivory);
+}
+
+.kf-wizard-area-suggest-status,
+.kf-wizard-area-suggest {
+  margin: 0.45rem 0 0;
+  font-size: var(--kf-text-xs);
+  color: var(--kf-muted);
+}
+
+.kf-wizard-area-suggest-btn {
+  padding: 0;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: 700;
+  color: var(--kf-forest);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
 .kf-wizard-fields {
   display: flex;
   flex-direction: column;
