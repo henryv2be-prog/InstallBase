@@ -90,11 +90,7 @@ export function KfListingPublicContent({
     alt: `Work sample ${i + 1} from ${displayName}`,
   }));
 
-  const rootClass = embedded
-    ? showPersistentContactBar
-      ? "kf-wizard-listing-preview kf-listing-page-public--sticky-contact"
-      : "kf-wizard-listing-preview"
-    : undefined;
+  const rootClass = embedded ? "kf-wizard-listing-preview" : undefined;
 
   return (
     <div className={rootClass}>
