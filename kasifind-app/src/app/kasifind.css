@@ -6018,8 +6018,8 @@ body.kf-listing-flow-active
   border-radius: var(--kf-radius-lg);
   cursor: pointer;
   transition:
-    border-color var(--kf-duration-fast) var(--kf-ease),
-    box-shadow var(--kf-duration-fast) var(--kf-ease);
+    border-color var(--kf-duration) var(--kf-ease),
+    box-shadow var(--kf-duration) var(--kf-ease);
 }
 
 .kf-location-privacy-option:hover {
