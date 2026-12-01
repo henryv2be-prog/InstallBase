@@ -702,12 +702,10 @@ export function KfListingForm({
           className={stepPanelClass(activeStep === LAST_STEP)}
           hidden={stepIsHidden(LAST_STEP)}
         >
-          <p className="kf-wizard-step-lead">
-            This is how customers will see your listing. Go back to change anything, or publish for review.
-          </p>
           <KfListingWizardPreview
             formRef={formRef}
             categories={categories}
+            listingId={listing?.listingId ?? null}
             listingWorkPhotoUrls={listing?.photos.map((p) => p.url) ?? []}
             profileImageUrl={listing?.profileImageUrl ?? null}
             guestPendingPhotos={guestMode ? guestPendingPhotos : undefined}

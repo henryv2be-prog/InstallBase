@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { headers } from "next/headers";
 import { notFound } from "next/navigation";
-import { ArrowLeft, Building2, MapPin, ShieldCheck, Sparkles } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { isKasiFindDbConfigured } from "@/lib/kasifind/prisma";
 import { resolveProviderListingPage } from "@/lib/kasifind/listing-public";
 import { getKasiFindSessionUser } from "@/lib/kasifind/session";
@@ -15,14 +15,10 @@ import {
 } from "@/lib/kasifind/seo-canonical";
 import { publicListingShowsContactBar } from "@/lib/kasifind/listing-contact-links";
 import { buildWhatsAppUrl, defaultEnquiryMessage } from "@/lib/kasifind/whatsapp";
-import { KfListingProfileHero } from "@/components/kasifind/kf-listing-profile-hero";
-import { KfListingNoPhotoPlaceholder } from "@/components/kasifind/kf-listing-no-photo-placeholder";
-import { KfListingDetailTabs } from "@/components/kasifind/kf-listing-detail-tabs";
+import { KfListingPublicContent } from "@/components/kasifind/kf-listing-public-content";
 import { KfReportForm } from "@/components/kasifind/kf-report-form";
 import { KfTrackListingView } from "@/components/kasifind/kf-track-listing-view";
 import { KfListingPageScrollTop } from "@/components/kasifind/kf-listing-page-scroll-top";
-import { KfProviderLocationMap } from "@/components/kasifind/kf-provider-location-map";
-import { KfListingRatingDisplay } from "@/components/kasifind/kf-listing-rating-display";
 import { KfListingNearbySection } from "@/components/kasifind/kf-listing-nearby-section";
 import { KfListingCategoryStrip } from "@/components/kasifind/kf-listing-category-strip";
 import { listKfCategories } from "@/lib/kasifind/categories";
@@ -31,7 +27,6 @@ import { buildListingOgDescription, pickListingOpenGraphImagePath } from "@/lib/
 import { resolvePublicSiteOrigin } from "@/lib/kasifind/site-config";
 import { listingPublicPath, listingPublicUrl } from "@/lib/kasifind/share-provider-listing";
 import { KfListingJsonLd } from "@/components/kasifind/kf-listing-json-ld";
-import { KfListingPersistentContactBar } from "@/components/kasifind/kf-listing-persistent-contact-bar";
 import { KfListingLcpPreload } from "@/components/kasifind/kf-listing-lcp-preload";
 
 export const dynamic = "force-dynamic";
@@ -161,107 +156,35 @@ export default async function KasiFindProviderPage({ params }: Props) {
         </div>
       ) : null}
 
-      <header className="kf-card kf-listing-page-hero mt-3 overflow-hidden kf-animate-in sm:mt-4">
-        <div className="kf-trust-strip kf-listing-page-hero-trust">
-          <span className="kf-trust-pill">
-            <ShieldCheck className="h-3.5 w-3.5" aria-hidden />
-            Local listing
-          </span>
-        </div>
-        {listing.profileImageUrl ? (
-          <KfListingProfileHero src={listing.profileImageUrl} alt={listing.displayName} />
-        ) : listing.photos.length === 0 ? (
-          <KfListingNoPhotoPlaceholder
-            displayName={listing.displayName}
-            className="kf-listing-hero-no-photo kf-listing-no-photo-art"
-            priority
-          />
-        ) : null}
-        <div className="kf-listing-hero-identity relative bg-[var(--kf-stone)]">
-          {!listing.profileImageUrl && listing.photos.length > 0 ? (
-            <div className="kf-business-avatar-placeholder mx-auto sm:mx-0" aria-hidden>
-              <Building2 className="h-8 w-8 opacity-80" />
-              <span className="text-[0.65rem] font-semibold uppercase tracking-wide text-[var(--kf-muted)]">
-                Local business
-              </span>
-            </div>
-          ) : null}
-          <div
-            className={`kf-listing-hero-meta min-w-0 flex-1 text-center sm:text-left${
-              !listing.profileImageUrl && listing.photos.length > 0
-                ? " kf-listing-hero-meta--with-placeholder"
-                : ""
-            }`}
-          >
-            <h1 className="kf-listing-hero-title">{listing.displayName}</h1>
-            {primaryCategory ? (
-              <p className="kf-listing-hero-category">{primaryCategory.name}</p>
-            ) : null}
-            <p className="kf-listing-hero-location">
-              <MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden />
-              {listing.locationLabel}
-            </p>
-            {listing.reviewCount > 0 && listing.averageRating !== null ? (
-              <div className="kf-listing-hero-rating">
-                <KfListingRatingDisplay
-                  averageRating={listing.averageRating}
-                  reviewCount={listing.reviewCount}
-                  variant="hero"
-                  showUnverifiedNote
-                />
-              </div>
-            ) : (
-              <div className="kf-listing-hero-unrated">
-                <p className="kf-rating-unrated">Not yet rated</p>
-                <p className="kf-early-badge kf-early-badge--listing">
-                  <Sparkles className="h-3.5 w-3.5 shrink-0" aria-hidden />
-                  New on KasiFind — be among the first to leave a review
-                </p>
-              </div>
-            )}
-            {(listing.priceHint || listing.hoursNote) && (
-              <dl className="kf-listing-hero-hours space-y-0.5 text-sm">
-                {listing.priceHint ? (
-                  <div>
-                    <dt className="inline font-semibold text-[var(--kf-charcoal)]">Pricing: </dt>
-                    <dd className="inline text-[var(--kf-muted)]">{listing.priceHint}</dd>
-                  </div>
-                ) : null}
-                {listing.hoursNote ? (
-                  <div>
-                    <dt className="inline font-semibold text-[var(--kf-charcoal)]">Hours: </dt>
-                    <dd className="inline text-[var(--kf-muted)]">{listing.hoursNote}</dd>
-                  </div>
-                ) : null}
-              </dl>
-            )}
-          </div>
-        </div>
-
-      </header>
-
-      <KfListingDetailTabs
+      <KfListingPublicContent
         listingId={listing.id}
         displayName={listing.displayName}
-        ownerPreview={ownerPreview}
         description={listing.description}
+        phone={listing.phone}
+        whatsapp={listing.whatsapp}
+        locationLabel={listing.locationLabel}
+        profileImageUrl={listing.profileImageUrl}
+        photos={listing.photos}
         categories={listing.categories}
         services={listing.services}
-        photos={listing.photos.map((url, i) => ({
-          src: url,
-          alt: `Work sample ${i + 1} from ${listing.displayName}`,
-        }))}
+        priceHint={listing.priceHint}
+        hoursNote={listing.hoursNote}
+        map={listing.map}
+        ownerPreview={ownerPreview}
+        averageRating={listing.averageRating}
+        reviewCount={listing.reviewCount}
         reviews={listing.reviews.map((r) => ({
           id: r.id,
           rating: r.rating,
           body: r.body,
           authorName: r.authorName,
         }))}
+        contactBar={{
+          waUrl,
+          directionsUrl,
+          show: showPersistentContactBar,
+        }}
       />
-
-      <div id="kf-listing-map" className="mt-8 kf-animate-in">
-        <KfProviderLocationMap locationLabel={listing.locationLabel} map={listing.map} />
-      </div>
 
       {!ownerPreview ? (
         <KfListingNearbySection listingId={listing.id} categorySlug={primaryCategory?.slug ?? null} />
@@ -275,15 +198,6 @@ export default async function KasiFindProviderPage({ params }: Props) {
         <KfReportForm listingId={listing.id} />
       </div>
 
-      {showPersistentContactBar ? (
-        <KfListingPersistentContactBar
-          listingId={listing.id}
-          displayName={listing.displayName}
-          waUrl={waUrl}
-          callPhone={listing.phone}
-          directionsUrl={directionsUrl}
-        />
-      ) : null}
     </article>
   );
 }
