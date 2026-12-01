@@ -76,7 +76,7 @@ export function KfLocationPicker({
   };
 
   return (
-    <div className="kf-location-picker space-y-3">
+    <div className="kf-location-picker">
       <input type="hidden" name="latitude" value={pinPlaced ? String(latitude) : ""} readOnly />
       <input type="hidden" name="longitude" value={pinPlaced ? String(longitude) : ""} readOnly />
       <input type="hidden" name="locationConfirmed" value={pinPlaced ? "true" : "false"} readOnly />
@@ -124,6 +124,7 @@ export function KfLocationPicker({
             radiusMeters={approximate && pinPlaced ? APPROXIMATE_MAP_RADIUS_M : null}
             interactive={mapInteractive}
             onLocationChange={applyPosition}
+            className="kf-location-map--wizard-fill"
           />
         </div>
       ) : (
