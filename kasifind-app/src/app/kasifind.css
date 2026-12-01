@@ -2846,6 +2846,10 @@
   touch-action: pan-x pan-y;
 }
 
+.kf-wizard-listing-preview .kf-listing-detail-tabs-card {
+  overflow: visible;
+}
+
 .kf-wizard-summary {
   display: grid;
   gap: var(--kf-space-3);
@@ -5729,7 +5733,7 @@ body.kf-listing-flow-active main.admin-main {
   min-height: 0;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-start;
 }
 
 /*
@@ -5773,20 +5777,18 @@ body.kf-listing-flow-active .kf-listing-flow.kf-classic-wizard:not(.kf-listing-f
 }
 
 @media (max-width: 639px) {
+  /*
+   * Mobile wizard: one scroll surface (the page). Nested flex + overflow traps
+   * broke touch scrolling on the listing preview and services optional fields.
+   */
   body.kf-listing-flow-active .kf-listing-page-flow.kf-listing-page-classic {
-    display: flex;
-    flex-direction: column;
-    min-height: calc(100dvh - var(--kf-header-h) - env(safe-area-inset-top, 0px));
-  }
-
-  body.kf-listing-flow-active .kf-listing-page-flow.kf-listing-page-classic > .kf-provider-hub-nav,
-  body.kf-listing-flow-active .kf-listing-page-flow.kf-listing-page-classic > .kf-listing-flow-alert {
-    flex-shrink: 0;
+    display: block;
+    min-height: 0;
   }
 
   body.kf-listing-flow-active
     .kf-listing-flow.kf-classic-wizard:not(.kf-listing-flow--embedded) {
-    flex: 1;
+    display: block;
     min-height: 0;
     padding-bottom: calc(4.75rem + env(safe-area-inset-bottom, 0px));
   }
@@ -5794,44 +5796,31 @@ body.kf-listing-flow-active .kf-listing-flow.kf-classic-wizard:not(.kf-listing-f
   body.kf-listing-flow-active
     .kf-listing-flow.kf-classic-wizard:not(.kf-listing-flow--embedded)
     .kf-listing-flow-body.kf-classic-wizard-body {
-    flex: 1;
+    display: block;
+    flex: none;
     min-height: 0;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
+    overflow: visible;
   }
 
   body.kf-listing-flow-active
     .kf-listing-flow.kf-classic-wizard:not(.kf-listing-flow--embedded)
     .kf-classic-wizard-body
     .kf-wizard-card {
-    flex: 1;
+    display: block;
+    flex: none;
     min-height: 0;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
+    overflow: visible;
   }
 
   body.kf-listing-flow-active
     .kf-listing-flow.kf-classic-wizard:not(.kf-listing-flow--embedded)
     .kf-wizard-card
     > .kf-wizard-step-panel:not([hidden]) {
-    flex: 1;
-    min-height: 0;
     display: block;
-    overflow-x: hidden;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    -webkit-overflow-scrolling: touch;
-  }
-
-  /* Area step: flex column so the map fills the panel (scroll stays on the panel when needed). */
-  body.kf-listing-flow-active
-    .kf-listing-flow.kf-classic-wizard:not(.kf-listing-flow--embedded)[data-active-step="1"]
-    .kf-wizard-card
-    > #kf-step-location:not([hidden]) {
-    display: flex;
-    flex-direction: column;
+    flex: none;
+    min-height: 0;
+    max-height: none;
+    overflow: visible;
   }
 
   body.kf-listing-flow-active .kf-listing-flow.kf-classic-wizard:not(.kf-listing-flow--embedded) .kf-listing-flow-foot {
@@ -6022,7 +6011,7 @@ body.kf-listing-flow-active .kf-listing-flow.kf-classic-wizard:not(.kf-listing-f
   body.kf-listing-flow-active
     .kf-listing-flow.kf-classic-wizard:not(.kf-listing-flow--embedded)[data-active-step="1"]
     #kf-step-location:not([hidden]) {
-    overflow: hidden;
+    overflow: visible;
   }
 
   body.kf-listing-flow-active

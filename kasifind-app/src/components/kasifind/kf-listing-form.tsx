@@ -225,7 +225,12 @@ export function KfListingForm({
   }, [activeStep]);
 
   const scrollActiveStepPanel = () => {
-    flowBodyRef.current?.scrollTo({ top: 0, behavior: "auto" });
+    const head = flowBodyRef.current?.previousElementSibling;
+    if (head instanceof HTMLElement) {
+      head.scrollIntoView({ block: "start", behavior: "auto" });
+      return;
+    }
+    flowBodyRef.current?.scrollIntoView({ block: "start", behavior: "auto" });
   };
 
   useEffect(() => {
