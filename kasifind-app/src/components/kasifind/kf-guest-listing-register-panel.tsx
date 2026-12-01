@@ -8,7 +8,9 @@ import {
   attachGuestPendingPhotos,
   type GuestPendingPhotos,
 } from "@/lib/kasifind/guest-listing-pending-photos";
+import { KfHelpLabel, KfHelpTooltip } from "@/components/kasifind/kf-help-tooltip";
 import { useKfToast } from "@/components/kasifind/kf-toast";
+import { LISTING_WIZARD_HELP } from "@/lib/kasifind/listing-wizard-help-copy";
 
 export function KfGuestListingRegisterPanel({
   formRef,
@@ -28,7 +30,12 @@ export function KfGuestListingRegisterPanel({
     <div className="kf-card space-y-4 p-5">
       <div className="flex items-start gap-2 text-sm text-[var(--kf-muted)]">
         <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[var(--kf-forest)]" aria-hidden />
-        <p>Create a free account to publish your listing — one listing per email.</p>
+        <p className="min-w-0 flex-1">Create a free account to publish your listing — one listing per email.</p>
+        <KfHelpTooltip
+          title={LISTING_WIZARD_HELP.registration.title}
+          content={LISTING_WIZARD_HELP.registration.content}
+          policyHref={LISTING_WIZARD_HELP.registration.policyHref}
+        />
       </div>
       <div>
         <label className="kf-label" htmlFor="kf-guest-name">
@@ -38,7 +45,13 @@ export function KfGuestListingRegisterPanel({
       </div>
       <div>
         <label className="kf-label" htmlFor="kf-guest-email">
-          Email
+          <KfHelpLabel
+            title={LISTING_WIZARD_HELP.email.title}
+            content={LISTING_WIZARD_HELP.email.content}
+            policyHref={LISTING_WIZARD_HELP.email.policyHref}
+          >
+            Email
+          </KfHelpLabel>
         </label>
         <input
           id="kf-guest-email"

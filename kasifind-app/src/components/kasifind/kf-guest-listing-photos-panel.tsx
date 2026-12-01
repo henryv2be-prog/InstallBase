@@ -6,7 +6,9 @@ import {
   MAX_LISTING_WORK_PHOTOS,
   planWorkPhotoUploads,
 } from "@/lib/kasifind/listing-photo-limits";
+import { KfHelpLabel, KfHelpTooltip } from "@/components/kasifind/kf-help-tooltip";
 import { useKfToast } from "@/components/kasifind/kf-toast";
+import { LISTING_WIZARD_HELP } from "@/lib/kasifind/listing-wizard-help-copy";
 import type { GuestPendingPhotos } from "@/lib/kasifind/guest-listing-pending-photos";
 
 type WorkPreview = { id: string; file: File; previewUrl: string };
@@ -118,7 +120,14 @@ export function KfGuestListingPhotosPanel({
           )}
         </div>
         <div className="min-w-0 flex-1">
-          <p className="kf-label mb-1">Company logo / profile photo</p>
+          <p className="kf-label mb-1">
+            <KfHelpLabel
+              title={LISTING_WIZARD_HELP.profilePhoto.title}
+              content={LISTING_WIZARD_HELP.profilePhoto.content}
+            >
+              Company logo / profile photo
+            </KfHelpLabel>
+          </p>
           <p className="text-xs leading-relaxed text-[var(--kf-muted)]">
             Shown at the top of your listing — your logo, storefront, or a clear photo of you at work.
           </p>
@@ -143,7 +152,15 @@ export function KfGuestListingPhotosPanel({
 
         {workCount === 0 ? (
           <div className="kf-wizard-photos-card-section kf-wizard-photos-card-section--work">
-            <p className="kf-wizard-photos-work-title">Photos of your work</p>
+            <p className="kf-wizard-photos-work-title">
+              <span className="kf-wizard-photos-help-row">
+                <span>Photos of your work</span>
+                <KfHelpTooltip
+                  title={LISTING_WIZARD_HELP.workPhotos.title}
+                  content={LISTING_WIZARD_HELP.workPhotos.content}
+                />
+              </span>
+            </p>
             <p className="kf-wizard-photos-work-hint">
               Pick several at once from your phone — finished jobs, team on site, or before &amp; after.
             </p>

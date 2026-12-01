@@ -1,7 +1,9 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { KfHelpLabel } from "@/components/kasifind/kf-help-tooltip";
 import { KfLocationPicker } from "@/components/kasifind/kf-location-picker";
+import { LISTING_WIZARD_HELP } from "@/lib/kasifind/listing-wizard-help-copy";
 
 type Props = {
   defaultLocationLabel: string;
@@ -78,7 +80,12 @@ export function KfWizardLocationStep({
     <div className="kf-wizard-fields kf-listing-flow-stack kf-listing-flow-stack--map">
       <div className="kf-wizard-area-field">
         <label className="kf-label kf-wizard-area-label" htmlFor="kf-wizard-location-label">
-          Area customers see
+          <KfHelpLabel
+            title={LISTING_WIZARD_HELP.locationLabel.title}
+            content={LISTING_WIZARD_HELP.locationLabel.content}
+          >
+            Area customers see
+          </KfHelpLabel>
         </label>
         <p className="kf-wizard-area-lead">
           Neighbourhood or suburb — e.g. <strong>Discovery, Roodepoort</strong>. We can suggest this from

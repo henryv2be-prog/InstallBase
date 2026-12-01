@@ -9,7 +9,9 @@ import {
   requestCurrentPositionForPublish,
 } from "@/lib/kasifind/request-current-position";
 import { SA_MAP_DEFAULT_VIEW } from "@/lib/kasifind/geo";
+import { KfHelpTooltip } from "@/components/kasifind/kf-help-tooltip";
 import { useKfToast } from "@/components/kasifind/kf-toast";
+import { LISTING_WIZARD_HELP } from "@/lib/kasifind/listing-wizard-help-copy";
 
 type Props = {
   initialLatitude: number | null;
@@ -95,31 +97,43 @@ export function KfLocationPicker({
       <input type="hidden" name="locationConfirmed" value={pinPlaced ? "true" : "false"} readOnly />
       <input type="hidden" name="hideExactLocation" value={hideExactLocation ? "true" : "false"} />
 
-      <div className="kf-location-visibility" role="radiogroup" aria-label="Map visibility">
-        <label
-          className={`kf-location-visibility-btn${hideExactLocation ? " kf-location-visibility-btn--active" : ""}`}
-        >
-          <input
-            type="radio"
-            name="locationVisibilityChoice"
-            className="sr-only"
-            checked={hideExactLocation}
-            onChange={() => setVisibility(true)}
-          />
-          Approximate
-        </label>
-        <label
-          className={`kf-location-visibility-btn${!hideExactLocation ? " kf-location-visibility-btn--active" : ""}`}
-        >
-          <input
-            type="radio"
-            name="locationVisibilityChoice"
-            className="sr-only"
-            checked={!hideExactLocation}
-            onChange={() => setVisibility(false)}
-          />
-          Exact
-        </label>
+      <div className="kf-location-map-help">
+        <span>Map pin</span>
+        <KfHelpTooltip title={LISTING_WIZARD_HELP.mapPin.title} content={LISTING_WIZARD_HELP.mapPin.content} />
+      </div>
+
+      <div className="kf-location-visibility-wrap">
+        <div className="kf-location-visibility" role="radiogroup" aria-label="Map visibility">
+          <label
+            className={`kf-location-visibility-btn${hideExactLocation ? " kf-location-visibility-btn--active" : ""}`}
+          >
+            <input
+              type="radio"
+              name="locationVisibilityChoice"
+              className="sr-only"
+              checked={hideExactLocation}
+              onChange={() => setVisibility(true)}
+            />
+            Approximate
+          </label>
+          <label
+            className={`kf-location-visibility-btn${!hideExactLocation ? " kf-location-visibility-btn--active" : ""}`}
+          >
+            <input
+              type="radio"
+              name="locationVisibilityChoice"
+              className="sr-only"
+              checked={!hideExactLocation}
+              onChange={() => setVisibility(false)}
+            />
+            Exact
+          </label>
+        </div>
+        <KfHelpTooltip
+          title={LISTING_WIZARD_HELP.mapPrivacy.title}
+          content={LISTING_WIZARD_HELP.mapPrivacy.content}
+          policyHref={LISTING_WIZARD_HELP.mapPrivacy.policyHref}
+        />
       </div>
 
       {showMap ? (
