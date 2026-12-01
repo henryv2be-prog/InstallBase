@@ -7,17 +7,20 @@ import { ArrowLeft, ArrowRight, Camera, Loader2 } from "lucide-react";
 import {
   kfAddListingPhoto,
   kfRemoveListingPhoto,
+  kfSetListingCoverPhoto,
   kfSignOutProvider,
   kfUpsertListing,
 } from "@/lib/kasifind/actions";
 import {
   kfAdminDirectAddListingPhoto,
   kfAdminDirectRemoveListingPhoto,
+  kfAdminDirectSetListingCoverPhoto,
   kfAdminDirectUpsertListing,
 } from "@/lib/kasifind/admin-listing-edit-actions";
 import {
   kfAdminAssistedAddListingPhoto,
   kfAdminAssistedRemoveListingPhoto,
+  kfAdminAssistedSetListingCoverPhoto,
   kfAdminAssistedUpsertListing,
 } from "@/lib/kasifind/listing-assistance-actions";
 import {
@@ -34,6 +37,7 @@ import {
   LISTING_FORM_STEPS,
 } from "@/components/kasifind/kf-form-stepper";
 import { KfListingWizardPreview } from "@/components/kasifind/kf-listing-wizard-preview";
+import { KfWizardServiceSuggestions } from "@/components/kasifind/kf-wizard-service-suggestions";
 import { KfPublishSuccessScreen } from "@/components/kasifind/kf-publish-success-screen";
 import { useListingAssistance } from "@/components/kasifind/kf-listing-assistance-provider";
 import { readCompletenessFromListingForm } from "@/lib/kasifind/listing-assistance-prompt";
@@ -169,6 +173,12 @@ export function KfListingForm({
     : adminEdit
       ? kfAdminDirectRemoveListingPhoto
       : kfRemoveListingPhoto;
+  const setCoverListingPhoto = adminAssist
+    ? kfAdminAssistedSetListingCoverPhoto
+    : adminEdit
+      ? kfAdminDirectSetListingCoverPhoto
+      : kfSetListingCoverPhoto;
+  const coverPhotoId = listing?.photos[0]?.id ?? null;
   const toast = useKfToast();
   const formRef = useRef<HTMLFormElement>(null);
   const publishSubmitRef = useRef<HTMLButtonElement>(null);
@@ -181,6 +191,7 @@ export function KfListingForm({
   );
   const [locatingPublish, setLocatingPublish] = useState(false);
   const [removingPhotoId, setRemovingPhotoId] = useState<string | null>(null);
+  const [settingCoverPhotoId, setSettingCoverPhotoId] = useState<string | null>(null);
   const [guestPendingPhotos, setGuestPendingPhotos] = useState<GuestPendingPhotos>({
     profileFile: null,
     workFiles: [],
@@ -591,6 +602,7 @@ export function KfListingForm({
                 </div>
               </div>
             </fieldset>
+            <KfWizardServiceSuggestions formId="kf-listing-form" categories={categories} />
             <label className="kf-label kf-wizard-services-field">
               Services <span className="font-normal text-[var(--kf-muted)]">(one per line, at least one)</span>
               <textarea
@@ -637,6 +649,9 @@ export function KfListingForm({
           <p className="kf-wizard-step-lead">
             Add your logo or profile photo and photos of your work — customers choose with their eyes.
           </p>
+          <p className="kf-wizard-photos-nudge" role="note">
+            Listings with <strong>4+ photos</strong> of real work get significantly more enquiries.
+          </p>
           {guestMode && !listing?.listingId ? (
             <KfGuestListingPhotosPanel pending={guestPendingPhotos} onChange={setGuestPendingPhotos} />
           ) : (
@@ -654,11 +669,37 @@ export function KfListingForm({
                 />
               </div>
               {photoCount > 0 ? (
+                <>
+                  <p className="kf-wizard-cover-hint text-xs text-[var(--kf-muted)]">
+                    The <strong>cover</strong> photo appears on search cards and first in your gallery — tap{" "}
+                    <strong>Set cover</strong> on any shot.
+                  </p>
                 <KfWorkPhotoGallery
                   priorityFirst
                   photos={listing.photos.map((p) => ({ id: p.id, src: p.url, alt: "Your work photo" }))}
-                  removeDisabled={pending}
+                  coverPhotoKey={coverPhotoId}
+                  settingCoverPhotoKey={settingCoverPhotoId}
+                  removeDisabled={pending || Boolean(settingCoverPhotoId)}
                   removingPhotoId={removingPhotoId}
+                  onSetCoverPhoto={(photoId) => {
+                    setSettingCoverPhotoId(photoId);
+                    startTransition(async () => {
+                      try {
+                        const fd = new FormData();
+                        fd.set("photoId", photoId);
+                        if (adminAssist) fd.set("assistanceRequestId", adminAssist.assistanceRequestId);
+                        if (adminEdit) fd.set("adminEditListingId", adminEdit.listingId);
+                        const result = await setCoverListingPhoto(fd);
+                        if ("error" in result && result.error) toast.error(result.error);
+                        else {
+                          toast.success("Cover photo updated.");
+                          router.refresh();
+                        }
+                      } finally {
+                        setSettingCoverPhotoId(null);
+                      }
+                    });
+                  }}
                   onRemovePhoto={(photoId) => {
                     setRemovingPhotoId(photoId);
                     startTransition(async () => {
@@ -679,6 +720,7 @@ export function KfListingForm({
                     });
                   }}
                 />
+                </>
               ) : null}
               <KfWorkPhotoUploadField
                 existingPhotoCount={photoCount}
@@ -714,6 +756,9 @@ export function KfListingForm({
             listingWorkPhotoUrls={listing?.photos.map((p) => p.url) ?? []}
             profileImageUrl={listing?.profileImageUrl ?? null}
             guestPendingPhotos={guestMode ? guestPendingPhotos : undefined}
+            workPhotoCount={photoCount}
+            hasProfilePhoto={hasProfilePhoto}
+            onGoToStep={goToStep}
           />
           <button
             ref={publishSubmitRef}

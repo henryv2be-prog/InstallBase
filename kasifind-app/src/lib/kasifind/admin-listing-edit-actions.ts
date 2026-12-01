@@ -12,6 +12,7 @@ import {
 import { getKasiFindPrisma, isKasiFindDbConfigured } from "@/lib/kasifind/prisma";
 import { requireKasiFindAdmin } from "@/lib/kasifind/session";
 import { getUploadDir } from "@/lib/shared/uploads";
+import { reorderListingCoverPhoto } from "@/lib/kasifind/listing-photo-order";
 
 function dbGuard() {
   if (!isKasiFindDbConfigured()) {
@@ -130,6 +131,31 @@ export async function kfAdminDirectAddListingPhoto(formData: FormData) {
     data: { listingId, url, sortOrder: count },
   });
   await auditSingleFieldEdit(auth.user.id, listingId, "workPhoto.added", String(count), url);
+
+  revalidateListingPaths(listingId);
+  return { success: true };
+}
+
+export async function kfAdminDirectSetListingCoverPhoto(formData: FormData) {
+  const guard = dbGuard();
+  if (guard) return guard;
+  const auth = await requireKasiFindAdmin();
+  if ("error" in auth) return auth;
+
+  const listingId = (formData.get("adminEditListingId") as string | null)?.trim();
+  const photoId = (formData.get("photoId") as string | null)?.trim();
+  if (!listingId || !photoId) return { error: "Invalid request." };
+
+  const ctx = await assertAdminListing(listingId);
+  if ("error" in ctx) return ctx;
+
+  const kf = getKasiFindPrisma();
+  const result = await reorderListingCoverPhoto(kf, listingId, photoId);
+  if (result.error) return { error: result.error };
+
+  if (result.changed) {
+    await auditSingleFieldEdit(auth.user.id, listingId, "workPhoto.cover", null, photoId);
+  }
 
   revalidateListingPaths(listingId);
   return { success: true };
