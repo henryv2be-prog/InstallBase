@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState, type RefObject } from "react";
 import { KfListingPublicContent } from "@/components/kasifind/kf-listing-public-content";
+import { KfWizardPublishTips } from "@/components/kasifind/kf-wizard-publish-tips";
 import type { KfCategory } from "@/components/kasifind/types";
 import type { GuestPendingPhotos } from "@/lib/kasifind/guest-listing-pending-photos";
 import { getPublicMapLocation, type PublicMapLocation } from "@/lib/kasifind/location-display";
@@ -79,6 +80,9 @@ export function KfListingWizardPreview({
   listingWorkPhotoUrls,
   profileImageUrl,
   guestPendingPhotos,
+  workPhotoCount,
+  hasProfilePhoto,
+  onGoToStep,
 }: {
   formRef: RefObject<HTMLFormElement | null>;
   categories: KfCategory[];
@@ -86,6 +90,9 @@ export function KfListingWizardPreview({
   listingWorkPhotoUrls: string[];
   profileImageUrl: string | null;
   guestPendingPhotos?: GuestPendingPhotos;
+  workPhotoCount: number;
+  hasProfilePhoto: boolean;
+  onGoToStep: (step: number) => void;
 }) {
   const [preview, setPreview] = useState<WizardListingPreview | null>(null);
 
@@ -144,6 +151,12 @@ export function KfListingWizardPreview({
         <strong>Owner preview</strong> — only you can see this page until moderation approves your
         listing. It is not visible in search yet.
       </div>
+      <KfWizardPublishTips
+        formRef={formRef}
+        workPhotoCount={workPhotoCount}
+        hasProfilePhoto={hasProfilePhoto}
+        onGoToStep={onGoToStep}
+      />
       <KfListingPublicContent {...preview} ownerPreview={true} reviews={[]} embedded />
     </div>
   );

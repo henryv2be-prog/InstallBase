@@ -19,6 +19,7 @@ import {
 } from "@/lib/kasifind/listing-upsert-shared";
 import { validatePassword } from "@/lib/shared/auth-validation";
 import { safeRecordPlatformEvent } from "@/lib/kasifind/platform-events";
+import { reorderListingCoverPhoto } from "@/lib/kasifind/listing-photo-order";
 
 function dbGuard() {
   if (!isKasiFindDbConfigured()) {
@@ -448,6 +449,31 @@ export async function kfClearListingProfileImage() {
 
   revalidatePath("/account/listing");
   revalidatePath(`/providers/${listing.id}`);
+  revalidatePath("/");
+  return { success: true };
+}
+
+export async function kfSetListingCoverPhoto(formData: FormData) {
+  const guard = dbGuard();
+  if (guard) return guard;
+  const auth = await requireKasiFindProvider();
+  if ("error" in auth) return auth;
+
+  const photoId = (formData.get("photoId") as string | null)?.trim();
+  if (!photoId) return { error: "Photo not found." };
+
+  const kf = getKasiFindPrisma();
+  const photo = await kf.kfProviderPhoto.findFirst({
+    where: { id: photoId, listing: { userId: auth.user.id } },
+    select: { listingId: true },
+  });
+  if (!photo) return { error: "Photo not found." };
+
+  const result = await reorderListingCoverPhoto(kf, photo.listingId, photoId);
+  if (result.error) return { error: result.error };
+
+  revalidatePath("/account/listing");
+  revalidatePath(`/providers/${photo.listingId}`);
   revalidatePath("/");
   return { success: true };
 }

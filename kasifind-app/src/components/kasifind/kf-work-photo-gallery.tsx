@@ -17,6 +17,9 @@ type Props = {
   photos: KfWorkPhotoItem[];
   className?: string;
   priorityFirst?: boolean;
+  coverPhotoKey?: string | null;
+  onSetCoverPhoto?: (photoKey: string) => void;
+  settingCoverPhotoKey?: string | null;
   onRemovePhoto?: (photoId: string) => void;
   removingPhotoId?: string | null;
   removeDisabled?: boolean;
@@ -26,6 +29,9 @@ export function KfWorkPhotoGallery({
   photos,
   className = "",
   priorityFirst = false,
+  coverPhotoKey = null,
+  onSetCoverPhoto,
+  settingCoverPhotoKey = null,
   onRemovePhoto,
   removingPhotoId = null,
   removeDisabled = false,
@@ -76,8 +82,30 @@ export function KfWorkPhotoGallery({
   return (
     <>
       <ul className={`kf-work-photo-grid ${className}`.trim()}>
-        {photos.map((photo, index) => (
-          <li key={photo.id ?? photo.src} className="kf-photo-thumb">
+        {photos.map((photo, index) => {
+          const key = photo.id ?? photo.src;
+          const isCover = coverPhotoKey != null ? key === coverPhotoKey : index === 0;
+          return (
+          <li key={key} className={`kf-photo-thumb${isCover ? " kf-photo-thumb--cover" : ""}`}>
+            {isCover ? (
+              <span className="kf-photo-cover-badge">Cover</span>
+            ) : onSetCoverPhoto && key ? (
+              <button
+                type="button"
+                className="kf-photo-cover-set"
+                disabled={removeDisabled || settingCoverPhotoKey === key}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onSetCoverPhoto(key);
+                }}
+              >
+                {settingCoverPhotoKey === key ? (
+                  <Loader2 className="h-3 w-3 animate-spin" aria-hidden />
+                ) : (
+                  "Set cover"
+                )}
+              </button>
+            ) : null}
             <button
               type="button"
               className="kf-work-photo-open"
@@ -114,7 +142,8 @@ export function KfWorkPhotoGallery({
               </button>
             ) : null}
           </li>
-        ))}
+        );
+        })}
       </ul>
 
       {active && openIndex !== null && portalReady

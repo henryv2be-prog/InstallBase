@@ -87,6 +87,9 @@ export function KfGuestListingPhotosPanel({
       <p className="text-xs leading-snug text-[var(--kf-muted)]">
         Photos are saved when you create your free account on the last step.
       </p>
+      <p className="kf-wizard-photos-nudge" role="note">
+        Listings with <strong>4+ photos</strong> of real work get significantly more enquiries.
+      </p>
 
       <div className="kf-profile-photo-field--flow">
       <div className="kf-profile-photo-field">
@@ -138,27 +141,55 @@ export function KfGuestListingPhotosPanel({
       </div>
 
       {workCount > 0 ? (
-        <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-          {workPreviews.map((row, index) => (
-            <li key={row.id} className="relative aspect-square overflow-hidden rounded-xl ring-1 ring-black/5">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={row.previewUrl} alt={`Work photo ${index + 1}`} className="h-full w-full object-cover" />
-              <button
-                type="button"
-                className="absolute right-1 top-1 rounded-full bg-black/55 p-1 text-white"
-                aria-label={`Remove work photo ${index + 1}`}
-                onClick={() =>
-                  onChange({
-                    ...pending,
-                    workFiles: pending.workFiles.filter((f) => f !== row.file),
-                  })
-                }
-              >
-                <X className="h-3.5 w-3.5" aria-hidden />
-              </button>
-            </li>
-          ))}
-        </ul>
+        <>
+          <p className="kf-wizard-cover-hint text-xs text-[var(--kf-muted)]">
+            First work photo is your <strong>cover</strong> on search — tap <strong>Set cover</strong> to change it.
+          </p>
+          <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+            {workPreviews.map((row, index) => {
+              const isCover = index === 0;
+              return (
+                <li
+                  key={row.id}
+                  className={`kf-photo-thumb relative aspect-square overflow-hidden rounded-xl ring-1 ring-black/5${isCover ? " kf-photo-thumb--cover" : ""}`}
+                >
+                  {isCover ? <span className="kf-photo-cover-badge">Cover</span> : (
+                    <button
+                      type="button"
+                      className="kf-photo-cover-set"
+                      onClick={() => {
+                        const files = [...pending.workFiles];
+                        const from = files.indexOf(row.file);
+                        if (from <= 0) return;
+                        const [picked] = files.splice(from, 1);
+                        if (!picked) return;
+                        files.unshift(picked);
+                        onChange({ ...pending, workFiles: files });
+                      }}
+                    >
+                      Set cover
+                    </button>
+                  )}
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={row.previewUrl} alt={`Work photo ${index + 1}`} className="h-full w-full object-cover" />
+                  <button
+                    type="button"
+                    className="absolute right-1 top-1 z-[2] rounded-full bg-black/55 p-1 text-white"
+                    aria-label={`Remove work photo ${index + 1}`}
+                    onClick={() =>
+                      onChange({
+                        ...pending,
+                        workFiles: pending.workFiles.filter((f) => f !== row.file),
+                      })
+                    }
+                  >
+                    <X className="h-3.5 w-3.5" aria-hidden />
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </>
       ) : null}
 
       <div className="kf-work-photo-upload">

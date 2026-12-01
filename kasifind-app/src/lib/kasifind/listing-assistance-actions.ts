@@ -17,6 +17,7 @@ import {
   requireKasiFindProvider,
 } from "@/lib/kasifind/session";
 import { getUploadDir } from "@/lib/shared/uploads";
+import { reorderListingCoverPhoto } from "@/lib/kasifind/listing-photo-order";
 import { safeRecordPlatformEvent } from "@/lib/kasifind/platform-events";
 
 function dbGuard() {
@@ -263,6 +264,42 @@ export async function kfAdminAssistedAddListingPhoto(formData: FormData) {
       newValue: url,
     },
   });
+
+  revalidatePath(`/providers/${request.listingId}`);
+  revalidatePath(`/admin/listing-assistance/${requestId}`);
+  return { success: true };
+}
+
+export async function kfAdminAssistedSetListingCoverPhoto(formData: FormData) {
+  const guard = dbGuard();
+  if (guard) return guard;
+  const auth = await requireKasiFindAdmin();
+  if ("error" in auth) return auth;
+
+  const requestId = (formData.get("assistanceRequestId") as string | null)?.trim();
+  const photoId = (formData.get("photoId") as string | null)?.trim();
+  if (!requestId || !photoId) return { error: "Invalid request." };
+
+  const ctx = await assertAssistanceRequestForAdmin(requestId, auth.user.id);
+  if ("error" in ctx) return ctx;
+  const { request } = ctx;
+
+  const kf = getKasiFindPrisma();
+  const result = await reorderListingCoverPhoto(kf, request.listingId, photoId);
+  if (result.error) return { error: result.error };
+
+  if (result.changed) {
+    await kf.kfListingAssistanceAuditEntry.create({
+      data: {
+        requestId,
+        listingId: request.listingId,
+        adminId: auth.user.id,
+        fieldName: "workPhoto.cover",
+        previousValue: null,
+        newValue: photoId,
+      },
+    });
+  }
 
   revalidatePath(`/providers/${request.listingId}`);
   revalidatePath(`/admin/listing-assistance/${requestId}`);
