@@ -10,7 +10,7 @@ export type KfFormStep = {
 
 export const LISTING_FORM_STEPS: KfFormStep[] = [
   { id: "kf-step-business", label: "Basic info", shortLabel: "Info" },
-  { id: "kf-step-location", label: "Location", shortLabel: "Map" },
+  { id: "kf-step-location", label: "Area", shortLabel: "Area" },
   { id: "kf-step-services", label: "Services", shortLabel: "Services" },
   { id: "kf-step-photos", label: "Photos", shortLabel: "Photos" },
   { id: "kf-step-publish", label: "Publish", shortLabel: "Publish" },
