@@ -17,7 +17,9 @@ import {
   kfAdminAssistedSetListingProfileImage,
 } from "@/lib/kasifind/listing-assistance-actions";
 import { KfListingImage } from "@/components/kasifind/kf-listing-image";
+import { KfHelpLabel } from "@/components/kasifind/kf-help-tooltip";
 import { useKfToast } from "@/components/kasifind/kf-toast";
+import { LISTING_WIZARD_HELP } from "@/lib/kasifind/listing-wizard-help-copy";
 import { uploadListingImageFile } from "@/lib/kasifind/upload-file-client";
 
 type Props = {
@@ -176,7 +178,14 @@ export function KfProfilePhotoField({
         )}
       </div>
       <div className="min-w-0 flex-1">
-        <p className="kf-label mb-1">Company logo / profile photo</p>
+        <p className="kf-label mb-1">
+          <KfHelpLabel
+            title={LISTING_WIZARD_HELP.profilePhoto.title}
+            content={LISTING_WIZARD_HELP.profilePhoto.content}
+          >
+            Company logo / profile photo
+          </KfHelpLabel>
+        </p>
         <p className="text-xs leading-relaxed text-[var(--kf-muted)]">
           Shown at the top of your public listing — upload your logo, storefront, or a clear photo of
           you at work. Square or portrait works best.

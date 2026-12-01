@@ -50,8 +50,10 @@ import {
 import { KfGuestListingRegisterPanel } from "@/components/kasifind/kf-guest-listing-register-panel";
 import { KfGuestListingPhotosPanel } from "@/components/kasifind/kf-guest-listing-photos-panel";
 import type { GuestPendingPhotos } from "@/lib/kasifind/guest-listing-pending-photos";
+import { KfHelpLabel, KfHelpLegend, KfHelpTooltip } from "@/components/kasifind/kf-help-tooltip";
 import { useKfToast } from "@/components/kasifind/kf-toast";
 import type { KfCategory } from "@/components/kasifind/types";
+import { LISTING_WIZARD_HELP } from "@/lib/kasifind/listing-wizard-help-copy";
 import { parseListingServiceLines } from "@/lib/kasifind/listing-upsert-shared";
 
 type ListingData = {
@@ -500,7 +502,12 @@ export function KfListingForm({
           <p className="kf-wizard-step-lead">How neighbours will recognise your business.</p>
           <div className="kf-wizard-fields">
             <label className="kf-label">
-              Trading / display name
+              <KfHelpLabel
+                title={LISTING_WIZARD_HELP.displayName.title}
+                content={LISTING_WIZARD_HELP.displayName.content}
+              >
+                Trading / display name
+              </KfHelpLabel>
               <input
                 name="displayName"
                 required
@@ -511,7 +518,12 @@ export function KfListingForm({
               />
             </label>
             <label className="kf-label">
-              About your business
+              <KfHelpLabel
+                title={LISTING_WIZARD_HELP.description.title}
+                content={LISTING_WIZARD_HELP.description.content}
+              >
+                About your business
+              </KfHelpLabel>
               <textarea
                 name="description"
                 required
@@ -524,7 +536,9 @@ export function KfListingForm({
             </label>
             <div className="grid gap-3 sm:grid-cols-2">
               <label className="kf-label">
-                Phone
+                <KfHelpLabel title={LISTING_WIZARD_HELP.phone.title} content={LISTING_WIZARD_HELP.phone.content}>
+                  Phone
+                </KfHelpLabel>
                 <input
                   name="phone"
                   required
@@ -535,7 +549,12 @@ export function KfListingForm({
                 />
               </label>
               <label className="kf-label">
-                WhatsApp <span className="font-normal text-[var(--kf-muted)]">(optional)</span>
+                <KfHelpLabel
+                  title={LISTING_WIZARD_HELP.whatsapp.title}
+                  content={LISTING_WIZARD_HELP.whatsapp.content}
+                >
+                  WhatsApp <span className="font-normal text-[var(--kf-muted)]">(optional)</span>
+                </KfHelpLabel>
                 <input
                   name="whatsapp"
                   defaultValue={listing?.whatsapp ?? ""}
@@ -572,7 +591,12 @@ export function KfListingForm({
           <p className="kf-wizard-step-lead">Pick categories and list what you offer — search uses these words.</p>
           <div className="kf-wizard-fields">
             <fieldset className="kf-wizard-fieldset kf-wizard-fieldset--categories">
-              <legend className="kf-label">Categories</legend>
+              <KfHelpLegend
+                title={LISTING_WIZARD_HELP.categories.title}
+                content={LISTING_WIZARD_HELP.categories.content}
+              >
+                Categories
+              </KfHelpLegend>
               <div className="kf-wizard-category-scroll">
                 <div className="kf-wizard-category-grid mt-2 grid gap-2 sm:grid-cols-2">
                 {categories.map((c) => (
@@ -591,7 +615,9 @@ export function KfListingForm({
             </fieldset>
             <KfWizardServiceSuggestions formId="kf-listing-form" categories={categories} />
             <label className="kf-label kf-wizard-services-field">
-              Services <span className="font-normal text-[var(--kf-muted)]">(one per line, at least one)</span>
+              <KfHelpLabel title={LISTING_WIZARD_HELP.services.title} content={LISTING_WIZARD_HELP.services.content}>
+                Services <span className="font-normal text-[var(--kf-muted)]">(one per line, at least one)</span>
+              </KfHelpLabel>
               <textarea
                 name="services"
                 rows={4}
@@ -638,7 +664,15 @@ export function KfListingForm({
           </p>
           <KfWizardPhotosProgress workCount={photoCount} hasProfile={hasProfilePhoto} />
           <p className="kf-wizard-photos-nudge" role="note">
-            Listings with <strong>4+ photos</strong> of real work get significantly more enquiries.
+            <span className="kf-wizard-photos-help-row">
+              <span>
+                Listings with <strong>4+ photos</strong> of real work get significantly more enquiries.
+              </span>
+              <KfHelpTooltip
+                title={LISTING_WIZARD_HELP.photoTips.title}
+                content={LISTING_WIZARD_HELP.photoTips.content}
+              />
+            </span>
           </p>
           {guestMode && !listing?.listingId ? (
             <KfGuestListingPhotosPanel pending={guestPendingPhotos} onChange={setGuestPendingPhotos} />
@@ -661,7 +695,15 @@ export function KfListingForm({
                 </div>
                 {photoCount === 0 ? (
                   <div className="kf-wizard-photos-card-section kf-wizard-photos-card-section--work">
-                    <p className="kf-wizard-photos-work-title">Photos of your work</p>
+                    <p className="kf-wizard-photos-work-title">
+                      <span className="kf-wizard-photos-help-row">
+                        <span>Photos of your work</span>
+                        <KfHelpTooltip
+                          title={LISTING_WIZARD_HELP.workPhotos.title}
+                          content={LISTING_WIZARD_HELP.workPhotos.content}
+                        />
+                      </span>
+                    </p>
                     <p className="kf-wizard-photos-work-hint">
                       Pick several at once from your phone — finished jobs, team on site, or before &amp; after.
                     </p>
@@ -762,6 +804,13 @@ export function KfListingForm({
           className={stepPanelClass(activeStep === LAST_STEP)}
           hidden={stepIsHidden(LAST_STEP)}
         >
+          <div className="kf-wizard-publish-help">
+            <span>Ready to publish?</span>
+            <KfHelpTooltip
+              title={LISTING_WIZARD_HELP.publish.title}
+              content={LISTING_WIZARD_HELP.publish.content}
+            />
+          </div>
           <KfListingWizardPreview
             formRef={formRef}
             categories={categories}
