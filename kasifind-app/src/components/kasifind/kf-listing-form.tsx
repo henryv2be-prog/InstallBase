@@ -33,7 +33,7 @@ import {
   KfFormStepper,
   LISTING_FORM_STEPS,
 } from "@/components/kasifind/kf-form-stepper";
-import { KfListingWizardSummary } from "@/components/kasifind/kf-listing-wizard-summary";
+import { KfListingWizardPreview } from "@/components/kasifind/kf-listing-wizard-preview";
 import { KfPublishSuccessScreen } from "@/components/kasifind/kf-publish-success-screen";
 import { useListingAssistance } from "@/components/kasifind/kf-listing-assistance-provider";
 import { readCompletenessFromListingForm } from "@/lib/kasifind/listing-assistance-prompt";
@@ -171,6 +171,7 @@ export function KfListingForm({
       : kfRemoveListingPhoto;
   const toast = useKfToast();
   const formRef = useRef<HTMLFormElement>(null);
+  const publishSubmitRef = useRef<HTMLButtonElement>(null);
   const flowBodyRef = useRef<HTMLDivElement>(null);
   const [pending, startTransition] = useTransition();
   const [savingDraft, setSavingDraft] = useState(false);
@@ -185,7 +186,6 @@ export function KfListingForm({
     workFiles: [],
   });
   const [guestRegisterOpen, setGuestRegisterOpen] = useState(false);
-  const [guestPublishIntent, setGuestPublishIntent] = useState(false);
   const [activeStep, setActiveStep] = useState(0);
   const stepIsHidden = (step: number) => !adminMobileUnfold && activeStep !== step;
 
@@ -307,6 +307,13 @@ export function KfListingForm({
 
   const goBack = () => goToStep(Math.max(activeStep - 1, 0));
 
+  const requestPublish = () => {
+    const form = formRef.current;
+    const submitter = publishSubmitRef.current;
+    if (!form || !submitter) return;
+    form.requestSubmit(submitter);
+  };
+
   const submitListing = (formData: FormData) => {
     startTransition(async () => {
       const publish = formData.get("publish") === "true";
@@ -330,8 +337,6 @@ export function KfListingForm({
         setPublishedListingId(id);
         setPublishComplete(true);
         requestAnimationFrame(scrollActiveStepPanel);
-      } else {
-        toast.success("Draft saved — pick up where you left off anytime.");
       }
       router.refresh();
     });
@@ -408,7 +413,6 @@ export function KfListingForm({
     }
 
     if (guestMode && !listing?.listingId) {
-      setGuestPublishIntent(publish);
       setGuestRegisterOpen(true);
       requestAnimationFrame(() => {
         document.getElementById("kf-guest-register-panel")?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -450,9 +454,9 @@ export function KfListingForm({
               Your listing is awaiting moderation before it appears in search.
             </p>
           )}
-        {listing?.listingId && activeStep === LAST_STEP ? (
+        {listing?.listingId && activeStep !== LAST_STEP ? (
           <Link href={`/providers/${listing.listingId}`} className="kf-listing-flow-preview">
-            Preview your listing
+            Preview live listing
           </Link>
         ) : null}
       </header>
@@ -699,19 +703,31 @@ export function KfListingForm({
           hidden={stepIsHidden(LAST_STEP)}
         >
           <p className="kf-wizard-step-lead">
-            Review everything, save a draft, or submit for moderation.
+            This is how customers will see your listing. Go back to change anything, or publish for review.
           </p>
-          <KfListingWizardSummary
+          <KfListingWizardPreview
             formRef={formRef}
-            photoCount={photoCount}
-            hasProfilePhoto={hasProfilePhoto}
+            categories={categories}
+            listingWorkPhotoUrls={listing?.photos.map((p) => p.url) ?? []}
+            profileImageUrl={listing?.profileImageUrl ?? null}
+            guestPendingPhotos={guestMode ? guestPendingPhotos : undefined}
           />
+          <button
+            ref={publishSubmitRef}
+            type="submit"
+            name="publish"
+            value="true"
+            className="sr-only"
+            tabIndex={-1}
+            aria-hidden
+          >
+            Publish for review
+          </button>
           {guestMode && !listing?.listingId && guestRegisterOpen ? (
             <div id="kf-guest-register-panel" className="mt-6">
               <KfGuestListingRegisterPanel
                 formRef={formRef}
                 pendingPhotos={guestPendingPhotos}
-                publishIntent={guestPublishIntent}
                 onCancel={() => setGuestRegisterOpen(false)}
                 onComplete={({ published }) => {
                   setGuestRegisterOpen(false);
@@ -720,47 +736,12 @@ export function KfListingForm({
                     toast.success(
                       "Submitted for review — we usually approve within 1–2 business days."
                     );
-                  } else {
-                    toast.success("Draft saved — open your business hub anytime to edit or publish.");
                   }
                   router.push("/account/insights");
                 }}
               />
             </div>
-          ) : (
-            <div className="mt-6 flex flex-col gap-2 sm:flex-row">
-              <button
-                type="submit"
-                name="publish"
-                value="false"
-                disabled={formBusy || (guestMode && !listing?.listingId && guestRegisterOpen)}
-                className="kf-btn kf-btn-outline min-h-[3rem] flex-1 text-base"
-              >
-                Save draft
-              </button>
-              <button
-                type="submit"
-                name="publish"
-                value="true"
-                disabled={formBusy || (guestMode && !listing?.listingId && guestRegisterOpen)}
-                className="kf-btn kf-btn-primary min-h-[3rem] flex-1 text-base"
-              >
-                {locatingPublish ? (
-                  <>
-                    <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
-                    Getting location…
-                  </>
-                ) : pending ? (
-                  <>
-                    <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
-                    Submitting…
-                  </>
-                ) : (
-                  "Publish for review"
-                )}
-              </button>
-            </div>
-          )}
+          ) : null}
         </section>
         </form>
       </div>
@@ -770,7 +751,7 @@ export function KfListingForm({
         hidden={adminMobileUnfold ? true : undefined}
       >
         <nav className="kf-wizard-nav kf-listing-flow-nav" aria-label="Listing steps">
-          {activeStep > 0 && activeStep < LAST_STEP ? (
+          {activeStep > 0 ? (
             <button
               type="button"
               className="kf-btn kf-btn-outline min-h-[2.75rem] flex-1"
@@ -794,7 +775,7 @@ export function KfListingForm({
               {savingDraft ? (
                 <>
                   <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
-                  Saving…
+                  Continuing…
                 </>
               ) : (
                 <>
@@ -806,11 +787,26 @@ export function KfListingForm({
           ) : (
             <button
               type="button"
-              className="kf-btn kf-btn-ghost min-h-[2.75rem] flex-1 text-sm"
-              onClick={() => goToStep(0)}
-              disabled={formBusy}
+              className="kf-btn kf-btn-primary min-h-[2.75rem] flex-1"
+              onClick={requestPublish}
+              disabled={formBusy || (guestMode && !listing?.listingId && guestRegisterOpen)}
             >
-              Edit earlier steps
+              {locatingPublish ? (
+                <>
+                  <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
+                  Getting location…
+                </>
+              ) : pending ? (
+                <>
+                  <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
+                  Submitting…
+                </>
+              ) : (
+                <>
+                  Publish for review
+                  <ArrowRight className="h-4 w-4" aria-hidden />
+                </>
+              )}
             </button>
           )}
         </nav>
