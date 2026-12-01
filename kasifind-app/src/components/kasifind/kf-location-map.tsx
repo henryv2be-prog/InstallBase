@@ -13,6 +13,8 @@ export type KfLocationMapProps = {
   radiusMeters?: number | null;
   /** Allow drag / tap to move the pin (listing editor). */
   interactive?: boolean;
+  /** Keep the map mounted (listing wizard) — do not tear down when off-screen. */
+  keepMounted?: boolean;
   onLocationChange?: (lat: number, lng: number) => void;
   className?: string;
 };
@@ -28,6 +30,7 @@ export function KfLocationMap({
   approximate,
   radiusMeters = null,
   interactive = false,
+  keepMounted = false,
   onLocationChange,
   className = "",
 }: KfLocationMapProps) {
@@ -57,9 +60,10 @@ export function KfLocationMap({
 
     const isMapAllowed = () => {
       const el = containerRef.current;
-      if (!el || el.offsetParent === null) return false;
+      if (!el) return false;
       if (el.closest("[hidden]")) return false;
-      return true;
+      const rect = el.getBoundingClientRect();
+      return rect.width > 8 && rect.height > 8;
     };
 
     const setupMap = () => {
@@ -97,6 +101,18 @@ export function KfLocationMap({
       })();
     };
 
+    if (keepMounted) {
+      const boot = () => {
+        if (isMapAllowed()) setupMap();
+        else window.requestAnimationFrame(boot);
+      };
+      boot();
+      return () => {
+        cancelled = true;
+        teardownMap();
+      };
+    }
+
     const observer = new IntersectionObserver(
       (entries) => {
         const visible = entries.some((entry) => entry.isIntersecting);
@@ -116,7 +132,7 @@ export function KfLocationMap({
       observer.disconnect();
       teardownMap();
     };
-  }, [interactive]);
+  }, [interactive, keepMounted]);
 
   useEffect(() => {
     if (!mapReady) return;

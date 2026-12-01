@@ -125,6 +125,7 @@ export function KfLocationPicker({
             interactive={mapInteractive}
             onLocationChange={applyPosition}
             className="kf-location-map--wizard-fill"
+            keepMounted
           />
         </div>
       ) : (
