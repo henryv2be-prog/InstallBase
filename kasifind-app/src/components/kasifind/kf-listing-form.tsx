@@ -191,7 +191,6 @@ export function KfListingForm({
 
   const defaultServices = listing?.services.join("\n") ?? "";
   const formBusy = pending || locatingPublish || savingDraft;
-  const currentStepMeta = LISTING_FORM_STEPS[activeStep];
   const photoCount =
     listing?.photos.length ??
     (guestMode && !listing?.listingId ? guestPendingPhotos.workFiles.length : 0);
@@ -444,14 +443,6 @@ export function KfListingForm({
             if (index <= activeStep) goToStep(index);
           }}
         />
-        {currentStepMeta ? (
-          <div className="kf-wizard-step-banner">
-            <p className="kf-wizard-step-kicker">
-              Step {activeStep + 1} of {LISTING_FORM_STEPS.length}
-            </p>
-            <h2 className="kf-wizard-step-heading">{currentStepMeta.label}</h2>
-          </div>
-        ) : null}
         {listing?.listingId &&
           listing.moderationStatus === "PENDING" &&
           listing.status === "PUBLISHED" && (
