@@ -532,17 +532,18 @@ export function KfListingForm({
           className={stepPanelClass(activeStep === 1)}
           hidden={stepIsHidden(1)}
         >
+          <h2 className="kf-location-step-title">Area you serve</h2>
           <p className="kf-wizard-step-lead kf-wizard-step-lead--compact">
-            Set your pin on the map, then choose what customers see.
+            Name your area, choose how much to show on the map, then confirm the pin.
           </p>
           <div className="kf-wizard-fields kf-listing-flow-stack kf-listing-flow-stack--map">
             <label className="kf-label">
-              Neighbourhood / landmark (shown publicly)
+              Area name (shown on your listing)
               <input
                 name="locationLabel"
                 required
                 defaultValue={listing?.locationLabel ?? ""}
-                placeholder="e.g. Near Maponya Mall, Soweto"
+                placeholder="e.g. Soweto, Alexandra, Sandton"
                 className="kf-input kf-input-compact mt-1"
               />
             </label>
