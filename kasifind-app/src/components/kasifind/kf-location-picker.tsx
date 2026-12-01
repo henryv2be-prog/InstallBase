@@ -18,6 +18,8 @@ type Props = {
   /** When false, omit the Leaflet map (mobile admin page scroll). */
   showMap?: boolean;
   mapInteractive?: boolean;
+  /** Fires when the pin is placed or moved (wizard area label suggestions). */
+  onPinChange?: (latitude: number, longitude: number) => void;
 };
 
 export function KfLocationPicker({
@@ -26,6 +28,7 @@ export function KfLocationPicker({
   initialHideExactLocation,
   showMap = true,
   mapInteractive = true,
+  onPinChange,
 }: Props) {
   const toast = useKfToast();
   const gpsAutoStartedRef = useRef(false);
@@ -44,10 +47,20 @@ export function KfLocationPicker({
 
   const approximate = hideExactLocation;
 
-  const applyPosition = useCallback((lat: number, lng: number) => {
-    setLatitude(lat);
-    setLongitude(lng);
-    setPinPlaced(true);
+  const applyPosition = useCallback(
+    (lat: number, lng: number) => {
+      setLatitude(lat);
+      setLongitude(lng);
+      setPinPlaced(true);
+      onPinChange?.(lat, lng);
+    },
+    [onPinChange]
+  );
+
+  useEffect(() => {
+    if (!pinPlaced || !onPinChange) return;
+    onPinChange(latitude, longitude);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- initial saved pin only
   }, []);
 
   const useMyLocation = useCallback(async () => {
