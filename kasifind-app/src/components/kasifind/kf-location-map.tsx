@@ -183,6 +183,17 @@ export function KfLocationMap({
 
   useEffect(() => {
     if (!mapReady) return;
+    const container = containerRef.current;
+    if (!container || typeof ResizeObserver === "undefined") return undefined;
+    const ro = new ResizeObserver(() => {
+      mapRef.current?.invalidateSize();
+    });
+    ro.observe(container);
+    return () => ro.disconnect();
+  }, [mapReady]);
+
+  useEffect(() => {
+    if (!mapReady) return;
     const map = mapRef.current;
     if (!map || !interactive) return;
 
