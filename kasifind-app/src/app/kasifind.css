@@ -177,6 +177,10 @@
   .kf-provider-media img {
     clip-path: inset(0.6px);
   }
+
+  .kf-listing-page-hero .kf-listing-profile-hero-img {
+    clip-path: inset(0.6px);
+  }
 }
 
 .kf-listing-image-wrap {

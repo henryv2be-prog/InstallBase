@@ -29,7 +29,7 @@ export function KfListingPageHero({
   reviewCount,
 }: KfListingPageHeroProps) {
   return (
-    <header className="kf-card kf-listing-page-hero mt-3 overflow-hidden kf-animate-in sm:mt-4">
+    <header className="kf-card kf-listing-page-hero mt-3 overflow-hidden sm:mt-4">
       <div className="kf-trust-strip kf-listing-page-hero-trust">
         <span className="kf-trust-pill">
           <ShieldCheck className="h-3.5 w-3.5" aria-hidden />
@@ -45,7 +45,7 @@ export function KfListingPageHero({
           priority
         />
       ) : null}
-      <div className="kf-listing-hero-identity relative bg-[var(--kf-stone)]">
+      <div className="kf-listing-hero-identity kf-animate-in relative bg-[var(--kf-stone)]">
         {!profileImageUrl && workPhotoCount > 0 ? (
           <div className="kf-business-avatar-placeholder mx-auto sm:mx-0" aria-hidden>
             <Building2 className="h-8 w-8 opacity-80" />
