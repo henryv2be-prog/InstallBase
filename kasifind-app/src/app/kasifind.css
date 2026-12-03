@@ -7386,7 +7386,10 @@ body.kf-listing-flow-active .kf-classic-wizard-body {
   pointer-events: none;
 }
 
-.kf-provider-media--cover .kf-kasiverified-badge--overlay {
+.kf-provider-media .kf-kasiverified-badge--overlay {
+  top: auto;
+  bottom: 0.65rem;
+  right: 0.65rem;
   pointer-events: auto;
 }
 
