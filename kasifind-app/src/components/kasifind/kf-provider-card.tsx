@@ -162,6 +162,8 @@ export function KfProviderCard({
         waUrl={waUrl}
         callPhone={callPhone}
         directionsUrl={directionsUrl}
+        photoUrls={p.photoUrls}
+        profileImageUrl={p.profileImageUrl}
         contactCtaLabel={contactCtaLabel}
       />
     </li>

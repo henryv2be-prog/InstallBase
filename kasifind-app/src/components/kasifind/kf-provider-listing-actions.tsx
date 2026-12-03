@@ -11,6 +11,7 @@ export type KfProviderListingActionsProps = {
   manageLabel: string;
   listingId: string | null;
   displayName: string | null;
+  shareImageUrl?: string | null;
   shareEnabled: boolean;
   /** Home hero uses full-width stacked buttons; insights uses a compact row. */
   layout?: "hero" | "inline";
@@ -22,6 +23,7 @@ export function KfProviderListingActions({
   manageLabel,
   listingId,
   displayName,
+  shareImageUrl = null,
   shareEnabled,
   layout = "inline",
   hint = null,
@@ -38,18 +40,23 @@ export function KfProviderListingActions({
         displayName: displayName ?? "My listing",
         origin: window.location.origin,
         audience: "provider",
+        shareImageUrl,
       });
       if (result.mode === "clipboard") {
         toast.success("Listing link copied — paste it in WhatsApp, SMS, or email.");
       } else if (result.mode === "native_share") {
-        toast.success("Thanks for sharing your listing!");
+        toast.success(
+          result.imageAttached
+            ? "Share sheet opened with your listing photo and link."
+            : "Thanks for sharing your listing!"
+        );
       }
     } catch {
       toast.error("Could not share your listing. Try again.");
     } finally {
       setSharing(false);
     }
-  }, [displayName, listingId, shareEnabled, toast]);
+  }, [displayName, listingId, shareEnabled, shareImageUrl, toast]);
 
   const layoutClass =
     layout === "hero" ? "kf-provider-listing-actions--hero" : "kf-provider-listing-actions--inline";

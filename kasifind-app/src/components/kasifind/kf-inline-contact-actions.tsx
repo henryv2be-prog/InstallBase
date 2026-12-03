@@ -13,6 +13,7 @@ type Props = {
   waUrl: string | null;
   callPhone: string;
   directionsUrl: string | null;
+  shareImageUrl?: string | null;
   /** Search cards use grouped footer chips; strip is full-bleed legacy layout. */
   variant?: "card" | "strip";
   className?: string;
@@ -28,6 +29,7 @@ export function KfInlineContactActions({
   waUrl,
   callPhone,
   directionsUrl,
+  shareImageUrl = null,
   variant = "card",
   className = "",
 }: Props) {
@@ -46,6 +48,7 @@ export function KfInlineContactActions({
         displayName,
         origin: window.location.origin,
         audience: "customer",
+        shareImageUrl,
       });
       if (result.mode === "cancelled") return;
       trackKfEvent("LISTING_SHARE", { listingId, query: "audience:customer" });
@@ -59,7 +62,7 @@ export function KfInlineContactActions({
     } finally {
       setSharing(false);
     }
-  }, [displayName, listingId, toast]);
+  }, [displayName, listingId, shareImageUrl, toast]);
 
   if (!canWhatsApp && !canCall && !canDirections && !listingId) return null;
 

@@ -8,6 +8,7 @@ import { KfProviderLocationMap } from "@/components/kasifind/kf-provider-locatio
 import { publicListingShowsContactBar } from "@/lib/kasifind/listing-contact-links";
 import { pickDirectionsUrl } from "@/lib/kasifind/navigation-urls";
 import type { PublicMapLocation } from "@/lib/kasifind/location-display";
+import { pickListingShareImageUrl } from "@/lib/kasifind/listing-share-image";
 import { buildWhatsAppUrl, defaultEnquiryMessage } from "@/lib/kasifind/whatsapp";
 
 export type KfListingPublicContentProps = {
@@ -90,6 +91,8 @@ export function KfListingPublicContent({
     alt: `Work sample ${i + 1} from ${displayName}`,
   }));
 
+  const shareImageUrl = pickListingShareImageUrl(photos, profileImageUrl);
+
   const rootClass = embedded ? "kf-wizard-listing-preview" : undefined;
 
   return (
@@ -130,6 +133,7 @@ export function KfListingPublicContent({
           waUrl={waUrl}
           callPhone={phone}
           directionsUrl={directionsUrl}
+          shareImageUrl={shareImageUrl}
         />
       ) : null}
     </div>
