@@ -111,6 +111,38 @@ export async function kfAdminSetListingFeaturedAction(formData: FormData): Promi
   await kfAdminSetListingFeatured(formData);
 }
 
+export async function kfAdminSetListingKasiVerified(formData: FormData) {
+  const guard = dbGuard();
+  if (guard) return guard;
+  const auth = await requireKasiFindAdmin();
+  if ("error" in auth) return auth;
+
+  const listingId = (formData.get("listingId") as string | null)?.trim();
+  const kasiVerified = formData.get("kasiVerified") === "true";
+  if (!listingId) return { error: "Listing id required." };
+
+  const kf = getKasiFindPrisma();
+  await kf.kfProviderListing.update({
+    where: { id: listingId },
+    data: { kasiVerified },
+  });
+  await audit(
+    auth.user.id,
+    kasiVerified ? "listing.kasi_verified" : "listing.kasi_unverified",
+    listingId
+  );
+  revalidatePath("/admin/listings");
+  revalidatePath(`/admin/listings/${listingId}`);
+  revalidatePath("/admin/users");
+  revalidatePath("/");
+  revalidatePath(`/providers/${listingId}`);
+  return { success: true };
+}
+
+export async function kfAdminSetListingKasiVerifiedAction(formData: FormData): Promise<void> {
+  await kfAdminSetListingKasiVerified(formData);
+}
+
 export async function kfAdminUnpublishListing(formData: FormData) {
   const guard = dbGuard();
   if (guard) return guard;

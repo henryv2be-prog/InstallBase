@@ -31,6 +31,7 @@ export type PublicListingView = {
   }[];
   averageRating: number | null;
   reviewCount: number;
+  kasiVerified: boolean;
 };
 
 type ListingWithRelations = NonNullable<
@@ -96,6 +97,7 @@ async function toPublicListingView(listing: ListingWithRelations): Promise<Publi
     })),
     averageRating,
     reviewCount,
+    kasiVerified: listing.kasiVerified,
   };
 }
 

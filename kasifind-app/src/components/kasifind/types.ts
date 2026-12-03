@@ -16,6 +16,7 @@ export type KfSearchResult = {
   averageRating: number | null;
   reviewCount: number;
   map: PublicMapLocation;
+  kasiVerified: boolean;
 };
 
 export type KfCategory = {

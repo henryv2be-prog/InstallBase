@@ -17,6 +17,7 @@ import { useKfListingImpression } from "@/components/kasifind/use-kf-listing-imp
 import { KfListingContactFooter } from "@/components/kasifind/kf-listing-contact-footer";
 import { pickDirectionsUrl } from "@/lib/kasifind/navigation-urls";
 import { saveDiscoveryScroll } from "@/lib/kasifind/discovery-scroll";
+import { KfKasiVerifiedBadge } from "@/components/kasifind/kf-kasiverified-badge";
 
 type Props = {
   provider: KfSearchResult;
@@ -129,9 +130,12 @@ export function KfProviderCard({
             className="kf-provider-card-body kf-animate-in"
             style={{ animationDelay: `${Math.min(index, 8) * 40}ms` }}
           >
-            <h3 className="kf-provider-card-title group-hover:text-[var(--kf-forest)]">
-              {p.displayName}
-            </h3>
+            <div className="kf-provider-card-title-row">
+              <h3 className="kf-provider-card-title group-hover:text-[var(--kf-forest)]">
+                {p.displayName}
+              </h3>
+              {p.kasiVerified ? <KfKasiVerifiedBadge compact /> : null}
+            </div>
             {primaryCategory ? (
               <p className="kf-provider-card-category">{primaryCategory}</p>
             ) : null}

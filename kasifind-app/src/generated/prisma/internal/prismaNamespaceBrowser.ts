@@ -132,6 +132,7 @@ export const KfProviderListingScalarFieldEnum = {
   profileImageUrl: 'profileImageUrl',
   featured: 'featured',
   featuredAt: 'featuredAt',
+  kasiVerified: 'kasiVerified',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const

@@ -54,6 +54,7 @@ export type KfProviderListingMinAggregateOutputType = {
   profileImageUrl: string | null
   featured: boolean | null
   featuredAt: Date | null
+  kasiVerified: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -76,6 +77,7 @@ export type KfProviderListingMaxAggregateOutputType = {
   profileImageUrl: string | null
   featured: boolean | null
   featuredAt: Date | null
+  kasiVerified: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -98,6 +100,7 @@ export type KfProviderListingCountAggregateOutputType = {
   profileImageUrl: number
   featured: number
   featuredAt: number
+  kasiVerified: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -132,6 +135,7 @@ export type KfProviderListingMinAggregateInputType = {
   profileImageUrl?: true
   featured?: true
   featuredAt?: true
+  kasiVerified?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -154,6 +158,7 @@ export type KfProviderListingMaxAggregateInputType = {
   profileImageUrl?: true
   featured?: true
   featuredAt?: true
+  kasiVerified?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -176,6 +181,7 @@ export type KfProviderListingCountAggregateInputType = {
   profileImageUrl?: true
   featured?: true
   featuredAt?: true
+  kasiVerified?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -285,6 +291,7 @@ export type KfProviderListingGroupByOutputType = {
   profileImageUrl: string | null
   featured: boolean
   featuredAt: Date | null
+  kasiVerified: boolean
   createdAt: Date
   updatedAt: Date
   _count: KfProviderListingCountAggregateOutputType | null
@@ -330,6 +337,7 @@ export type KfProviderListingWhereInput = {
   profileImageUrl?: Prisma.StringNullableFilter<"KfProviderListing"> | string | null
   featured?: Prisma.BoolFilter<"KfProviderListing"> | boolean
   featuredAt?: Prisma.DateTimeNullableFilter<"KfProviderListing"> | Date | string | null
+  kasiVerified?: Prisma.BoolFilter<"KfProviderListing"> | boolean
   createdAt?: Prisma.DateTimeFilter<"KfProviderListing"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"KfProviderListing"> | Date | string
   user?: Prisma.XOR<Prisma.KfUserScalarRelationFilter, Prisma.KfUserWhereInput>
@@ -361,6 +369,7 @@ export type KfProviderListingOrderByWithRelationInput = {
   profileImageUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   featured?: Prisma.SortOrder
   featuredAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  kasiVerified?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   user?: Prisma.KfUserOrderByWithRelationInput
@@ -395,6 +404,7 @@ export type KfProviderListingWhereUniqueInput = Prisma.AtLeast<{
   profileImageUrl?: Prisma.StringNullableFilter<"KfProviderListing"> | string | null
   featured?: Prisma.BoolFilter<"KfProviderListing"> | boolean
   featuredAt?: Prisma.DateTimeNullableFilter<"KfProviderListing"> | Date | string | null
+  kasiVerified?: Prisma.BoolFilter<"KfProviderListing"> | boolean
   createdAt?: Prisma.DateTimeFilter<"KfProviderListing"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"KfProviderListing"> | Date | string
   user?: Prisma.XOR<Prisma.KfUserScalarRelationFilter, Prisma.KfUserWhereInput>
@@ -426,6 +436,7 @@ export type KfProviderListingOrderByWithAggregationInput = {
   profileImageUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   featured?: Prisma.SortOrder
   featuredAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  kasiVerified?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.KfProviderListingCountOrderByAggregateInput
@@ -456,6 +467,7 @@ export type KfProviderListingScalarWhereWithAggregatesInput = {
   profileImageUrl?: Prisma.StringNullableWithAggregatesFilter<"KfProviderListing"> | string | null
   featured?: Prisma.BoolWithAggregatesFilter<"KfProviderListing"> | boolean
   featuredAt?: Prisma.DateTimeNullableWithAggregatesFilter<"KfProviderListing"> | Date | string | null
+  kasiVerified?: Prisma.BoolWithAggregatesFilter<"KfProviderListing"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"KfProviderListing"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"KfProviderListing"> | Date | string
 }
@@ -477,6 +489,7 @@ export type KfProviderListingCreateInput = {
   profileImageUrl?: string | null
   featured?: boolean
   featuredAt?: Date | string | null
+  kasiVerified?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   user: Prisma.KfUserCreateNestedOneWithoutListingInput
@@ -508,6 +521,7 @@ export type KfProviderListingUncheckedCreateInput = {
   profileImageUrl?: string | null
   featured?: boolean
   featuredAt?: Date | string | null
+  kasiVerified?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   categories?: Prisma.KfListingCategoryUncheckedCreateNestedManyWithoutListingInput
@@ -537,6 +551,7 @@ export type KfProviderListingUpdateInput = {
   profileImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   featuredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  kasiVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.KfUserUpdateOneRequiredWithoutListingNestedInput
@@ -568,6 +583,7 @@ export type KfProviderListingUncheckedUpdateInput = {
   profileImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   featuredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  kasiVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   categories?: Prisma.KfListingCategoryUncheckedUpdateManyWithoutListingNestedInput
@@ -598,6 +614,7 @@ export type KfProviderListingCreateManyInput = {
   profileImageUrl?: string | null
   featured?: boolean
   featuredAt?: Date | string | null
+  kasiVerified?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -619,6 +636,7 @@ export type KfProviderListingUpdateManyMutationInput = {
   profileImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   featuredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  kasiVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -641,6 +659,7 @@ export type KfProviderListingUncheckedUpdateManyInput = {
   profileImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   featuredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  kasiVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -668,6 +687,7 @@ export type KfProviderListingCountOrderByAggregateInput = {
   profileImageUrl?: Prisma.SortOrder
   featured?: Prisma.SortOrder
   featuredAt?: Prisma.SortOrder
+  kasiVerified?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -695,6 +715,7 @@ export type KfProviderListingMaxOrderByAggregateInput = {
   profileImageUrl?: Prisma.SortOrder
   featured?: Prisma.SortOrder
   featuredAt?: Prisma.SortOrder
+  kasiVerified?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -717,6 +738,7 @@ export type KfProviderListingMinOrderByAggregateInput = {
   profileImageUrl?: Prisma.SortOrder
   featured?: Prisma.SortOrder
   featuredAt?: Prisma.SortOrder
+  kasiVerified?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -912,6 +934,7 @@ export type KfProviderListingCreateWithoutUserInput = {
   profileImageUrl?: string | null
   featured?: boolean
   featuredAt?: Date | string | null
+  kasiVerified?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   categories?: Prisma.KfListingCategoryCreateNestedManyWithoutListingInput
@@ -941,6 +964,7 @@ export type KfProviderListingUncheckedCreateWithoutUserInput = {
   profileImageUrl?: string | null
   featured?: boolean
   featuredAt?: Date | string | null
+  kasiVerified?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   categories?: Prisma.KfListingCategoryUncheckedCreateNestedManyWithoutListingInput
@@ -986,6 +1010,7 @@ export type KfProviderListingUpdateWithoutUserInput = {
   profileImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   featuredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  kasiVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   categories?: Prisma.KfListingCategoryUpdateManyWithoutListingNestedInput
@@ -1015,6 +1040,7 @@ export type KfProviderListingUncheckedUpdateWithoutUserInput = {
   profileImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   featuredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  kasiVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   categories?: Prisma.KfListingCategoryUncheckedUpdateManyWithoutListingNestedInput
@@ -1044,6 +1070,7 @@ export type KfProviderListingCreateWithoutCategoriesInput = {
   profileImageUrl?: string | null
   featured?: boolean
   featuredAt?: Date | string | null
+  kasiVerified?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   user: Prisma.KfUserCreateNestedOneWithoutListingInput
@@ -1074,6 +1101,7 @@ export type KfProviderListingUncheckedCreateWithoutCategoriesInput = {
   profileImageUrl?: string | null
   featured?: boolean
   featuredAt?: Date | string | null
+  kasiVerified?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   services?: Prisma.KfProviderServiceUncheckedCreateNestedManyWithoutListingInput
@@ -1118,6 +1146,7 @@ export type KfProviderListingUpdateWithoutCategoriesInput = {
   profileImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   featuredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  kasiVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.KfUserUpdateOneRequiredWithoutListingNestedInput
@@ -1148,6 +1177,7 @@ export type KfProviderListingUncheckedUpdateWithoutCategoriesInput = {
   profileImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   featuredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  kasiVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   services?: Prisma.KfProviderServiceUncheckedUpdateManyWithoutListingNestedInput
@@ -1176,6 +1206,7 @@ export type KfProviderListingCreateWithoutServicesInput = {
   profileImageUrl?: string | null
   featured?: boolean
   featuredAt?: Date | string | null
+  kasiVerified?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   user: Prisma.KfUserCreateNestedOneWithoutListingInput
@@ -1206,6 +1237,7 @@ export type KfProviderListingUncheckedCreateWithoutServicesInput = {
   profileImageUrl?: string | null
   featured?: boolean
   featuredAt?: Date | string | null
+  kasiVerified?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   categories?: Prisma.KfListingCategoryUncheckedCreateNestedManyWithoutListingInput
@@ -1250,6 +1282,7 @@ export type KfProviderListingUpdateWithoutServicesInput = {
   profileImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   featuredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  kasiVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.KfUserUpdateOneRequiredWithoutListingNestedInput
@@ -1280,6 +1313,7 @@ export type KfProviderListingUncheckedUpdateWithoutServicesInput = {
   profileImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   featuredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  kasiVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   categories?: Prisma.KfListingCategoryUncheckedUpdateManyWithoutListingNestedInput
@@ -1308,6 +1342,7 @@ export type KfProviderListingCreateWithoutPhotosInput = {
   profileImageUrl?: string | null
   featured?: boolean
   featuredAt?: Date | string | null
+  kasiVerified?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   user: Prisma.KfUserCreateNestedOneWithoutListingInput
@@ -1338,6 +1373,7 @@ export type KfProviderListingUncheckedCreateWithoutPhotosInput = {
   profileImageUrl?: string | null
   featured?: boolean
   featuredAt?: Date | string | null
+  kasiVerified?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   categories?: Prisma.KfListingCategoryUncheckedCreateNestedManyWithoutListingInput
@@ -1382,6 +1418,7 @@ export type KfProviderListingUpdateWithoutPhotosInput = {
   profileImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   featuredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  kasiVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.KfUserUpdateOneRequiredWithoutListingNestedInput
@@ -1412,6 +1449,7 @@ export type KfProviderListingUncheckedUpdateWithoutPhotosInput = {
   profileImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   featuredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  kasiVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   categories?: Prisma.KfListingCategoryUncheckedUpdateManyWithoutListingNestedInput
@@ -1440,6 +1478,7 @@ export type KfProviderListingCreateWithoutReviewsInput = {
   profileImageUrl?: string | null
   featured?: boolean
   featuredAt?: Date | string | null
+  kasiVerified?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   user: Prisma.KfUserCreateNestedOneWithoutListingInput
@@ -1470,6 +1509,7 @@ export type KfProviderListingUncheckedCreateWithoutReviewsInput = {
   profileImageUrl?: string | null
   featured?: boolean
   featuredAt?: Date | string | null
+  kasiVerified?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   categories?: Prisma.KfListingCategoryUncheckedCreateNestedManyWithoutListingInput
@@ -1514,6 +1554,7 @@ export type KfProviderListingUpdateWithoutReviewsInput = {
   profileImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   featuredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  kasiVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.KfUserUpdateOneRequiredWithoutListingNestedInput
@@ -1544,6 +1585,7 @@ export type KfProviderListingUncheckedUpdateWithoutReviewsInput = {
   profileImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   featuredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  kasiVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   categories?: Prisma.KfListingCategoryUncheckedUpdateManyWithoutListingNestedInput
@@ -1572,6 +1614,7 @@ export type KfProviderListingCreateWithoutReportsInput = {
   profileImageUrl?: string | null
   featured?: boolean
   featuredAt?: Date | string | null
+  kasiVerified?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   user: Prisma.KfUserCreateNestedOneWithoutListingInput
@@ -1602,6 +1645,7 @@ export type KfProviderListingUncheckedCreateWithoutReportsInput = {
   profileImageUrl?: string | null
   featured?: boolean
   featuredAt?: Date | string | null
+  kasiVerified?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   categories?: Prisma.KfListingCategoryUncheckedCreateNestedManyWithoutListingInput
@@ -1646,6 +1690,7 @@ export type KfProviderListingUpdateWithoutReportsInput = {
   profileImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   featuredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  kasiVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.KfUserUpdateOneRequiredWithoutListingNestedInput
@@ -1676,6 +1721,7 @@ export type KfProviderListingUncheckedUpdateWithoutReportsInput = {
   profileImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   featuredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  kasiVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   categories?: Prisma.KfListingCategoryUncheckedUpdateManyWithoutListingNestedInput
@@ -1704,6 +1750,7 @@ export type KfProviderListingCreateWithoutAssistanceRequestsInput = {
   profileImageUrl?: string | null
   featured?: boolean
   featuredAt?: Date | string | null
+  kasiVerified?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   user: Prisma.KfUserCreateNestedOneWithoutListingInput
@@ -1734,6 +1781,7 @@ export type KfProviderListingUncheckedCreateWithoutAssistanceRequestsInput = {
   profileImageUrl?: string | null
   featured?: boolean
   featuredAt?: Date | string | null
+  kasiVerified?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   categories?: Prisma.KfListingCategoryUncheckedCreateNestedManyWithoutListingInput
@@ -1778,6 +1826,7 @@ export type KfProviderListingUpdateWithoutAssistanceRequestsInput = {
   profileImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   featuredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  kasiVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.KfUserUpdateOneRequiredWithoutListingNestedInput
@@ -1808,6 +1857,7 @@ export type KfProviderListingUncheckedUpdateWithoutAssistanceRequestsInput = {
   profileImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   featuredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  kasiVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   categories?: Prisma.KfListingCategoryUncheckedUpdateManyWithoutListingNestedInput
@@ -1836,6 +1886,7 @@ export type KfProviderListingCreateWithoutAssistanceAuditEntriesInput = {
   profileImageUrl?: string | null
   featured?: boolean
   featuredAt?: Date | string | null
+  kasiVerified?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   user: Prisma.KfUserCreateNestedOneWithoutListingInput
@@ -1866,6 +1917,7 @@ export type KfProviderListingUncheckedCreateWithoutAssistanceAuditEntriesInput =
   profileImageUrl?: string | null
   featured?: boolean
   featuredAt?: Date | string | null
+  kasiVerified?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   categories?: Prisma.KfListingCategoryUncheckedCreateNestedManyWithoutListingInput
@@ -1910,6 +1962,7 @@ export type KfProviderListingUpdateWithoutAssistanceAuditEntriesInput = {
   profileImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   featuredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  kasiVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.KfUserUpdateOneRequiredWithoutListingNestedInput
@@ -1940,6 +1993,7 @@ export type KfProviderListingUncheckedUpdateWithoutAssistanceAuditEntriesInput =
   profileImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   featuredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  kasiVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   categories?: Prisma.KfListingCategoryUncheckedUpdateManyWithoutListingNestedInput
@@ -1968,6 +2022,7 @@ export type KfProviderListingCreateWithoutAnalyticsEventsInput = {
   profileImageUrl?: string | null
   featured?: boolean
   featuredAt?: Date | string | null
+  kasiVerified?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   user: Prisma.KfUserCreateNestedOneWithoutListingInput
@@ -1998,6 +2053,7 @@ export type KfProviderListingUncheckedCreateWithoutAnalyticsEventsInput = {
   profileImageUrl?: string | null
   featured?: boolean
   featuredAt?: Date | string | null
+  kasiVerified?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   categories?: Prisma.KfListingCategoryUncheckedCreateNestedManyWithoutListingInput
@@ -2042,6 +2098,7 @@ export type KfProviderListingUpdateWithoutAnalyticsEventsInput = {
   profileImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   featuredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  kasiVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.KfUserUpdateOneRequiredWithoutListingNestedInput
@@ -2072,6 +2129,7 @@ export type KfProviderListingUncheckedUpdateWithoutAnalyticsEventsInput = {
   profileImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   featuredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  kasiVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   categories?: Prisma.KfListingCategoryUncheckedUpdateManyWithoutListingNestedInput
@@ -2195,6 +2253,7 @@ export type KfProviderListingSelect<ExtArgs extends runtime.Types.Extensions.Int
   profileImageUrl?: boolean
   featured?: boolean
   featuredAt?: boolean
+  kasiVerified?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   user?: boolean | Prisma.KfUserDefaultArgs<ExtArgs>
@@ -2227,6 +2286,7 @@ export type KfProviderListingSelectCreateManyAndReturn<ExtArgs extends runtime.T
   profileImageUrl?: boolean
   featured?: boolean
   featuredAt?: boolean
+  kasiVerified?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   user?: boolean | Prisma.KfUserDefaultArgs<ExtArgs>
@@ -2250,6 +2310,7 @@ export type KfProviderListingSelectUpdateManyAndReturn<ExtArgs extends runtime.T
   profileImageUrl?: boolean
   featured?: boolean
   featuredAt?: boolean
+  kasiVerified?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   user?: boolean | Prisma.KfUserDefaultArgs<ExtArgs>
@@ -2273,11 +2334,12 @@ export type KfProviderListingSelectScalar = {
   profileImageUrl?: boolean
   featured?: boolean
   featuredAt?: boolean
+  kasiVerified?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type KfProviderListingOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "displayName" | "description" | "phone" | "whatsapp" | "latitude" | "longitude" | "locationLabel" | "hideExactLocation" | "priceHint" | "hoursNote" | "status" | "moderationStatus" | "profileImageUrl" | "featured" | "featuredAt" | "createdAt" | "updatedAt", ExtArgs["result"]["kfProviderListing"]>
+export type KfProviderListingOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "displayName" | "description" | "phone" | "whatsapp" | "latitude" | "longitude" | "locationLabel" | "hideExactLocation" | "priceHint" | "hoursNote" | "status" | "moderationStatus" | "profileImageUrl" | "featured" | "featuredAt" | "kasiVerified" | "createdAt" | "updatedAt", ExtArgs["result"]["kfProviderListing"]>
 export type KfProviderListingInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.KfUserDefaultArgs<ExtArgs>
   categories?: boolean | Prisma.KfProviderListing$categoriesArgs<ExtArgs>
@@ -2328,6 +2390,7 @@ export type $KfProviderListingPayload<ExtArgs extends runtime.Types.Extensions.I
     profileImageUrl: string | null
     featured: boolean
     featuredAt: Date | null
+    kasiVerified: boolean
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["kfProviderListing"]>
@@ -2779,6 +2842,7 @@ export interface KfProviderListingFieldRefs {
   readonly profileImageUrl: Prisma.FieldRef<"KfProviderListing", 'String'>
   readonly featured: Prisma.FieldRef<"KfProviderListing", 'Boolean'>
   readonly featuredAt: Prisma.FieldRef<"KfProviderListing", 'DateTime'>
+  readonly kasiVerified: Prisma.FieldRef<"KfProviderListing", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"KfProviderListing", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"KfProviderListing", 'DateTime'>
 }

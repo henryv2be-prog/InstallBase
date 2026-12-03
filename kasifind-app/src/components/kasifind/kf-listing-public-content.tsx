@@ -28,6 +28,7 @@ export type KfListingPublicContentProps = {
   ownerPreview: boolean;
   averageRating?: number | null;
   reviewCount?: number;
+  kasiVerified?: boolean;
   reviews?: {
     id: string;
     rating: number;
@@ -61,6 +62,7 @@ export function KfListingPublicContent({
   ownerPreview,
   averageRating = null,
   reviewCount = 0,
+  kasiVerified = false,
   reviews = [],
   embedded = false,
   contactBar,
@@ -107,6 +109,7 @@ export function KfListingPublicContent({
         hoursNote={hoursNote}
         averageRating={averageRating}
         reviewCount={reviewCount}
+        kasiVerified={kasiVerified}
       />
 
       <KfListingDetailTabs

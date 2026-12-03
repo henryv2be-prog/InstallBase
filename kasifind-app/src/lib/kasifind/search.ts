@@ -40,6 +40,7 @@ export type ProviderSearchHit = {
   averageRating: number | null;
   reviewCount: number;
   map: PublicMapLocation;
+  kasiVerified: boolean;
 };
 
 type ListingRow = Awaited<ReturnType<typeof fetchListingCandidates>>[number];
@@ -143,6 +144,7 @@ function mapListingToHit(
     ),
     relevanceTotal: relevance.total,
     featured: listing.featured,
+    kasiVerified: listing.kasiVerified,
   };
 }
 
