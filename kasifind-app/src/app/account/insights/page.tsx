@@ -18,6 +18,7 @@ import {
 } from "@/components/kasifind/kf-listing-assistance-provider";
 import { KfProviderListingActions } from "@/components/kasifind/kf-provider-listing-actions";
 import { loginPathWithNext } from "@/lib/kasifind/auth-redirect";
+import { pickListingShareImageUrl } from "@/lib/kasifind/listing-share-image";
 import { KfProviderHubNav } from "@/components/kasifind/kf-provider-hub-nav";
 
 export const dynamic = "force-dynamic";
@@ -132,6 +133,10 @@ export default async function ProviderInsightsPage() {
           manageLabel="Edit listing"
           listingId={listing.id}
           displayName={listing.displayName}
+          shareImageUrl={pickListingShareImageUrl(
+            listing.photos.map((p) => p.url),
+            listing.profileImageUrl
+          )}
           shareEnabled={
             listing.status === "PUBLISHED" && listing.moderationStatus === "APPROVED"
           }

@@ -9,6 +9,7 @@ type Props = {
   waUrl: string | null;
   callPhone: string;
   directionsUrl: string | null;
+  shareImageUrl?: string | null;
 };
 
 /** Fixed listing contact strip — playful CTA line + same four icon actions as search cards. */
@@ -18,6 +19,7 @@ export function KfListingPersistentContactBar({
   waUrl,
   callPhone,
   directionsUrl,
+  shareImageUrl = null,
 }: Props) {
   const ctaLabel = useListingPageContactCtaLabel(listingId);
 
@@ -31,6 +33,7 @@ export function KfListingPersistentContactBar({
           waUrl={waUrl}
           callPhone={callPhone}
           directionsUrl={directionsUrl}
+          shareImageUrl={shareImageUrl}
           variant="card"
           className="kf-listing-persistent-contact-actions"
         />

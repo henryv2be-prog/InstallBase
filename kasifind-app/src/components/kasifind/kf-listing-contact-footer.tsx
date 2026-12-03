@@ -2,6 +2,7 @@
 
 import { KfInlineContactActions } from "@/components/kasifind/kf-inline-contact-actions";
 import { useListingPageContactCtaLabel } from "@/components/kasifind/use-listing-page-contact-cta-label";
+import { pickListingShareImageUrl } from "@/lib/kasifind/listing-share-image";
 
 type Props = {
   listingId: string;
@@ -11,6 +12,8 @@ type Props = {
   directionsUrl: string | null;
   /** When omitted (e.g. profile page), picks one stable phrase for this listing. */
   contactCtaLabel?: string;
+  photoUrls?: string[];
+  profileImageUrl?: string | null;
   className?: string;
 };
 
@@ -45,9 +48,12 @@ export function KfListingContactFooter({
   callPhone,
   directionsUrl,
   contactCtaLabel,
+  photoUrls = [],
+  profileImageUrl = null,
   className = "",
 }: Props) {
   const label = useListingPageContactCtaLabel(listingId, contactCtaLabel);
+  const shareImageUrl = pickListingShareImageUrl(photoUrls, profileImageUrl);
 
   if (!shouldShowFooter(waUrl, callPhone, directionsUrl, listingId)) return null;
 
@@ -60,6 +66,7 @@ export function KfListingContactFooter({
         waUrl={waUrl}
         callPhone={callPhone}
         directionsUrl={directionsUrl}
+        shareImageUrl={shareImageUrl}
         variant="card"
       />
     </div>
