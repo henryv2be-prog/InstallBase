@@ -38,16 +38,25 @@ export function KfListingPageHero({
           <ShieldCheck className="h-3.5 w-3.5" aria-hidden />
           Local listing
         </span>
-        {kasiVerified ? <KfKasiVerifiedBadge /> : null}
       </div>
       {profileImageUrl ? (
-        <KfListingProfileHero src={profileImageUrl} alt={displayName} />
+        <div className="kf-listing-hero-media-wrap">
+          <KfListingProfileHero src={profileImageUrl} alt={displayName} />
+          {kasiVerified ? <KfKasiVerifiedBadge overlay /> : null}
+        </div>
       ) : workPhotoCount === 0 ? (
-        <KfListingNoPhotoPlaceholder
-          displayName={displayName}
-          className="kf-listing-hero-no-photo kf-listing-no-photo-art"
-          priority
-        />
+        <div className="kf-listing-hero-media-wrap">
+          <KfListingNoPhotoPlaceholder
+            displayName={displayName}
+            className="kf-listing-hero-no-photo kf-listing-no-photo-art"
+            priority
+          />
+          {kasiVerified ? <KfKasiVerifiedBadge overlay /> : null}
+        </div>
+      ) : kasiVerified ? (
+        <div className="kf-listing-hero-media-wrap kf-listing-hero-media-wrap--chip">
+          <KfKasiVerifiedBadge overlay compact />
+        </div>
       ) : null}
       <div className="kf-listing-hero-identity kf-animate-in relative bg-[var(--kf-stone)]">
         {!profileImageUrl && workPhotoCount > 0 ? (
