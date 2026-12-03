@@ -6,6 +6,8 @@ const ACTION_LABELS: Record<string, string> = {
   "listing.disabled": "Disabled listing",
   "listing.featured": "Featured listing",
   "listing.unfeatured": "Removed featured flag",
+  "listing.kasi_verified": "Enabled KasiVerified",
+  "listing.kasi_unverified": "Removed KasiVerified",
   "listing.unpublished": "Unpublished listing",
   "listing.deleted": "Deleted listing",
   "listing.admin_edit": "Edited listing (admin)",

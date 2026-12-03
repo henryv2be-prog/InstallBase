@@ -84,7 +84,8 @@ export function KfAdminProvidersDetail({ user }: Props) {
             <p className="text-sm font-semibold">{listing.displayName}</p>
             <p className="text-sm text-[var(--kf-muted)]">
               {listing.status} · {listing.moderationStatus}
-              {listing.featured ? " · Featured" : ""} · {listing.locationLabel}
+              {listing.featured ? " · Featured" : ""}
+              {listing.kasiVerified ? " · KasiVerified" : ""} · {listing.locationLabel}
             </p>
             <p className="mt-1 text-xs text-[var(--kf-muted)]">
               {listing.reviewCount} reviews · {listing.reportCount} reports · Updated{" "}
@@ -102,7 +103,12 @@ export function KfAdminProvidersDetail({ user }: Props) {
               </Link>
             </div>
             <div className="mt-4">
-              <KfAdminListingQuickActions listingId={listing.id} featured={listing.featured} compact />
+              <KfAdminListingQuickActions
+                listingId={listing.id}
+                featured={listing.featured}
+                kasiVerified={listing.kasiVerified}
+                compact
+              />
             </div>
           </>
         ) : (

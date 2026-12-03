@@ -100,6 +100,7 @@ model KfProviderListing {
   profileImageUrl  String?
   featured         Boolean  @default(false)
   featuredAt       DateTime?
+  kasiVerified     Boolean  @default(false)
   createdAt        DateTime @default(now())
   updatedAt        DateTime @updatedAt
 

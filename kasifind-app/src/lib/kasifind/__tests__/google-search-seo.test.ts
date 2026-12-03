@@ -59,6 +59,7 @@ function mockListing(overrides: Partial<PublicListingView> = {}): PublicListingV
     reviews: [],
     averageRating: null,
     reviewCount: 0,
+    kasiVerified: false,
     ...overrides,
   };
 }

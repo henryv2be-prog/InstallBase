@@ -57,6 +57,7 @@ export async function KfAdminModerationDetail({ tab, itemId }: Props) {
             <KfAdminListingQuickActions
               listingId={listing.id}
               featured={listing.featured}
+              kasiVerified={listing.kasiVerified}
               compact
             />
           </section>
@@ -163,7 +164,11 @@ export async function KfAdminModerationDetail({ tab, itemId }: Props) {
       </section>
       <section className="kf-admin-moderation-detail__pinned">
         <h4 className="kf-admin-moderation-detail__section-title">Moderation actions</h4>
-        <KfAdminListingQuickActions listingId={listing.id} featured={listing.featured} />
+        <KfAdminListingQuickActions
+          listingId={listing.id}
+          featured={listing.featured}
+          kasiVerified={listing.kasiVerified}
+        />
         <Link
           href={buildAdminListingsDetailHref(listing.id, {})}
           className="kf-btn kf-btn-outline mt-3 text-sm"

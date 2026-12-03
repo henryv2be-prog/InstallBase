@@ -4,6 +4,7 @@ import { Building2, MapPin, ShieldCheck, Sparkles } from "lucide-react";
 import { KfListingProfileHero } from "@/components/kasifind/kf-listing-profile-hero";
 import { KfListingNoPhotoPlaceholder } from "@/components/kasifind/kf-listing-no-photo-placeholder";
 import { KfListingRatingDisplay } from "@/components/kasifind/kf-listing-rating-display";
+import { KfKasiVerifiedBadge } from "@/components/kasifind/kf-kasiverified-badge";
 
 export type KfListingPageHeroProps = {
   displayName: string;
@@ -15,6 +16,7 @@ export type KfListingPageHeroProps = {
   hoursNote: string | null;
   averageRating: number | null;
   reviewCount: number;
+  kasiVerified?: boolean;
 };
 
 export function KfListingPageHero({
@@ -27,6 +29,7 @@ export function KfListingPageHero({
   hoursNote,
   averageRating,
   reviewCount,
+  kasiVerified = false,
 }: KfListingPageHeroProps) {
   return (
     <header className="kf-card kf-listing-page-hero mt-3 overflow-hidden sm:mt-4">
@@ -35,6 +38,7 @@ export function KfListingPageHero({
           <ShieldCheck className="h-3.5 w-3.5" aria-hidden />
           Local listing
         </span>
+        {kasiVerified ? <KfKasiVerifiedBadge /> : null}
       </div>
       {profileImageUrl ? (
         <KfListingProfileHero src={profileImageUrl} alt={displayName} />

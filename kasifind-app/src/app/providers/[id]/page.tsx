@@ -173,6 +173,7 @@ export default async function KasiFindProviderPage({ params }: Props) {
         ownerPreview={ownerPreview}
         averageRating={listing.averageRating}
         reviewCount={listing.reviewCount}
+        kasiVerified={listing.kasiVerified}
         reviews={listing.reviews.map((r) => ({
           id: r.id,
           rating: r.rating,

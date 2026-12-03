@@ -60,6 +60,7 @@ export async function KfAdminListingsDetail({ data, categories }: Props) {
               <dd>
                 {listing.status} · {listing.moderationStatus}
                 {listing.featured ? " · Featured" : ""}
+                {listing.kasiVerified ? " · KasiVerified" : ""}
               </dd>
             </div>
             <div>
@@ -89,7 +90,11 @@ export async function KfAdminListingsDetail({ data, categories }: Props) {
 
       <section className="kf-admin-listings-detail__pinned">
         <h4 className="kf-admin-listings-detail__section-title">Quick actions</h4>
-        <KfAdminListingQuickActions listingId={listing.id} featured={listing.featured} />
+        <KfAdminListingQuickActions
+          listingId={listing.id}
+          featured={listing.featured}
+          kasiVerified={listing.kasiVerified}
+        />
       </section>
 
       <details className="kf-admin-details kf-admin-listings-detail__accordion">
