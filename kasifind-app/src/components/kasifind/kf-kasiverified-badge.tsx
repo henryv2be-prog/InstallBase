@@ -6,12 +6,18 @@ import {
 
 type Props = {
   compact?: boolean;
+  /** Pin on listing/card media (top-right), like the distance chip on the opposite corner. */
+  overlay?: boolean;
 };
 
-export function KfKasiVerifiedBadge({ compact = false }: Props) {
-  const className = compact
-    ? "kf-kasiverified-badge kf-kasiverified-badge--compact"
-    : "kf-kasiverified-badge";
+export function KfKasiVerifiedBadge({ compact = false, overlay = false }: Props) {
+  const className = [
+    "kf-kasiverified-badge",
+    compact ? "kf-kasiverified-badge--compact" : "",
+    overlay ? "kf-kasiverified-badge--overlay" : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
 
   return (
     <span

@@ -102,6 +102,7 @@ export function KfProviderCard({
               {formatDistanceKmClient(p.distanceKm)}
             </span>
           ) : null}
+          {p.kasiVerified ? <KfKasiVerifiedBadge overlay compact /> : null}
         </div>
 
         <div
@@ -130,12 +131,9 @@ export function KfProviderCard({
             className="kf-provider-card-body kf-animate-in"
             style={{ animationDelay: `${Math.min(index, 8) * 40}ms` }}
           >
-            <div className="kf-provider-card-title-row">
-              <h3 className="kf-provider-card-title group-hover:text-[var(--kf-forest)]">
-                {p.displayName}
-              </h3>
-              {p.kasiVerified ? <KfKasiVerifiedBadge compact /> : null}
-            </div>
+            <h3 className="kf-provider-card-title group-hover:text-[var(--kf-forest)]">
+              {p.displayName}
+            </h3>
             {primaryCategory ? (
               <p className="kf-provider-card-category">{primaryCategory}</p>
             ) : null}
