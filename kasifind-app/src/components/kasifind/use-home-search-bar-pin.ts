@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from "react";
+import { resolveHomeSearchPinned } from "@/lib/kasifind/home-search-pin-logic";
 import { measureKfHeaderStackPx, syncKfHeaderStackCssVar } from "@/lib/kasifind/header-stack";
+
 const SCROLL_DELTA_HIDE = 18;
 const SCROLL_TOP_REVEAL = 48;
 
@@ -27,6 +29,13 @@ export function useHomeSearchBarPin(
   const lastScrollY = useRef(0);
   const pinStartY = useRef<number | null>(null);
   const interactionLockRef = useRef(false);
+  /** Header height with listing count — frozen while pinned so the threshold does not jump. */
+  const pinThresholdHeaderPxRef = useRef(52);
+  const pinnedRef = useRef(false);
+
+  useEffect(() => {
+    pinnedRef.current = pinned;
+  }, [pinned]);
 
   useEffect(() => {
     const measureBar = () => {
@@ -86,12 +95,25 @@ export function useHomeSearchBarPin(
 
     const onScroll = () => {
       if (pinStartY.current === null) resolvePinStart();
-      syncKfHeaderStackCssVar();
       const y = window.scrollY;
-      const pinAt = (pinStartY.current ?? 0) - measureKfHeaderStackPx();
-      const isPinned = y > pinAt;
 
-      setPinned(isPinned);
+      if (!pinnedRef.current) {
+        pinThresholdHeaderPxRef.current = measureKfHeaderStackPx();
+      }
+
+      const pinAt = (pinStartY.current ?? 0) - pinThresholdHeaderPxRef.current;
+      const nextPinned = resolveHomeSearchPinned(y, pinAt, pinnedRef.current);
+
+      if (nextPinned !== pinnedRef.current) {
+        pinnedRef.current = nextPinned;
+        setPinned(nextPinned);
+        if (!nextPinned) {
+          setHidden(false);
+          pinThresholdHeaderPxRef.current = measureKfHeaderStackPx();
+        }
+      }
+
+      syncKfHeaderStackCssVar();
 
       if (isHideSuppressed()) {
         setHidden(false);
@@ -101,7 +123,7 @@ export function useHomeSearchBarPin(
 
       if (y < SCROLL_TOP_REVEAL) {
         setHidden(false);
-      } else if (isPinned) {
+      } else if (nextPinned) {
         const delta = y - lastScrollY.current;
         if (delta > SCROLL_DELTA_HIDE) {
           if (!interactionLockRef.current) setHidden(true);
@@ -117,10 +139,16 @@ export function useHomeSearchBarPin(
 
     const onResize = () => {
       pinStartY.current = null;
+      if (!pinnedRef.current) {
+        pinThresholdHeaderPxRef.current = measureKfHeaderStackPx();
+      }
       resolvePinStart();
       onScroll();
     };
 
+    if (!pinnedRef.current) {
+      pinThresholdHeaderPxRef.current = measureKfHeaderStackPx();
+    }
     resolvePinStart();
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -148,7 +176,7 @@ export function useHomeSearchBarPin(
 
     const applyPinnedTop = () => {
       const px = syncKfHeaderStackCssVar();
-      if (pinned) {
+      if (pinnedRef.current) {
         bar.style.top = `calc(${px}px + env(safe-area-inset-top, 0px))`;
       } else {
         bar.style.top = "";
