@@ -1344,6 +1344,11 @@
   z-index: 1;
 }
 
+/* Homepage LCP: first visible slide on priority cards paints immediately; later slides keep crossfade. */
+.kf-provider-card-gallery--priority .kf-provider-card-gallery__img.is-active {
+  transition-property: transform;
+}
+
 .group:hover .kf-provider-card-gallery__img.is-active {
   transform: scale(1.02);
   transition-duration: 300ms, 300ms;

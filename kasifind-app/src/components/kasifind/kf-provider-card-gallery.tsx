@@ -149,7 +149,7 @@ export function KfProviderCardGallery({
   return (
     <div
       ref={rootRef}
-      className="kf-provider-card-gallery"
+      className={`kf-provider-card-gallery${priority ? " kf-provider-card-gallery--priority" : ""}`}
       data-slideshow={slideshow ? "on" : "off"}
     >
       {visiblePhotos.map((originalUrl, index) =>

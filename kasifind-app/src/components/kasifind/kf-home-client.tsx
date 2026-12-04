@@ -840,11 +840,7 @@ export function KfHomeClient({
 
       {error ? <div className="kf-alert-error">{error}</div> : null}
 
-      <section
-        id="kf-discovery-results"
-        aria-live="polite"
-        className="kf-home-results kf-animate-in"
-      >
+      <section id="kf-discovery-results" aria-live="polite" className="kf-home-results">
         <div className="flex flex-wrap items-end justify-between gap-2">
           <div>
             <h2 className="kf-section-title">
