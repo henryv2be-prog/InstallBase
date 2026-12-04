@@ -705,7 +705,6 @@ export function KfHomeClient({
           role="search"
           aria-label="Find local services"
         >
-          <p className="kf-hero-search-title">Find a local service</p>
           <KfDiscoveryScopeSwitch
             scope={discoveryScope}
             locating={locating}
