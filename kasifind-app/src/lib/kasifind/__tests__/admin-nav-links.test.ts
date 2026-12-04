@@ -13,6 +13,7 @@ describe("admin nav links", () => {
     assert.ok(labels.includes("Providers"));
     assert.ok(!labels.includes("Users"));
     assert.ok(labels.includes("Moderation"));
+    assert.ok(labels.includes("Mobile dashboard"));
   });
 
   test("matches /admin only for Inbox exact routes", () => {

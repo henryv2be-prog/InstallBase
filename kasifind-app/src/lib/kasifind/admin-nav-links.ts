@@ -6,6 +6,7 @@ import {
   Flag,
   HandHelping,
   BadgeCheck,
+  Smartphone,
   Inbox,
   Bell,
   LayoutGrid,
@@ -40,6 +41,13 @@ export const KF_ADMIN_NAV_GROUPS: KfAdminNavGroup[] = [
     label: "Operations",
     items: [
       { href: "/admin", label: "Inbox", icon: Inbox, exact: true, description: "Operational overview" },
+      {
+        href: "/admin/mobile",
+        label: "Mobile dashboard",
+        icon: Smartphone,
+        matchPrefix: "/admin/mobile",
+        description: "Phone-first control centre",
+      },
       {
         href: "/admin/users",
         label: "Providers",
