@@ -1,20 +1,13 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { headers } from "next/headers";
-import { KfHomeBrowseSeoIndex } from "@/components/kasifind/kf-home-browse-seo-index";
-import { KfHomeClient } from "@/components/kasifind/kf-home-client";
-import { KfListingJsonLd } from "@/components/kasifind/kf-listing-json-ld";
-import type { KfSearchResult } from "@/components/kasifind/types";
-import { BROWSE_LISTING_LIMIT } from "@/lib/kasifind/discovery-config";
-import { buildHomeBrowseItemListJsonLd } from "@/lib/kasifind/home-browse-json-ld";
-import { isKasiFindDbConfigured } from "@/lib/kasifind/prisma";
-import { searchProvidersBrowse } from "@/lib/kasifind/search";
+import { KfHomeBrowseRsc } from "@/components/kasifind/kf-home-browse-rsc";
 import {
   buildCanonicalAlternates,
   buildCanonicalUrl,
   buildPublicOpenGraph,
   buildPublicTwitter,
 } from "@/lib/kasifind/seo-canonical";
-import { resolvePublicSiteOrigin } from "@/lib/kasifind/site-config";
 
 export const dynamic = "force-dynamic";
 
@@ -34,30 +27,23 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default async function KasiFindHomePage() {
-  const dbConfigured = isKasiFindDbConfigured();
-
-  let initialBrowseResults: KfSearchResult[] = [];
-  if (dbConfigured) {
-    try {
-      const browse = await searchProvidersBrowse({ query: "", limit: BROWSE_LISTING_LIMIT });
-      initialBrowseResults = browse.results;
-    } catch {
-      initialBrowseResults = [];
-    }
-  }
-
-  const siteOrigin = resolvePublicSiteOrigin(await headers());
-  const browseJsonLd =
-    siteOrigin && initialBrowseResults.length > 0
-      ? buildHomeBrowseItemListJsonLd(siteOrigin, initialBrowseResults)
-      : null;
-
+/** Reserves vertical space while browse data streams (no full-screen route loader). */
+function KfHomeBrowseStreamFallback() {
   return (
-    <>
-      {browseJsonLd ? <KfListingJsonLd data={browseJsonLd} /> : null}
-      <KfHomeClient dbConfigured={dbConfigured} initialBrowseResults={initialBrowseResults} />
-      <KfHomeBrowseSeoIndex results={initialBrowseResults} />
-    </>
+    <div
+      className="min-h-[48vh]"
+      role="status"
+      aria-live="polite"
+      aria-busy="true"
+      aria-label="Loading local providers"
+    />
+  );
+}
+
+export default function KasiFindHomePage() {
+  return (
+    <Suspense fallback={<KfHomeBrowseStreamFallback />}>
+      <KfHomeBrowseRsc />
+    </Suspense>
   );
 }
