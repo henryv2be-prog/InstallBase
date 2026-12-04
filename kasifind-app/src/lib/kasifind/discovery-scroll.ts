@@ -1,5 +1,7 @@
 /** Remember homepage scroll when opening a listing so back restores position. */
 
+import { measureKfHeaderStackPx } from "@/lib/kasifind/header-stack";
+
 const KEY = "kf_discovery_scroll_v1";
 const RESTORE_DELAYS_MS = [0, 50, 150, 400, 800, 1200, 1800] as const;
 const SCROLL_TOLERANCE_PX = 72;
@@ -84,9 +86,7 @@ const RESULTS_SCROLL_GAP_PX = 6;
 
 function measureHeaderStackPx(): number {
   if (typeof document === "undefined") return 0;
-  const root = document.documentElement;
-  const headerRem = parseFloat(getComputedStyle(root).getPropertyValue("--kf-header-h")) || 3.25;
-  const headerPx = headerRem * (parseFloat(getComputedStyle(root).fontSize) || 16);
+  const headerPx = measureKfHeaderStackPx();
   const bar =
     document.getElementById(DISCOVERY_SEARCH_BAR_ID) ??
     document.querySelector<HTMLElement>(".kf-home-search-sticky");

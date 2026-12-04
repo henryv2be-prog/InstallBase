@@ -63,11 +63,13 @@ function installResultsScrollMocks(opts: {
   anchorTop?: number;
   listingTop?: number;
   searchBarHeight?: number;
+  headerHeight?: number;
 }) {
   const scrollY = opts.scrollY ?? 120;
   const anchorTop = opts.anchorTop ?? 640;
   const listingTop = opts.listingTop ?? 520;
   const searchBarHeight = opts.searchBarHeight ?? 148;
+  const headerHeight = opts.headerHeight ?? 52;
   const scrollCalls: number[] = [];
 
   const listingEl = {
@@ -109,6 +111,7 @@ function installResultsScrollMocks(opts: {
     configurable: true,
     value: {
       querySelector: (sel: string) => {
+        if (sel === ".kf-header") return { offsetHeight: headerHeight };
         if (sel.includes("data-kf-listing-id")) return listingEl;
         if (sel.includes("kf-home-search-sticky")) return searchBarEl;
         return null;

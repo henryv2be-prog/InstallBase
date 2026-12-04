@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useState, useTransition } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
 import { Map, Menu, PlusCircle, X } from "lucide-react";
 import { KfBrandLogo } from "@/components/kasifind/kf-brand-logo";
 import { kfSignOutProvider } from "@/lib/kasifind/actions";
@@ -38,6 +38,7 @@ export function KfHeader({
 }) {
   const pathname = usePathname();
   const router = useRouter();
+  const headerRef = useRef<HTMLElement>(null);
   const [open, setOpen] = useState(false);
   const [signingOut, startSignOut] = useTransition();
   const isHome = pathname === "/";
@@ -68,11 +69,32 @@ export function KfHeader({
     pathname.startsWith("/activity-map") ||
     publishedListingCount === null;
 
+  useEffect(() => {
+    const el = headerRef.current;
+    if (!el || typeof document === "undefined") return;
+
+    const syncHeaderStackHeight = () => {
+      document.documentElement.style.setProperty("--kf-header-stack-h", `${el.offsetHeight}px`);
+    };
+
+    syncHeaderStackHeight();
+    const resizeObserver =
+      typeof ResizeObserver !== "undefined" ? new ResizeObserver(syncHeaderStackHeight) : null;
+    resizeObserver?.observe(el);
+    window.addEventListener("resize", syncHeaderStackHeight);
+
+    return () => {
+      resizeObserver?.disconnect();
+      window.removeEventListener("resize", syncHeaderStackHeight);
+      document.documentElement.style.removeProperty("--kf-header-stack-h");
+    };
+  }, [hideListingCount, open, publishedListingCount]);
+
   const providerNav = resolveProviderNavLink({ signedIn, hasListing });
   const isRecruitmentPage = pathname.startsWith("/list-your-business");
 
   return (
-    <header className="kf-header">
+    <header ref={headerRef} className="kf-header">
       <div className="mx-auto max-w-5xl kf-header-inner">
         <Link href="/" className="kf-brand" onClick={() => setOpen(false)}>
           <BrandMark />

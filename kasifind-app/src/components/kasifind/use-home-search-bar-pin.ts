@@ -1,8 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type RefObject } from "react";
-
-const HEADER_OFFSET_PX = 52;
+import { measureKfHeaderStackPx } from "@/lib/kasifind/header-stack";
 const SCROLL_DELTA_HIDE = 18;
 const SCROLL_TOP_REVEAL = 48;
 
@@ -88,7 +87,7 @@ export function useHomeSearchBarPin(
     const onScroll = () => {
       if (pinStartY.current === null) resolvePinStart();
       const y = window.scrollY;
-      const pinAt = (pinStartY.current ?? 0) - HEADER_OFFSET_PX;
+      const pinAt = (pinStartY.current ?? 0) - measureKfHeaderStackPx();
       const isPinned = y > pinAt;
 
       setPinned(isPinned);
