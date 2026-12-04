@@ -31,6 +31,17 @@ enum KfListingAssistanceStatus {
   DECLINED
 }
 
+enum KfKasiVerifiedApplicationStatus {
+  PENDING
+  APPROVED
+  DECLINED
+}
+
+enum KfKasiVerifiedDocumentKind {
+  IDENTITY
+  SUPPORTING
+}
+
 enum KfAnalyticsEventType {
   LISTING_IMPRESSION
   LISTING_VIEW
@@ -62,6 +73,8 @@ model KfUser {
   listingAssistanceRequests KfListingAssistanceRequest[]
   listingAssistanceStatusEvents KfListingAssistanceStatusEvent[] @relation("AssistanceStatusAdmin")
   listingAssistanceAuditEntries KfListingAssistanceAuditEntry[] @relation("AssistanceAuditAdmin")
+  kasiVerifiedApplications      KfKasiVerifiedApplication[]
+  kasiVerifiedReviews           KfKasiVerifiedApplication[] @relation("KasiVerifiedReviewAdmin")
   adminPushSubscriptions      KfAdminPushSubscription[]
   notificationPreferences     KfAdminNotificationPreference[]
   notificationSettings        KfAdminNotificationSettings?
@@ -113,6 +126,7 @@ model KfProviderListing {
   analyticsEvents KfAnalyticsEvent[]
   assistanceRequests KfListingAssistanceRequest[]
   assistanceAuditEntries KfListingAssistanceAuditEntry[]
+  kasiVerifiedApplications KfKasiVerifiedApplication[]
 }
 
 model KfListingCategory {
@@ -233,6 +247,58 @@ model KfListingAssistanceAuditEntry {
 
   @@index([requestId, createdAt])
   @@index([listingId, createdAt])
+}
+
+model KfKasiVerifiedApplication {
+  id                String                           @id @default(cuid())
+  listingId         String
+  userId            String
+  status            KfKasiVerifiedApplicationStatus  @default(PENDING)
+  submittedAt       DateTime                         @default(now())
+  reviewedAt        DateTime?
+  reviewedByAdminId String?
+  declineNote       String?                          @db.Text
+  socialFacebook    String?
+  socialInstagram   String?
+  socialWebsite     String?
+  socialOther       String?
+
+  listing   KfProviderListing                      @relation(fields: [listingId], references: [id], onDelete: Cascade)
+  user      KfUser                                 @relation(fields: [userId], references: [id], onDelete: Cascade)
+  reviewer  KfUser?                                @relation("KasiVerifiedReviewAdmin", fields: [reviewedByAdminId], references: [id], onDelete: SetNull)
+  references KfKasiVerifiedApplicationReference[]
+  documents  KfKasiVerifiedApplicationDocument[]
+
+  @@index([listingId, status])
+  @@index([status, submittedAt])
+  @@index([userId, submittedAt])
+}
+
+model KfKasiVerifiedApplicationReference {
+  id            String @id @default(cuid())
+  applicationId String
+  fullName      String
+  phone         String
+  sortOrder     Int    @default(0)
+
+  application KfKasiVerifiedApplication @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+
+  @@index([applicationId])
+}
+
+model KfKasiVerifiedApplicationDocument {
+  id            String                    @id @default(cuid())
+  applicationId String
+  kind          KfKasiVerifiedDocumentKind
+  storageKey    String
+  originalName  String
+  mimeType      String
+  sizeBytes     Int
+  uploadedAt    DateTime                  @default(now())
+
+  application KfKasiVerifiedApplication @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+
+  @@index([applicationId])
 }
 
 model KfAdminAudit {

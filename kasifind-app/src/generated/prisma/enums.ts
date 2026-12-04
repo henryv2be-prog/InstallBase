@@ -45,6 +45,23 @@ export const KfListingAssistanceStatus = {
 export type KfListingAssistanceStatus = (typeof KfListingAssistanceStatus)[keyof typeof KfListingAssistanceStatus]
 
 
+export const KfKasiVerifiedApplicationStatus = {
+  PENDING: 'PENDING',
+  APPROVED: 'APPROVED',
+  DECLINED: 'DECLINED'
+} as const
+
+export type KfKasiVerifiedApplicationStatus = (typeof KfKasiVerifiedApplicationStatus)[keyof typeof KfKasiVerifiedApplicationStatus]
+
+
+export const KfKasiVerifiedDocumentKind = {
+  IDENTITY: 'IDENTITY',
+  SUPPORTING: 'SUPPORTING'
+} as const
+
+export type KfKasiVerifiedDocumentKind = (typeof KfKasiVerifiedDocumentKind)[keyof typeof KfKasiVerifiedDocumentKind]
+
+
 export const KfAnalyticsEventType = {
   LISTING_IMPRESSION: 'LISTING_IMPRESSION',
   LISTING_VIEW: 'LISTING_VIEW',

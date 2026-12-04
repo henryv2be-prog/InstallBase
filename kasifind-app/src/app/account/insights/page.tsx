@@ -20,6 +20,11 @@ import { KfProviderListingActions } from "@/components/kasifind/kf-provider-list
 import { loginPathWithNext } from "@/lib/kasifind/auth-redirect";
 import { pickListingShareImageUrl } from "@/lib/kasifind/listing-share-image";
 import { KfProviderHubNav } from "@/components/kasifind/kf-provider-hub-nav";
+import { KfKasiVerifiedHubCard } from "@/components/kasifind/kf-kasiverified-hub-card";
+import {
+  getLatestKasiVerifiedApplicationForListing,
+  resolveKasiVerifiedHubState,
+} from "@/lib/kasifind/kasiverified-application";
 
 export const dynamic = "force-dynamic";
 
@@ -49,7 +54,11 @@ export default async function ProviderInsightsPage() {
   }
 
   const canRequestAssistance = canProviderSubmitListingAssistance(assistanceRequest?.status ?? null);
-  const engagement = await getListingEngagementMetrics(listing.id);
+  const [engagement, latestKasiVerifiedApp] = await Promise.all([
+    getListingEngagementMetrics(listing.id),
+    getLatestKasiVerifiedApplicationForListing(listing.id),
+  ]);
+  const kasiVerifiedHubState = resolveKasiVerifiedHubState(listing, latestKasiVerifiedApp);
   const missingPhotoCount = await countMissingLocalUploads([
     ...listing.photos.map((p) => p.url),
     ...(listing.profileImageUrl ? [listing.profileImageUrl] : []),
@@ -89,6 +98,8 @@ export default async function ProviderInsightsPage() {
           canSubmit={canRequestAssistance}
           tone="surface"
         />
+
+        <KfKasiVerifiedHubCard state={kasiVerifiedHubState} />
 
         {missingPhotoCount > 0 ? (
           <div className="kf-alert-info" role="status">

@@ -349,6 +349,7 @@ export type KfProviderListingWhereInput = {
   analyticsEvents?: Prisma.KfAnalyticsEventListRelationFilter
   assistanceRequests?: Prisma.KfListingAssistanceRequestListRelationFilter
   assistanceAuditEntries?: Prisma.KfListingAssistanceAuditEntryListRelationFilter
+  kasiVerifiedApplications?: Prisma.KfKasiVerifiedApplicationListRelationFilter
 }
 
 export type KfProviderListingOrderByWithRelationInput = {
@@ -381,6 +382,7 @@ export type KfProviderListingOrderByWithRelationInput = {
   analyticsEvents?: Prisma.KfAnalyticsEventOrderByRelationAggregateInput
   assistanceRequests?: Prisma.KfListingAssistanceRequestOrderByRelationAggregateInput
   assistanceAuditEntries?: Prisma.KfListingAssistanceAuditEntryOrderByRelationAggregateInput
+  kasiVerifiedApplications?: Prisma.KfKasiVerifiedApplicationOrderByRelationAggregateInput
 }
 
 export type KfProviderListingWhereUniqueInput = Prisma.AtLeast<{
@@ -416,6 +418,7 @@ export type KfProviderListingWhereUniqueInput = Prisma.AtLeast<{
   analyticsEvents?: Prisma.KfAnalyticsEventListRelationFilter
   assistanceRequests?: Prisma.KfListingAssistanceRequestListRelationFilter
   assistanceAuditEntries?: Prisma.KfListingAssistanceAuditEntryListRelationFilter
+  kasiVerifiedApplications?: Prisma.KfKasiVerifiedApplicationListRelationFilter
 }, "id" | "userId">
 
 export type KfProviderListingOrderByWithAggregationInput = {
@@ -501,6 +504,7 @@ export type KfProviderListingCreateInput = {
   analyticsEvents?: Prisma.KfAnalyticsEventCreateNestedManyWithoutListingInput
   assistanceRequests?: Prisma.KfListingAssistanceRequestCreateNestedManyWithoutListingInput
   assistanceAuditEntries?: Prisma.KfListingAssistanceAuditEntryCreateNestedManyWithoutListingInput
+  kasiVerifiedApplications?: Prisma.KfKasiVerifiedApplicationCreateNestedManyWithoutListingInput
 }
 
 export type KfProviderListingUncheckedCreateInput = {
@@ -532,6 +536,7 @@ export type KfProviderListingUncheckedCreateInput = {
   analyticsEvents?: Prisma.KfAnalyticsEventUncheckedCreateNestedManyWithoutListingInput
   assistanceRequests?: Prisma.KfListingAssistanceRequestUncheckedCreateNestedManyWithoutListingInput
   assistanceAuditEntries?: Prisma.KfListingAssistanceAuditEntryUncheckedCreateNestedManyWithoutListingInput
+  kasiVerifiedApplications?: Prisma.KfKasiVerifiedApplicationUncheckedCreateNestedManyWithoutListingInput
 }
 
 export type KfProviderListingUpdateInput = {
@@ -563,6 +568,7 @@ export type KfProviderListingUpdateInput = {
   analyticsEvents?: Prisma.KfAnalyticsEventUpdateManyWithoutListingNestedInput
   assistanceRequests?: Prisma.KfListingAssistanceRequestUpdateManyWithoutListingNestedInput
   assistanceAuditEntries?: Prisma.KfListingAssistanceAuditEntryUpdateManyWithoutListingNestedInput
+  kasiVerifiedApplications?: Prisma.KfKasiVerifiedApplicationUpdateManyWithoutListingNestedInput
 }
 
 export type KfProviderListingUncheckedUpdateInput = {
@@ -594,6 +600,7 @@ export type KfProviderListingUncheckedUpdateInput = {
   analyticsEvents?: Prisma.KfAnalyticsEventUncheckedUpdateManyWithoutListingNestedInput
   assistanceRequests?: Prisma.KfListingAssistanceRequestUncheckedUpdateManyWithoutListingNestedInput
   assistanceAuditEntries?: Prisma.KfListingAssistanceAuditEntryUncheckedUpdateManyWithoutListingNestedInput
+  kasiVerifiedApplications?: Prisma.KfKasiVerifiedApplicationUncheckedUpdateManyWithoutListingNestedInput
 }
 
 export type KfProviderListingCreateManyInput = {
@@ -901,6 +908,20 @@ export type KfProviderListingUpdateOneRequiredWithoutAssistanceAuditEntriesNeste
   update?: Prisma.XOR<Prisma.XOR<Prisma.KfProviderListingUpdateToOneWithWhereWithoutAssistanceAuditEntriesInput, Prisma.KfProviderListingUpdateWithoutAssistanceAuditEntriesInput>, Prisma.KfProviderListingUncheckedUpdateWithoutAssistanceAuditEntriesInput>
 }
 
+export type KfProviderListingCreateNestedOneWithoutKasiVerifiedApplicationsInput = {
+  create?: Prisma.XOR<Prisma.KfProviderListingCreateWithoutKasiVerifiedApplicationsInput, Prisma.KfProviderListingUncheckedCreateWithoutKasiVerifiedApplicationsInput>
+  connectOrCreate?: Prisma.KfProviderListingCreateOrConnectWithoutKasiVerifiedApplicationsInput
+  connect?: Prisma.KfProviderListingWhereUniqueInput
+}
+
+export type KfProviderListingUpdateOneRequiredWithoutKasiVerifiedApplicationsNestedInput = {
+  create?: Prisma.XOR<Prisma.KfProviderListingCreateWithoutKasiVerifiedApplicationsInput, Prisma.KfProviderListingUncheckedCreateWithoutKasiVerifiedApplicationsInput>
+  connectOrCreate?: Prisma.KfProviderListingCreateOrConnectWithoutKasiVerifiedApplicationsInput
+  upsert?: Prisma.KfProviderListingUpsertWithoutKasiVerifiedApplicationsInput
+  connect?: Prisma.KfProviderListingWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.KfProviderListingUpdateToOneWithWhereWithoutKasiVerifiedApplicationsInput, Prisma.KfProviderListingUpdateWithoutKasiVerifiedApplicationsInput>, Prisma.KfProviderListingUncheckedUpdateWithoutKasiVerifiedApplicationsInput>
+}
+
 export type KfProviderListingCreateNestedOneWithoutAnalyticsEventsInput = {
   create?: Prisma.XOR<Prisma.KfProviderListingCreateWithoutAnalyticsEventsInput, Prisma.KfProviderListingUncheckedCreateWithoutAnalyticsEventsInput>
   connectOrCreate?: Prisma.KfProviderListingCreateOrConnectWithoutAnalyticsEventsInput
@@ -945,6 +966,7 @@ export type KfProviderListingCreateWithoutUserInput = {
   analyticsEvents?: Prisma.KfAnalyticsEventCreateNestedManyWithoutListingInput
   assistanceRequests?: Prisma.KfListingAssistanceRequestCreateNestedManyWithoutListingInput
   assistanceAuditEntries?: Prisma.KfListingAssistanceAuditEntryCreateNestedManyWithoutListingInput
+  kasiVerifiedApplications?: Prisma.KfKasiVerifiedApplicationCreateNestedManyWithoutListingInput
 }
 
 export type KfProviderListingUncheckedCreateWithoutUserInput = {
@@ -975,6 +997,7 @@ export type KfProviderListingUncheckedCreateWithoutUserInput = {
   analyticsEvents?: Prisma.KfAnalyticsEventUncheckedCreateNestedManyWithoutListingInput
   assistanceRequests?: Prisma.KfListingAssistanceRequestUncheckedCreateNestedManyWithoutListingInput
   assistanceAuditEntries?: Prisma.KfListingAssistanceAuditEntryUncheckedCreateNestedManyWithoutListingInput
+  kasiVerifiedApplications?: Prisma.KfKasiVerifiedApplicationUncheckedCreateNestedManyWithoutListingInput
 }
 
 export type KfProviderListingCreateOrConnectWithoutUserInput = {
@@ -1021,6 +1044,7 @@ export type KfProviderListingUpdateWithoutUserInput = {
   analyticsEvents?: Prisma.KfAnalyticsEventUpdateManyWithoutListingNestedInput
   assistanceRequests?: Prisma.KfListingAssistanceRequestUpdateManyWithoutListingNestedInput
   assistanceAuditEntries?: Prisma.KfListingAssistanceAuditEntryUpdateManyWithoutListingNestedInput
+  kasiVerifiedApplications?: Prisma.KfKasiVerifiedApplicationUpdateManyWithoutListingNestedInput
 }
 
 export type KfProviderListingUncheckedUpdateWithoutUserInput = {
@@ -1051,6 +1075,7 @@ export type KfProviderListingUncheckedUpdateWithoutUserInput = {
   analyticsEvents?: Prisma.KfAnalyticsEventUncheckedUpdateManyWithoutListingNestedInput
   assistanceRequests?: Prisma.KfListingAssistanceRequestUncheckedUpdateManyWithoutListingNestedInput
   assistanceAuditEntries?: Prisma.KfListingAssistanceAuditEntryUncheckedUpdateManyWithoutListingNestedInput
+  kasiVerifiedApplications?: Prisma.KfKasiVerifiedApplicationUncheckedUpdateManyWithoutListingNestedInput
 }
 
 export type KfProviderListingCreateWithoutCategoriesInput = {
@@ -1081,6 +1106,7 @@ export type KfProviderListingCreateWithoutCategoriesInput = {
   analyticsEvents?: Prisma.KfAnalyticsEventCreateNestedManyWithoutListingInput
   assistanceRequests?: Prisma.KfListingAssistanceRequestCreateNestedManyWithoutListingInput
   assistanceAuditEntries?: Prisma.KfListingAssistanceAuditEntryCreateNestedManyWithoutListingInput
+  kasiVerifiedApplications?: Prisma.KfKasiVerifiedApplicationCreateNestedManyWithoutListingInput
 }
 
 export type KfProviderListingUncheckedCreateWithoutCategoriesInput = {
@@ -1111,6 +1137,7 @@ export type KfProviderListingUncheckedCreateWithoutCategoriesInput = {
   analyticsEvents?: Prisma.KfAnalyticsEventUncheckedCreateNestedManyWithoutListingInput
   assistanceRequests?: Prisma.KfListingAssistanceRequestUncheckedCreateNestedManyWithoutListingInput
   assistanceAuditEntries?: Prisma.KfListingAssistanceAuditEntryUncheckedCreateNestedManyWithoutListingInput
+  kasiVerifiedApplications?: Prisma.KfKasiVerifiedApplicationUncheckedCreateNestedManyWithoutListingInput
 }
 
 export type KfProviderListingCreateOrConnectWithoutCategoriesInput = {
@@ -1157,6 +1184,7 @@ export type KfProviderListingUpdateWithoutCategoriesInput = {
   analyticsEvents?: Prisma.KfAnalyticsEventUpdateManyWithoutListingNestedInput
   assistanceRequests?: Prisma.KfListingAssistanceRequestUpdateManyWithoutListingNestedInput
   assistanceAuditEntries?: Prisma.KfListingAssistanceAuditEntryUpdateManyWithoutListingNestedInput
+  kasiVerifiedApplications?: Prisma.KfKasiVerifiedApplicationUpdateManyWithoutListingNestedInput
 }
 
 export type KfProviderListingUncheckedUpdateWithoutCategoriesInput = {
@@ -1187,6 +1215,7 @@ export type KfProviderListingUncheckedUpdateWithoutCategoriesInput = {
   analyticsEvents?: Prisma.KfAnalyticsEventUncheckedUpdateManyWithoutListingNestedInput
   assistanceRequests?: Prisma.KfListingAssistanceRequestUncheckedUpdateManyWithoutListingNestedInput
   assistanceAuditEntries?: Prisma.KfListingAssistanceAuditEntryUncheckedUpdateManyWithoutListingNestedInput
+  kasiVerifiedApplications?: Prisma.KfKasiVerifiedApplicationUncheckedUpdateManyWithoutListingNestedInput
 }
 
 export type KfProviderListingCreateWithoutServicesInput = {
@@ -1217,6 +1246,7 @@ export type KfProviderListingCreateWithoutServicesInput = {
   analyticsEvents?: Prisma.KfAnalyticsEventCreateNestedManyWithoutListingInput
   assistanceRequests?: Prisma.KfListingAssistanceRequestCreateNestedManyWithoutListingInput
   assistanceAuditEntries?: Prisma.KfListingAssistanceAuditEntryCreateNestedManyWithoutListingInput
+  kasiVerifiedApplications?: Prisma.KfKasiVerifiedApplicationCreateNestedManyWithoutListingInput
 }
 
 export type KfProviderListingUncheckedCreateWithoutServicesInput = {
@@ -1247,6 +1277,7 @@ export type KfProviderListingUncheckedCreateWithoutServicesInput = {
   analyticsEvents?: Prisma.KfAnalyticsEventUncheckedCreateNestedManyWithoutListingInput
   assistanceRequests?: Prisma.KfListingAssistanceRequestUncheckedCreateNestedManyWithoutListingInput
   assistanceAuditEntries?: Prisma.KfListingAssistanceAuditEntryUncheckedCreateNestedManyWithoutListingInput
+  kasiVerifiedApplications?: Prisma.KfKasiVerifiedApplicationUncheckedCreateNestedManyWithoutListingInput
 }
 
 export type KfProviderListingCreateOrConnectWithoutServicesInput = {
@@ -1293,6 +1324,7 @@ export type KfProviderListingUpdateWithoutServicesInput = {
   analyticsEvents?: Prisma.KfAnalyticsEventUpdateManyWithoutListingNestedInput
   assistanceRequests?: Prisma.KfListingAssistanceRequestUpdateManyWithoutListingNestedInput
   assistanceAuditEntries?: Prisma.KfListingAssistanceAuditEntryUpdateManyWithoutListingNestedInput
+  kasiVerifiedApplications?: Prisma.KfKasiVerifiedApplicationUpdateManyWithoutListingNestedInput
 }
 
 export type KfProviderListingUncheckedUpdateWithoutServicesInput = {
@@ -1323,6 +1355,7 @@ export type KfProviderListingUncheckedUpdateWithoutServicesInput = {
   analyticsEvents?: Prisma.KfAnalyticsEventUncheckedUpdateManyWithoutListingNestedInput
   assistanceRequests?: Prisma.KfListingAssistanceRequestUncheckedUpdateManyWithoutListingNestedInput
   assistanceAuditEntries?: Prisma.KfListingAssistanceAuditEntryUncheckedUpdateManyWithoutListingNestedInput
+  kasiVerifiedApplications?: Prisma.KfKasiVerifiedApplicationUncheckedUpdateManyWithoutListingNestedInput
 }
 
 export type KfProviderListingCreateWithoutPhotosInput = {
@@ -1353,6 +1386,7 @@ export type KfProviderListingCreateWithoutPhotosInput = {
   analyticsEvents?: Prisma.KfAnalyticsEventCreateNestedManyWithoutListingInput
   assistanceRequests?: Prisma.KfListingAssistanceRequestCreateNestedManyWithoutListingInput
   assistanceAuditEntries?: Prisma.KfListingAssistanceAuditEntryCreateNestedManyWithoutListingInput
+  kasiVerifiedApplications?: Prisma.KfKasiVerifiedApplicationCreateNestedManyWithoutListingInput
 }
 
 export type KfProviderListingUncheckedCreateWithoutPhotosInput = {
@@ -1383,6 +1417,7 @@ export type KfProviderListingUncheckedCreateWithoutPhotosInput = {
   analyticsEvents?: Prisma.KfAnalyticsEventUncheckedCreateNestedManyWithoutListingInput
   assistanceRequests?: Prisma.KfListingAssistanceRequestUncheckedCreateNestedManyWithoutListingInput
   assistanceAuditEntries?: Prisma.KfListingAssistanceAuditEntryUncheckedCreateNestedManyWithoutListingInput
+  kasiVerifiedApplications?: Prisma.KfKasiVerifiedApplicationUncheckedCreateNestedManyWithoutListingInput
 }
 
 export type KfProviderListingCreateOrConnectWithoutPhotosInput = {
@@ -1429,6 +1464,7 @@ export type KfProviderListingUpdateWithoutPhotosInput = {
   analyticsEvents?: Prisma.KfAnalyticsEventUpdateManyWithoutListingNestedInput
   assistanceRequests?: Prisma.KfListingAssistanceRequestUpdateManyWithoutListingNestedInput
   assistanceAuditEntries?: Prisma.KfListingAssistanceAuditEntryUpdateManyWithoutListingNestedInput
+  kasiVerifiedApplications?: Prisma.KfKasiVerifiedApplicationUpdateManyWithoutListingNestedInput
 }
 
 export type KfProviderListingUncheckedUpdateWithoutPhotosInput = {
@@ -1459,6 +1495,7 @@ export type KfProviderListingUncheckedUpdateWithoutPhotosInput = {
   analyticsEvents?: Prisma.KfAnalyticsEventUncheckedUpdateManyWithoutListingNestedInput
   assistanceRequests?: Prisma.KfListingAssistanceRequestUncheckedUpdateManyWithoutListingNestedInput
   assistanceAuditEntries?: Prisma.KfListingAssistanceAuditEntryUncheckedUpdateManyWithoutListingNestedInput
+  kasiVerifiedApplications?: Prisma.KfKasiVerifiedApplicationUncheckedUpdateManyWithoutListingNestedInput
 }
 
 export type KfProviderListingCreateWithoutReviewsInput = {
@@ -1489,6 +1526,7 @@ export type KfProviderListingCreateWithoutReviewsInput = {
   analyticsEvents?: Prisma.KfAnalyticsEventCreateNestedManyWithoutListingInput
   assistanceRequests?: Prisma.KfListingAssistanceRequestCreateNestedManyWithoutListingInput
   assistanceAuditEntries?: Prisma.KfListingAssistanceAuditEntryCreateNestedManyWithoutListingInput
+  kasiVerifiedApplications?: Prisma.KfKasiVerifiedApplicationCreateNestedManyWithoutListingInput
 }
 
 export type KfProviderListingUncheckedCreateWithoutReviewsInput = {
@@ -1519,6 +1557,7 @@ export type KfProviderListingUncheckedCreateWithoutReviewsInput = {
   analyticsEvents?: Prisma.KfAnalyticsEventUncheckedCreateNestedManyWithoutListingInput
   assistanceRequests?: Prisma.KfListingAssistanceRequestUncheckedCreateNestedManyWithoutListingInput
   assistanceAuditEntries?: Prisma.KfListingAssistanceAuditEntryUncheckedCreateNestedManyWithoutListingInput
+  kasiVerifiedApplications?: Prisma.KfKasiVerifiedApplicationUncheckedCreateNestedManyWithoutListingInput
 }
 
 export type KfProviderListingCreateOrConnectWithoutReviewsInput = {
@@ -1565,6 +1604,7 @@ export type KfProviderListingUpdateWithoutReviewsInput = {
   analyticsEvents?: Prisma.KfAnalyticsEventUpdateManyWithoutListingNestedInput
   assistanceRequests?: Prisma.KfListingAssistanceRequestUpdateManyWithoutListingNestedInput
   assistanceAuditEntries?: Prisma.KfListingAssistanceAuditEntryUpdateManyWithoutListingNestedInput
+  kasiVerifiedApplications?: Prisma.KfKasiVerifiedApplicationUpdateManyWithoutListingNestedInput
 }
 
 export type KfProviderListingUncheckedUpdateWithoutReviewsInput = {
@@ -1595,6 +1635,7 @@ export type KfProviderListingUncheckedUpdateWithoutReviewsInput = {
   analyticsEvents?: Prisma.KfAnalyticsEventUncheckedUpdateManyWithoutListingNestedInput
   assistanceRequests?: Prisma.KfListingAssistanceRequestUncheckedUpdateManyWithoutListingNestedInput
   assistanceAuditEntries?: Prisma.KfListingAssistanceAuditEntryUncheckedUpdateManyWithoutListingNestedInput
+  kasiVerifiedApplications?: Prisma.KfKasiVerifiedApplicationUncheckedUpdateManyWithoutListingNestedInput
 }
 
 export type KfProviderListingCreateWithoutReportsInput = {
@@ -1625,6 +1666,7 @@ export type KfProviderListingCreateWithoutReportsInput = {
   analyticsEvents?: Prisma.KfAnalyticsEventCreateNestedManyWithoutListingInput
   assistanceRequests?: Prisma.KfListingAssistanceRequestCreateNestedManyWithoutListingInput
   assistanceAuditEntries?: Prisma.KfListingAssistanceAuditEntryCreateNestedManyWithoutListingInput
+  kasiVerifiedApplications?: Prisma.KfKasiVerifiedApplicationCreateNestedManyWithoutListingInput
 }
 
 export type KfProviderListingUncheckedCreateWithoutReportsInput = {
@@ -1655,6 +1697,7 @@ export type KfProviderListingUncheckedCreateWithoutReportsInput = {
   analyticsEvents?: Prisma.KfAnalyticsEventUncheckedCreateNestedManyWithoutListingInput
   assistanceRequests?: Prisma.KfListingAssistanceRequestUncheckedCreateNestedManyWithoutListingInput
   assistanceAuditEntries?: Prisma.KfListingAssistanceAuditEntryUncheckedCreateNestedManyWithoutListingInput
+  kasiVerifiedApplications?: Prisma.KfKasiVerifiedApplicationUncheckedCreateNestedManyWithoutListingInput
 }
 
 export type KfProviderListingCreateOrConnectWithoutReportsInput = {
@@ -1701,6 +1744,7 @@ export type KfProviderListingUpdateWithoutReportsInput = {
   analyticsEvents?: Prisma.KfAnalyticsEventUpdateManyWithoutListingNestedInput
   assistanceRequests?: Prisma.KfListingAssistanceRequestUpdateManyWithoutListingNestedInput
   assistanceAuditEntries?: Prisma.KfListingAssistanceAuditEntryUpdateManyWithoutListingNestedInput
+  kasiVerifiedApplications?: Prisma.KfKasiVerifiedApplicationUpdateManyWithoutListingNestedInput
 }
 
 export type KfProviderListingUncheckedUpdateWithoutReportsInput = {
@@ -1731,6 +1775,7 @@ export type KfProviderListingUncheckedUpdateWithoutReportsInput = {
   analyticsEvents?: Prisma.KfAnalyticsEventUncheckedUpdateManyWithoutListingNestedInput
   assistanceRequests?: Prisma.KfListingAssistanceRequestUncheckedUpdateManyWithoutListingNestedInput
   assistanceAuditEntries?: Prisma.KfListingAssistanceAuditEntryUncheckedUpdateManyWithoutListingNestedInput
+  kasiVerifiedApplications?: Prisma.KfKasiVerifiedApplicationUncheckedUpdateManyWithoutListingNestedInput
 }
 
 export type KfProviderListingCreateWithoutAssistanceRequestsInput = {
@@ -1761,6 +1806,7 @@ export type KfProviderListingCreateWithoutAssistanceRequestsInput = {
   reports?: Prisma.KfReportCreateNestedManyWithoutListingInput
   analyticsEvents?: Prisma.KfAnalyticsEventCreateNestedManyWithoutListingInput
   assistanceAuditEntries?: Prisma.KfListingAssistanceAuditEntryCreateNestedManyWithoutListingInput
+  kasiVerifiedApplications?: Prisma.KfKasiVerifiedApplicationCreateNestedManyWithoutListingInput
 }
 
 export type KfProviderListingUncheckedCreateWithoutAssistanceRequestsInput = {
@@ -1791,6 +1837,7 @@ export type KfProviderListingUncheckedCreateWithoutAssistanceRequestsInput = {
   reports?: Prisma.KfReportUncheckedCreateNestedManyWithoutListingInput
   analyticsEvents?: Prisma.KfAnalyticsEventUncheckedCreateNestedManyWithoutListingInput
   assistanceAuditEntries?: Prisma.KfListingAssistanceAuditEntryUncheckedCreateNestedManyWithoutListingInput
+  kasiVerifiedApplications?: Prisma.KfKasiVerifiedApplicationUncheckedCreateNestedManyWithoutListingInput
 }
 
 export type KfProviderListingCreateOrConnectWithoutAssistanceRequestsInput = {
@@ -1837,6 +1884,7 @@ export type KfProviderListingUpdateWithoutAssistanceRequestsInput = {
   reports?: Prisma.KfReportUpdateManyWithoutListingNestedInput
   analyticsEvents?: Prisma.KfAnalyticsEventUpdateManyWithoutListingNestedInput
   assistanceAuditEntries?: Prisma.KfListingAssistanceAuditEntryUpdateManyWithoutListingNestedInput
+  kasiVerifiedApplications?: Prisma.KfKasiVerifiedApplicationUpdateManyWithoutListingNestedInput
 }
 
 export type KfProviderListingUncheckedUpdateWithoutAssistanceRequestsInput = {
@@ -1867,6 +1915,7 @@ export type KfProviderListingUncheckedUpdateWithoutAssistanceRequestsInput = {
   reports?: Prisma.KfReportUncheckedUpdateManyWithoutListingNestedInput
   analyticsEvents?: Prisma.KfAnalyticsEventUncheckedUpdateManyWithoutListingNestedInput
   assistanceAuditEntries?: Prisma.KfListingAssistanceAuditEntryUncheckedUpdateManyWithoutListingNestedInput
+  kasiVerifiedApplications?: Prisma.KfKasiVerifiedApplicationUncheckedUpdateManyWithoutListingNestedInput
 }
 
 export type KfProviderListingCreateWithoutAssistanceAuditEntriesInput = {
@@ -1897,6 +1946,7 @@ export type KfProviderListingCreateWithoutAssistanceAuditEntriesInput = {
   reports?: Prisma.KfReportCreateNestedManyWithoutListingInput
   analyticsEvents?: Prisma.KfAnalyticsEventCreateNestedManyWithoutListingInput
   assistanceRequests?: Prisma.KfListingAssistanceRequestCreateNestedManyWithoutListingInput
+  kasiVerifiedApplications?: Prisma.KfKasiVerifiedApplicationCreateNestedManyWithoutListingInput
 }
 
 export type KfProviderListingUncheckedCreateWithoutAssistanceAuditEntriesInput = {
@@ -1927,6 +1977,7 @@ export type KfProviderListingUncheckedCreateWithoutAssistanceAuditEntriesInput =
   reports?: Prisma.KfReportUncheckedCreateNestedManyWithoutListingInput
   analyticsEvents?: Prisma.KfAnalyticsEventUncheckedCreateNestedManyWithoutListingInput
   assistanceRequests?: Prisma.KfListingAssistanceRequestUncheckedCreateNestedManyWithoutListingInput
+  kasiVerifiedApplications?: Prisma.KfKasiVerifiedApplicationUncheckedCreateNestedManyWithoutListingInput
 }
 
 export type KfProviderListingCreateOrConnectWithoutAssistanceAuditEntriesInput = {
@@ -1973,6 +2024,7 @@ export type KfProviderListingUpdateWithoutAssistanceAuditEntriesInput = {
   reports?: Prisma.KfReportUpdateManyWithoutListingNestedInput
   analyticsEvents?: Prisma.KfAnalyticsEventUpdateManyWithoutListingNestedInput
   assistanceRequests?: Prisma.KfListingAssistanceRequestUpdateManyWithoutListingNestedInput
+  kasiVerifiedApplications?: Prisma.KfKasiVerifiedApplicationUpdateManyWithoutListingNestedInput
 }
 
 export type KfProviderListingUncheckedUpdateWithoutAssistanceAuditEntriesInput = {
@@ -2003,6 +2055,147 @@ export type KfProviderListingUncheckedUpdateWithoutAssistanceAuditEntriesInput =
   reports?: Prisma.KfReportUncheckedUpdateManyWithoutListingNestedInput
   analyticsEvents?: Prisma.KfAnalyticsEventUncheckedUpdateManyWithoutListingNestedInput
   assistanceRequests?: Prisma.KfListingAssistanceRequestUncheckedUpdateManyWithoutListingNestedInput
+  kasiVerifiedApplications?: Prisma.KfKasiVerifiedApplicationUncheckedUpdateManyWithoutListingNestedInput
+}
+
+export type KfProviderListingCreateWithoutKasiVerifiedApplicationsInput = {
+  id?: string
+  displayName: string
+  description: string
+  phone: string
+  whatsapp?: string | null
+  latitude: number
+  longitude: number
+  locationLabel: string
+  hideExactLocation?: boolean
+  priceHint?: string | null
+  hoursNote?: string | null
+  status?: $Enums.KfListingStatus
+  moderationStatus?: $Enums.KfModerationStatus
+  profileImageUrl?: string | null
+  featured?: boolean
+  featuredAt?: Date | string | null
+  kasiVerified?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  user: Prisma.KfUserCreateNestedOneWithoutListingInput
+  categories?: Prisma.KfListingCategoryCreateNestedManyWithoutListingInput
+  services?: Prisma.KfProviderServiceCreateNestedManyWithoutListingInput
+  photos?: Prisma.KfProviderPhotoCreateNestedManyWithoutListingInput
+  reviews?: Prisma.KfReviewCreateNestedManyWithoutListingInput
+  reports?: Prisma.KfReportCreateNestedManyWithoutListingInput
+  analyticsEvents?: Prisma.KfAnalyticsEventCreateNestedManyWithoutListingInput
+  assistanceRequests?: Prisma.KfListingAssistanceRequestCreateNestedManyWithoutListingInput
+  assistanceAuditEntries?: Prisma.KfListingAssistanceAuditEntryCreateNestedManyWithoutListingInput
+}
+
+export type KfProviderListingUncheckedCreateWithoutKasiVerifiedApplicationsInput = {
+  id?: string
+  userId: string
+  displayName: string
+  description: string
+  phone: string
+  whatsapp?: string | null
+  latitude: number
+  longitude: number
+  locationLabel: string
+  hideExactLocation?: boolean
+  priceHint?: string | null
+  hoursNote?: string | null
+  status?: $Enums.KfListingStatus
+  moderationStatus?: $Enums.KfModerationStatus
+  profileImageUrl?: string | null
+  featured?: boolean
+  featuredAt?: Date | string | null
+  kasiVerified?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  categories?: Prisma.KfListingCategoryUncheckedCreateNestedManyWithoutListingInput
+  services?: Prisma.KfProviderServiceUncheckedCreateNestedManyWithoutListingInput
+  photos?: Prisma.KfProviderPhotoUncheckedCreateNestedManyWithoutListingInput
+  reviews?: Prisma.KfReviewUncheckedCreateNestedManyWithoutListingInput
+  reports?: Prisma.KfReportUncheckedCreateNestedManyWithoutListingInput
+  analyticsEvents?: Prisma.KfAnalyticsEventUncheckedCreateNestedManyWithoutListingInput
+  assistanceRequests?: Prisma.KfListingAssistanceRequestUncheckedCreateNestedManyWithoutListingInput
+  assistanceAuditEntries?: Prisma.KfListingAssistanceAuditEntryUncheckedCreateNestedManyWithoutListingInput
+}
+
+export type KfProviderListingCreateOrConnectWithoutKasiVerifiedApplicationsInput = {
+  where: Prisma.KfProviderListingWhereUniqueInput
+  create: Prisma.XOR<Prisma.KfProviderListingCreateWithoutKasiVerifiedApplicationsInput, Prisma.KfProviderListingUncheckedCreateWithoutKasiVerifiedApplicationsInput>
+}
+
+export type KfProviderListingUpsertWithoutKasiVerifiedApplicationsInput = {
+  update: Prisma.XOR<Prisma.KfProviderListingUpdateWithoutKasiVerifiedApplicationsInput, Prisma.KfProviderListingUncheckedUpdateWithoutKasiVerifiedApplicationsInput>
+  create: Prisma.XOR<Prisma.KfProviderListingCreateWithoutKasiVerifiedApplicationsInput, Prisma.KfProviderListingUncheckedCreateWithoutKasiVerifiedApplicationsInput>
+  where?: Prisma.KfProviderListingWhereInput
+}
+
+export type KfProviderListingUpdateToOneWithWhereWithoutKasiVerifiedApplicationsInput = {
+  where?: Prisma.KfProviderListingWhereInput
+  data: Prisma.XOR<Prisma.KfProviderListingUpdateWithoutKasiVerifiedApplicationsInput, Prisma.KfProviderListingUncheckedUpdateWithoutKasiVerifiedApplicationsInput>
+}
+
+export type KfProviderListingUpdateWithoutKasiVerifiedApplicationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  whatsapp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitude?: Prisma.FloatFieldUpdateOperationsInput | number
+  longitude?: Prisma.FloatFieldUpdateOperationsInput | number
+  locationLabel?: Prisma.StringFieldUpdateOperationsInput | string
+  hideExactLocation?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  priceHint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hoursNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumKfListingStatusFieldUpdateOperationsInput | $Enums.KfListingStatus
+  moderationStatus?: Prisma.EnumKfModerationStatusFieldUpdateOperationsInput | $Enums.KfModerationStatus
+  profileImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  featuredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  kasiVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.KfUserUpdateOneRequiredWithoutListingNestedInput
+  categories?: Prisma.KfListingCategoryUpdateManyWithoutListingNestedInput
+  services?: Prisma.KfProviderServiceUpdateManyWithoutListingNestedInput
+  photos?: Prisma.KfProviderPhotoUpdateManyWithoutListingNestedInput
+  reviews?: Prisma.KfReviewUpdateManyWithoutListingNestedInput
+  reports?: Prisma.KfReportUpdateManyWithoutListingNestedInput
+  analyticsEvents?: Prisma.KfAnalyticsEventUpdateManyWithoutListingNestedInput
+  assistanceRequests?: Prisma.KfListingAssistanceRequestUpdateManyWithoutListingNestedInput
+  assistanceAuditEntries?: Prisma.KfListingAssistanceAuditEntryUpdateManyWithoutListingNestedInput
+}
+
+export type KfProviderListingUncheckedUpdateWithoutKasiVerifiedApplicationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  whatsapp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitude?: Prisma.FloatFieldUpdateOperationsInput | number
+  longitude?: Prisma.FloatFieldUpdateOperationsInput | number
+  locationLabel?: Prisma.StringFieldUpdateOperationsInput | string
+  hideExactLocation?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  priceHint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hoursNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumKfListingStatusFieldUpdateOperationsInput | $Enums.KfListingStatus
+  moderationStatus?: Prisma.EnumKfModerationStatusFieldUpdateOperationsInput | $Enums.KfModerationStatus
+  profileImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  featuredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  kasiVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  categories?: Prisma.KfListingCategoryUncheckedUpdateManyWithoutListingNestedInput
+  services?: Prisma.KfProviderServiceUncheckedUpdateManyWithoutListingNestedInput
+  photos?: Prisma.KfProviderPhotoUncheckedUpdateManyWithoutListingNestedInput
+  reviews?: Prisma.KfReviewUncheckedUpdateManyWithoutListingNestedInput
+  reports?: Prisma.KfReportUncheckedUpdateManyWithoutListingNestedInput
+  analyticsEvents?: Prisma.KfAnalyticsEventUncheckedUpdateManyWithoutListingNestedInput
+  assistanceRequests?: Prisma.KfListingAssistanceRequestUncheckedUpdateManyWithoutListingNestedInput
+  assistanceAuditEntries?: Prisma.KfListingAssistanceAuditEntryUncheckedUpdateManyWithoutListingNestedInput
 }
 
 export type KfProviderListingCreateWithoutAnalyticsEventsInput = {
@@ -2033,6 +2226,7 @@ export type KfProviderListingCreateWithoutAnalyticsEventsInput = {
   reports?: Prisma.KfReportCreateNestedManyWithoutListingInput
   assistanceRequests?: Prisma.KfListingAssistanceRequestCreateNestedManyWithoutListingInput
   assistanceAuditEntries?: Prisma.KfListingAssistanceAuditEntryCreateNestedManyWithoutListingInput
+  kasiVerifiedApplications?: Prisma.KfKasiVerifiedApplicationCreateNestedManyWithoutListingInput
 }
 
 export type KfProviderListingUncheckedCreateWithoutAnalyticsEventsInput = {
@@ -2063,6 +2257,7 @@ export type KfProviderListingUncheckedCreateWithoutAnalyticsEventsInput = {
   reports?: Prisma.KfReportUncheckedCreateNestedManyWithoutListingInput
   assistanceRequests?: Prisma.KfListingAssistanceRequestUncheckedCreateNestedManyWithoutListingInput
   assistanceAuditEntries?: Prisma.KfListingAssistanceAuditEntryUncheckedCreateNestedManyWithoutListingInput
+  kasiVerifiedApplications?: Prisma.KfKasiVerifiedApplicationUncheckedCreateNestedManyWithoutListingInput
 }
 
 export type KfProviderListingCreateOrConnectWithoutAnalyticsEventsInput = {
@@ -2109,6 +2304,7 @@ export type KfProviderListingUpdateWithoutAnalyticsEventsInput = {
   reports?: Prisma.KfReportUpdateManyWithoutListingNestedInput
   assistanceRequests?: Prisma.KfListingAssistanceRequestUpdateManyWithoutListingNestedInput
   assistanceAuditEntries?: Prisma.KfListingAssistanceAuditEntryUpdateManyWithoutListingNestedInput
+  kasiVerifiedApplications?: Prisma.KfKasiVerifiedApplicationUpdateManyWithoutListingNestedInput
 }
 
 export type KfProviderListingUncheckedUpdateWithoutAnalyticsEventsInput = {
@@ -2139,6 +2335,7 @@ export type KfProviderListingUncheckedUpdateWithoutAnalyticsEventsInput = {
   reports?: Prisma.KfReportUncheckedUpdateManyWithoutListingNestedInput
   assistanceRequests?: Prisma.KfListingAssistanceRequestUncheckedUpdateManyWithoutListingNestedInput
   assistanceAuditEntries?: Prisma.KfListingAssistanceAuditEntryUncheckedUpdateManyWithoutListingNestedInput
+  kasiVerifiedApplications?: Prisma.KfKasiVerifiedApplicationUncheckedUpdateManyWithoutListingNestedInput
 }
 
 
@@ -2155,6 +2352,7 @@ export type KfProviderListingCountOutputType = {
   analyticsEvents: number
   assistanceRequests: number
   assistanceAuditEntries: number
+  kasiVerifiedApplications: number
 }
 
 export type KfProviderListingCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2166,6 +2364,7 @@ export type KfProviderListingCountOutputTypeSelect<ExtArgs extends runtime.Types
   analyticsEvents?: boolean | KfProviderListingCountOutputTypeCountAnalyticsEventsArgs
   assistanceRequests?: boolean | KfProviderListingCountOutputTypeCountAssistanceRequestsArgs
   assistanceAuditEntries?: boolean | KfProviderListingCountOutputTypeCountAssistanceAuditEntriesArgs
+  kasiVerifiedApplications?: boolean | KfProviderListingCountOutputTypeCountKasiVerifiedApplicationsArgs
 }
 
 /**
@@ -2234,6 +2433,13 @@ export type KfProviderListingCountOutputTypeCountAssistanceAuditEntriesArgs<ExtA
   where?: Prisma.KfListingAssistanceAuditEntryWhereInput
 }
 
+/**
+ * KfProviderListingCountOutputType without action
+ */
+export type KfProviderListingCountOutputTypeCountKasiVerifiedApplicationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.KfKasiVerifiedApplicationWhereInput
+}
+
 
 export type KfProviderListingSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -2265,6 +2471,7 @@ export type KfProviderListingSelect<ExtArgs extends runtime.Types.Extensions.Int
   analyticsEvents?: boolean | Prisma.KfProviderListing$analyticsEventsArgs<ExtArgs>
   assistanceRequests?: boolean | Prisma.KfProviderListing$assistanceRequestsArgs<ExtArgs>
   assistanceAuditEntries?: boolean | Prisma.KfProviderListing$assistanceAuditEntriesArgs<ExtArgs>
+  kasiVerifiedApplications?: boolean | Prisma.KfProviderListing$kasiVerifiedApplicationsArgs<ExtArgs>
   _count?: boolean | Prisma.KfProviderListingCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["kfProviderListing"]>
 
@@ -2350,6 +2557,7 @@ export type KfProviderListingInclude<ExtArgs extends runtime.Types.Extensions.In
   analyticsEvents?: boolean | Prisma.KfProviderListing$analyticsEventsArgs<ExtArgs>
   assistanceRequests?: boolean | Prisma.KfProviderListing$assistanceRequestsArgs<ExtArgs>
   assistanceAuditEntries?: boolean | Prisma.KfProviderListing$assistanceAuditEntriesArgs<ExtArgs>
+  kasiVerifiedApplications?: boolean | Prisma.KfProviderListing$kasiVerifiedApplicationsArgs<ExtArgs>
   _count?: boolean | Prisma.KfProviderListingCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type KfProviderListingIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2371,6 +2579,7 @@ export type $KfProviderListingPayload<ExtArgs extends runtime.Types.Extensions.I
     analyticsEvents: Prisma.$KfAnalyticsEventPayload<ExtArgs>[]
     assistanceRequests: Prisma.$KfListingAssistanceRequestPayload<ExtArgs>[]
     assistanceAuditEntries: Prisma.$KfListingAssistanceAuditEntryPayload<ExtArgs>[]
+    kasiVerifiedApplications: Prisma.$KfKasiVerifiedApplicationPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2796,6 +3005,7 @@ export interface Prisma__KfProviderListingClient<T, Null = never, ExtArgs extend
   analyticsEvents<T extends Prisma.KfProviderListing$analyticsEventsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.KfProviderListing$analyticsEventsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$KfAnalyticsEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   assistanceRequests<T extends Prisma.KfProviderListing$assistanceRequestsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.KfProviderListing$assistanceRequestsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$KfListingAssistanceRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   assistanceAuditEntries<T extends Prisma.KfProviderListing$assistanceAuditEntriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.KfProviderListing$assistanceAuditEntriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$KfListingAssistanceAuditEntryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  kasiVerifiedApplications<T extends Prisma.KfProviderListing$kasiVerifiedApplicationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.KfProviderListing$kasiVerifiedApplicationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$KfKasiVerifiedApplicationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3435,6 +3645,30 @@ export type KfProviderListing$assistanceAuditEntriesArgs<ExtArgs extends runtime
   take?: number
   skip?: number
   distinct?: Prisma.KfListingAssistanceAuditEntryScalarFieldEnum | Prisma.KfListingAssistanceAuditEntryScalarFieldEnum[]
+}
+
+/**
+ * KfProviderListing.kasiVerifiedApplications
+ */
+export type KfProviderListing$kasiVerifiedApplicationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the KfKasiVerifiedApplication
+   */
+  select?: Prisma.KfKasiVerifiedApplicationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the KfKasiVerifiedApplication
+   */
+  omit?: Prisma.KfKasiVerifiedApplicationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.KfKasiVerifiedApplicationInclude<ExtArgs> | null
+  where?: Prisma.KfKasiVerifiedApplicationWhereInput
+  orderBy?: Prisma.KfKasiVerifiedApplicationOrderByWithRelationInput | Prisma.KfKasiVerifiedApplicationOrderByWithRelationInput[]
+  cursor?: Prisma.KfKasiVerifiedApplicationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.KfKasiVerifiedApplicationScalarFieldEnum | Prisma.KfKasiVerifiedApplicationScalarFieldEnum[]
 }
 
 /**

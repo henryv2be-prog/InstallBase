@@ -287,6 +287,40 @@ export type EnumKfListingAssistanceStatusNullableWithAggregatesFilter<$PrismaMod
   _max?: Prisma.NestedEnumKfListingAssistanceStatusNullableFilter<$PrismaModel>
 }
 
+export type EnumKfKasiVerifiedApplicationStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.KfKasiVerifiedApplicationStatus | Prisma.EnumKfKasiVerifiedApplicationStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.KfKasiVerifiedApplicationStatus[] | Prisma.ListEnumKfKasiVerifiedApplicationStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.KfKasiVerifiedApplicationStatus[] | Prisma.ListEnumKfKasiVerifiedApplicationStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumKfKasiVerifiedApplicationStatusFilter<$PrismaModel> | $Enums.KfKasiVerifiedApplicationStatus
+}
+
+export type EnumKfKasiVerifiedApplicationStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.KfKasiVerifiedApplicationStatus | Prisma.EnumKfKasiVerifiedApplicationStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.KfKasiVerifiedApplicationStatus[] | Prisma.ListEnumKfKasiVerifiedApplicationStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.KfKasiVerifiedApplicationStatus[] | Prisma.ListEnumKfKasiVerifiedApplicationStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumKfKasiVerifiedApplicationStatusWithAggregatesFilter<$PrismaModel> | $Enums.KfKasiVerifiedApplicationStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumKfKasiVerifiedApplicationStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumKfKasiVerifiedApplicationStatusFilter<$PrismaModel>
+}
+
+export type EnumKfKasiVerifiedDocumentKindFilter<$PrismaModel = never> = {
+  equals?: $Enums.KfKasiVerifiedDocumentKind | Prisma.EnumKfKasiVerifiedDocumentKindFieldRefInput<$PrismaModel>
+  in?: $Enums.KfKasiVerifiedDocumentKind[] | Prisma.ListEnumKfKasiVerifiedDocumentKindFieldRefInput<$PrismaModel>
+  notIn?: $Enums.KfKasiVerifiedDocumentKind[] | Prisma.ListEnumKfKasiVerifiedDocumentKindFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumKfKasiVerifiedDocumentKindFilter<$PrismaModel> | $Enums.KfKasiVerifiedDocumentKind
+}
+
+export type EnumKfKasiVerifiedDocumentKindWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.KfKasiVerifiedDocumentKind | Prisma.EnumKfKasiVerifiedDocumentKindFieldRefInput<$PrismaModel>
+  in?: $Enums.KfKasiVerifiedDocumentKind[] | Prisma.ListEnumKfKasiVerifiedDocumentKindFieldRefInput<$PrismaModel>
+  notIn?: $Enums.KfKasiVerifiedDocumentKind[] | Prisma.ListEnumKfKasiVerifiedDocumentKindFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumKfKasiVerifiedDocumentKindWithAggregatesFilter<$PrismaModel> | $Enums.KfKasiVerifiedDocumentKind
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumKfKasiVerifiedDocumentKindFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumKfKasiVerifiedDocumentKindFilter<$PrismaModel>
+}
+
 export type EnumKfAnalyticsEventTypeFilter<$PrismaModel = never> = {
   equals?: $Enums.KfAnalyticsEventType | Prisma.EnumKfAnalyticsEventTypeFieldRefInput<$PrismaModel>
   in?: $Enums.KfAnalyticsEventType[] | Prisma.ListEnumKfAnalyticsEventTypeFieldRefInput<$PrismaModel>
@@ -662,6 +696,40 @@ export type NestedEnumKfListingAssistanceStatusNullableWithAggregatesFilter<$Pri
   _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
   _min?: Prisma.NestedEnumKfListingAssistanceStatusNullableFilter<$PrismaModel>
   _max?: Prisma.NestedEnumKfListingAssistanceStatusNullableFilter<$PrismaModel>
+}
+
+export type NestedEnumKfKasiVerifiedApplicationStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.KfKasiVerifiedApplicationStatus | Prisma.EnumKfKasiVerifiedApplicationStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.KfKasiVerifiedApplicationStatus[] | Prisma.ListEnumKfKasiVerifiedApplicationStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.KfKasiVerifiedApplicationStatus[] | Prisma.ListEnumKfKasiVerifiedApplicationStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumKfKasiVerifiedApplicationStatusFilter<$PrismaModel> | $Enums.KfKasiVerifiedApplicationStatus
+}
+
+export type NestedEnumKfKasiVerifiedApplicationStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.KfKasiVerifiedApplicationStatus | Prisma.EnumKfKasiVerifiedApplicationStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.KfKasiVerifiedApplicationStatus[] | Prisma.ListEnumKfKasiVerifiedApplicationStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.KfKasiVerifiedApplicationStatus[] | Prisma.ListEnumKfKasiVerifiedApplicationStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumKfKasiVerifiedApplicationStatusWithAggregatesFilter<$PrismaModel> | $Enums.KfKasiVerifiedApplicationStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumKfKasiVerifiedApplicationStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumKfKasiVerifiedApplicationStatusFilter<$PrismaModel>
+}
+
+export type NestedEnumKfKasiVerifiedDocumentKindFilter<$PrismaModel = never> = {
+  equals?: $Enums.KfKasiVerifiedDocumentKind | Prisma.EnumKfKasiVerifiedDocumentKindFieldRefInput<$PrismaModel>
+  in?: $Enums.KfKasiVerifiedDocumentKind[] | Prisma.ListEnumKfKasiVerifiedDocumentKindFieldRefInput<$PrismaModel>
+  notIn?: $Enums.KfKasiVerifiedDocumentKind[] | Prisma.ListEnumKfKasiVerifiedDocumentKindFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumKfKasiVerifiedDocumentKindFilter<$PrismaModel> | $Enums.KfKasiVerifiedDocumentKind
+}
+
+export type NestedEnumKfKasiVerifiedDocumentKindWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.KfKasiVerifiedDocumentKind | Prisma.EnumKfKasiVerifiedDocumentKindFieldRefInput<$PrismaModel>
+  in?: $Enums.KfKasiVerifiedDocumentKind[] | Prisma.ListEnumKfKasiVerifiedDocumentKindFieldRefInput<$PrismaModel>
+  notIn?: $Enums.KfKasiVerifiedDocumentKind[] | Prisma.ListEnumKfKasiVerifiedDocumentKindFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumKfKasiVerifiedDocumentKindWithAggregatesFilter<$PrismaModel> | $Enums.KfKasiVerifiedDocumentKind
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumKfKasiVerifiedDocumentKindFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumKfKasiVerifiedDocumentKindFilter<$PrismaModel>
 }
 
 export type NestedEnumKfAnalyticsEventTypeFilter<$PrismaModel = never> = {

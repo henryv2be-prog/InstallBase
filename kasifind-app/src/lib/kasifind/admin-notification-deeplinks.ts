@@ -16,6 +16,12 @@ export function buildAdminNotificationCopy(
   const listingId = typeof m.listingId === "string" ? m.listingId : undefined;
   const userId = typeof m.userId === "string" ? m.userId : undefined;
   const requestId = typeof m.assistanceRequestId === "string" ? m.assistanceRequestId : undefined;
+  const kasiVerifiedApplicationId =
+    typeof m.applicationId === "string"
+      ? m.applicationId
+      : typeof m.entityId === "string"
+        ? m.entityId
+        : undefined;
   const reportId = typeof m.reportId === "string" ? m.reportId : undefined;
 
   const listingName =
@@ -41,6 +47,14 @@ export function buildAdminNotificationCopy(
         deepLink: requestId
           ? `/admin/listing-assistance/${requestId}`
           : "/admin/listing-assistance",
+      };
+    case "provider.kasiverified_application_submitted":
+      return {
+        title: "KasiFind – KasiVerified application",
+        body: `${shortListing} submitted verification documents.`,
+        deepLink: kasiVerifiedApplicationId
+          ? `/admin/kasiverified/${kasiVerifiedApplicationId}`
+          : "/admin/kasiverified",
       };
     case "listing.created":
     case "listing.submitted_for_approval":

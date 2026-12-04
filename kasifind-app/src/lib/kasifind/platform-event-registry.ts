@@ -112,6 +112,33 @@ export const PLATFORM_EVENT_REGISTRY: PlatformEventDefinition[] = [
     defaultInApp: true,
     defaultPush: false,
   },
+  {
+    eventType: "provider.kasiverified_application_submitted",
+    category: "provider",
+    priority: "IMPORTANT",
+    label: "KasiVerified application submitted",
+    description: "A provider submitted a KasiVerified application.",
+    defaultInApp: true,
+    defaultPush: true,
+  },
+  {
+    eventType: "admin.kasiverified_application_approved",
+    category: "listing",
+    priority: "INFO",
+    label: "KasiVerified application approved",
+    description: "An admin approved a KasiVerified application.",
+    defaultInApp: false,
+    defaultPush: false,
+  },
+  {
+    eventType: "admin.kasiverified_application_declined",
+    category: "listing",
+    priority: "INFO",
+    label: "KasiVerified application declined",
+    description: "An admin declined a KasiVerified application.",
+    defaultInApp: false,
+    defaultPush: false,
+  },
   // Listing
   {
     eventType: "listing.created",

@@ -5,6 +5,7 @@ import {
   FolderTree,
   Flag,
   HandHelping,
+  BadgeCheck,
   Inbox,
   Bell,
   LayoutGrid,
@@ -59,6 +60,13 @@ export const KF_ADMIN_NAV_GROUPS: KfAdminNavGroup[] = [
         icon: HandHelping,
         matchPrefix: "/admin/listing-assistance",
         description: "Provider support queue",
+      },
+      {
+        href: "/admin/kasiverified",
+        label: "KasiVerified",
+        icon: BadgeCheck,
+        matchPrefix: "/admin/kasiverified",
+        description: "Provider verification applications",
       },
       {
         href: "/admin/reports",

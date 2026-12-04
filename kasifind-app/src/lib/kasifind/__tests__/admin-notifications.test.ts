@@ -17,6 +17,13 @@ describe("admin notifications", () => {
     assert.equal(getPlatformEventDefinition("not.real"), undefined);
   });
 
+  test("deeplink copy for kasiverified application", () => {
+    const kv = buildAdminNotificationCopy("provider.kasiverified_application_submitted", {
+      kasiVerifiedApplicationId: "app1",
+    });
+    assert.match(kv.deepLink, /kasiverified\/app1/);
+  });
+
   test("deeplink copy for assistance and moderation", () => {
     const assistance = buildAdminNotificationCopy("provider.listing_assistance_requested", {
       assistanceRequestId: "req1",
