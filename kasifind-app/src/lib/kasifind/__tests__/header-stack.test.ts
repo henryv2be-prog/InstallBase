@@ -5,7 +5,10 @@ import { measureKfHeaderStackPx } from "@/lib/kasifind/header-stack";
 describe("measureKfHeaderStackPx", () => {
   test("prefers measured header element height", () => {
     const doc = {
-      querySelector: () => ({ offsetHeight: 92 }),
+      querySelector: () => ({
+        offsetHeight: 92,
+        getBoundingClientRect: () => ({ height: 92 }),
+      }),
       documentElement: {
         style: { getPropertyValue: () => "" },
       },

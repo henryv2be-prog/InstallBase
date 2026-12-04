@@ -176,6 +176,18 @@ export function KfHomeClient({
   const searchBarPin = useHomeSearchBarPin(searchPinAnchorRef, searchBarRef, {
     suppressHideRef: suppressSearchBarHideRef,
   });
+
+  useLayoutEffect(() => {
+    const root = document.documentElement;
+    if (searchBarPin.pinned) {
+      root.dataset.kfHomeSearchPinned = "true";
+    } else {
+      delete root.dataset.kfHomeSearchPinned;
+    }
+    return () => {
+      delete root.dataset.kfHomeSearchPinned;
+    };
+  }, [searchBarPin.pinned]);
   const [searchHasRun, setSearchHasRun] = useState(hasInitialBrowse);
   const skipSeededBrowseFetchRef = useRef(hasInitialBrowse);
   const [landingVeil, setLandingVeil] = useState<LandingVeilPhase>(initialLandingVeilPhase);
