@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BarChart3, HandHelping, Store } from "lucide-react";
+import { BadgeCheck, BarChart3, HandHelping, Store } from "lucide-react";
 
 const HUB_LINKS = [
   { href: "/account/insights", label: "Overview", icon: BarChart3, match: (p: string) => p === "/account" || p.startsWith("/account/insights") },
@@ -12,6 +12,12 @@ const HUB_LINKS = [
     label: "Support",
     icon: HandHelping,
     match: (p: string) => p.startsWith("/account/listing-support"),
+  },
+  {
+    href: "/account/kasiverified",
+    label: "KasiVerified",
+    icon: BadgeCheck,
+    match: (p: string) => p.startsWith("/account/kasiverified"),
   },
 ] as const;
 

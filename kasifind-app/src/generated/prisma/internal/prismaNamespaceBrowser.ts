@@ -62,6 +62,9 @@ export const ModelName = {
   KfListingAssistanceRequest: 'KfListingAssistanceRequest',
   KfListingAssistanceStatusEvent: 'KfListingAssistanceStatusEvent',
   KfListingAssistanceAuditEntry: 'KfListingAssistanceAuditEntry',
+  KfKasiVerifiedApplication: 'KfKasiVerifiedApplication',
+  KfKasiVerifiedApplicationReference: 'KfKasiVerifiedApplicationReference',
+  KfKasiVerifiedApplicationDocument: 'KfKasiVerifiedApplicationDocument',
   KfAdminAudit: 'KfAdminAudit',
   KfAnalyticsEvent: 'KfAnalyticsEvent',
   KfPlatformEvent: 'KfPlatformEvent',
@@ -239,6 +242,49 @@ export const KfListingAssistanceAuditEntryScalarFieldEnum = {
 } as const
 
 export type KfListingAssistanceAuditEntryScalarFieldEnum = (typeof KfListingAssistanceAuditEntryScalarFieldEnum)[keyof typeof KfListingAssistanceAuditEntryScalarFieldEnum]
+
+
+export const KfKasiVerifiedApplicationScalarFieldEnum = {
+  id: 'id',
+  listingId: 'listingId',
+  userId: 'userId',
+  status: 'status',
+  submittedAt: 'submittedAt',
+  reviewedAt: 'reviewedAt',
+  reviewedByAdminId: 'reviewedByAdminId',
+  declineNote: 'declineNote',
+  socialFacebook: 'socialFacebook',
+  socialInstagram: 'socialInstagram',
+  socialWebsite: 'socialWebsite',
+  socialOther: 'socialOther'
+} as const
+
+export type KfKasiVerifiedApplicationScalarFieldEnum = (typeof KfKasiVerifiedApplicationScalarFieldEnum)[keyof typeof KfKasiVerifiedApplicationScalarFieldEnum]
+
+
+export const KfKasiVerifiedApplicationReferenceScalarFieldEnum = {
+  id: 'id',
+  applicationId: 'applicationId',
+  fullName: 'fullName',
+  phone: 'phone',
+  sortOrder: 'sortOrder'
+} as const
+
+export type KfKasiVerifiedApplicationReferenceScalarFieldEnum = (typeof KfKasiVerifiedApplicationReferenceScalarFieldEnum)[keyof typeof KfKasiVerifiedApplicationReferenceScalarFieldEnum]
+
+
+export const KfKasiVerifiedApplicationDocumentScalarFieldEnum = {
+  id: 'id',
+  applicationId: 'applicationId',
+  kind: 'kind',
+  storageKey: 'storageKey',
+  originalName: 'originalName',
+  mimeType: 'mimeType',
+  sizeBytes: 'sizeBytes',
+  uploadedAt: 'uploadedAt'
+} as const
+
+export type KfKasiVerifiedApplicationDocumentScalarFieldEnum = (typeof KfKasiVerifiedApplicationDocumentScalarFieldEnum)[keyof typeof KfKasiVerifiedApplicationDocumentScalarFieldEnum]
 
 
 export const KfAdminAuditScalarFieldEnum = {

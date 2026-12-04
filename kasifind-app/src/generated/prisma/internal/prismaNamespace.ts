@@ -408,6 +408,9 @@ export const ModelName = {
   KfListingAssistanceRequest: 'KfListingAssistanceRequest',
   KfListingAssistanceStatusEvent: 'KfListingAssistanceStatusEvent',
   KfListingAssistanceAuditEntry: 'KfListingAssistanceAuditEntry',
+  KfKasiVerifiedApplication: 'KfKasiVerifiedApplication',
+  KfKasiVerifiedApplicationReference: 'KfKasiVerifiedApplicationReference',
+  KfKasiVerifiedApplicationDocument: 'KfKasiVerifiedApplicationDocument',
   KfAdminAudit: 'KfAdminAudit',
   KfAnalyticsEvent: 'KfAnalyticsEvent',
   KfPlatformEvent: 'KfPlatformEvent',
@@ -430,7 +433,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "kfUser" | "kfCategory" | "kfProviderListing" | "kfListingCategory" | "kfProviderService" | "kfProviderPhoto" | "kfReview" | "kfReport" | "kfListingAssistanceRequest" | "kfListingAssistanceStatusEvent" | "kfListingAssistanceAuditEntry" | "kfAdminAudit" | "kfAnalyticsEvent" | "kfPlatformEvent" | "kfAdminPushSubscription" | "kfAdminNotificationPreference" | "kfAdminNotificationSettings" | "kfAdminNotification"
+    modelProps: "kfUser" | "kfCategory" | "kfProviderListing" | "kfListingCategory" | "kfProviderService" | "kfProviderPhoto" | "kfReview" | "kfReport" | "kfListingAssistanceRequest" | "kfListingAssistanceStatusEvent" | "kfListingAssistanceAuditEntry" | "kfKasiVerifiedApplication" | "kfKasiVerifiedApplicationReference" | "kfKasiVerifiedApplicationDocument" | "kfAdminAudit" | "kfAnalyticsEvent" | "kfPlatformEvent" | "kfAdminPushSubscription" | "kfAdminNotificationPreference" | "kfAdminNotificationSettings" | "kfAdminNotification"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1248,6 +1251,228 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    KfKasiVerifiedApplication: {
+      payload: Prisma.$KfKasiVerifiedApplicationPayload<ExtArgs>
+      fields: Prisma.KfKasiVerifiedApplicationFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.KfKasiVerifiedApplicationFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$KfKasiVerifiedApplicationPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.KfKasiVerifiedApplicationFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$KfKasiVerifiedApplicationPayload>
+        }
+        findFirst: {
+          args: Prisma.KfKasiVerifiedApplicationFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$KfKasiVerifiedApplicationPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.KfKasiVerifiedApplicationFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$KfKasiVerifiedApplicationPayload>
+        }
+        findMany: {
+          args: Prisma.KfKasiVerifiedApplicationFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$KfKasiVerifiedApplicationPayload>[]
+        }
+        create: {
+          args: Prisma.KfKasiVerifiedApplicationCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$KfKasiVerifiedApplicationPayload>
+        }
+        createMany: {
+          args: Prisma.KfKasiVerifiedApplicationCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.KfKasiVerifiedApplicationCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$KfKasiVerifiedApplicationPayload>[]
+        }
+        delete: {
+          args: Prisma.KfKasiVerifiedApplicationDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$KfKasiVerifiedApplicationPayload>
+        }
+        update: {
+          args: Prisma.KfKasiVerifiedApplicationUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$KfKasiVerifiedApplicationPayload>
+        }
+        deleteMany: {
+          args: Prisma.KfKasiVerifiedApplicationDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.KfKasiVerifiedApplicationUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.KfKasiVerifiedApplicationUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$KfKasiVerifiedApplicationPayload>[]
+        }
+        upsert: {
+          args: Prisma.KfKasiVerifiedApplicationUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$KfKasiVerifiedApplicationPayload>
+        }
+        aggregate: {
+          args: Prisma.KfKasiVerifiedApplicationAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateKfKasiVerifiedApplication>
+        }
+        groupBy: {
+          args: Prisma.KfKasiVerifiedApplicationGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.KfKasiVerifiedApplicationGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.KfKasiVerifiedApplicationCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.KfKasiVerifiedApplicationCountAggregateOutputType> | number
+        }
+      }
+    }
+    KfKasiVerifiedApplicationReference: {
+      payload: Prisma.$KfKasiVerifiedApplicationReferencePayload<ExtArgs>
+      fields: Prisma.KfKasiVerifiedApplicationReferenceFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.KfKasiVerifiedApplicationReferenceFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$KfKasiVerifiedApplicationReferencePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.KfKasiVerifiedApplicationReferenceFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$KfKasiVerifiedApplicationReferencePayload>
+        }
+        findFirst: {
+          args: Prisma.KfKasiVerifiedApplicationReferenceFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$KfKasiVerifiedApplicationReferencePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.KfKasiVerifiedApplicationReferenceFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$KfKasiVerifiedApplicationReferencePayload>
+        }
+        findMany: {
+          args: Prisma.KfKasiVerifiedApplicationReferenceFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$KfKasiVerifiedApplicationReferencePayload>[]
+        }
+        create: {
+          args: Prisma.KfKasiVerifiedApplicationReferenceCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$KfKasiVerifiedApplicationReferencePayload>
+        }
+        createMany: {
+          args: Prisma.KfKasiVerifiedApplicationReferenceCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.KfKasiVerifiedApplicationReferenceCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$KfKasiVerifiedApplicationReferencePayload>[]
+        }
+        delete: {
+          args: Prisma.KfKasiVerifiedApplicationReferenceDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$KfKasiVerifiedApplicationReferencePayload>
+        }
+        update: {
+          args: Prisma.KfKasiVerifiedApplicationReferenceUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$KfKasiVerifiedApplicationReferencePayload>
+        }
+        deleteMany: {
+          args: Prisma.KfKasiVerifiedApplicationReferenceDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.KfKasiVerifiedApplicationReferenceUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.KfKasiVerifiedApplicationReferenceUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$KfKasiVerifiedApplicationReferencePayload>[]
+        }
+        upsert: {
+          args: Prisma.KfKasiVerifiedApplicationReferenceUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$KfKasiVerifiedApplicationReferencePayload>
+        }
+        aggregate: {
+          args: Prisma.KfKasiVerifiedApplicationReferenceAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateKfKasiVerifiedApplicationReference>
+        }
+        groupBy: {
+          args: Prisma.KfKasiVerifiedApplicationReferenceGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.KfKasiVerifiedApplicationReferenceGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.KfKasiVerifiedApplicationReferenceCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.KfKasiVerifiedApplicationReferenceCountAggregateOutputType> | number
+        }
+      }
+    }
+    KfKasiVerifiedApplicationDocument: {
+      payload: Prisma.$KfKasiVerifiedApplicationDocumentPayload<ExtArgs>
+      fields: Prisma.KfKasiVerifiedApplicationDocumentFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.KfKasiVerifiedApplicationDocumentFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$KfKasiVerifiedApplicationDocumentPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.KfKasiVerifiedApplicationDocumentFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$KfKasiVerifiedApplicationDocumentPayload>
+        }
+        findFirst: {
+          args: Prisma.KfKasiVerifiedApplicationDocumentFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$KfKasiVerifiedApplicationDocumentPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.KfKasiVerifiedApplicationDocumentFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$KfKasiVerifiedApplicationDocumentPayload>
+        }
+        findMany: {
+          args: Prisma.KfKasiVerifiedApplicationDocumentFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$KfKasiVerifiedApplicationDocumentPayload>[]
+        }
+        create: {
+          args: Prisma.KfKasiVerifiedApplicationDocumentCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$KfKasiVerifiedApplicationDocumentPayload>
+        }
+        createMany: {
+          args: Prisma.KfKasiVerifiedApplicationDocumentCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.KfKasiVerifiedApplicationDocumentCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$KfKasiVerifiedApplicationDocumentPayload>[]
+        }
+        delete: {
+          args: Prisma.KfKasiVerifiedApplicationDocumentDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$KfKasiVerifiedApplicationDocumentPayload>
+        }
+        update: {
+          args: Prisma.KfKasiVerifiedApplicationDocumentUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$KfKasiVerifiedApplicationDocumentPayload>
+        }
+        deleteMany: {
+          args: Prisma.KfKasiVerifiedApplicationDocumentDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.KfKasiVerifiedApplicationDocumentUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.KfKasiVerifiedApplicationDocumentUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$KfKasiVerifiedApplicationDocumentPayload>[]
+        }
+        upsert: {
+          args: Prisma.KfKasiVerifiedApplicationDocumentUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$KfKasiVerifiedApplicationDocumentPayload>
+        }
+        aggregate: {
+          args: Prisma.KfKasiVerifiedApplicationDocumentAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateKfKasiVerifiedApplicationDocument>
+        }
+        groupBy: {
+          args: Prisma.KfKasiVerifiedApplicationDocumentGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.KfKasiVerifiedApplicationDocumentGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.KfKasiVerifiedApplicationDocumentCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.KfKasiVerifiedApplicationDocumentCountAggregateOutputType> | number
+        }
+      }
+    }
     KfAdminAudit: {
       payload: Prisma.$KfAdminAuditPayload<ExtArgs>
       fields: Prisma.KfAdminAuditFieldRefs
@@ -1959,6 +2184,49 @@ export const KfListingAssistanceAuditEntryScalarFieldEnum = {
 export type KfListingAssistanceAuditEntryScalarFieldEnum = (typeof KfListingAssistanceAuditEntryScalarFieldEnum)[keyof typeof KfListingAssistanceAuditEntryScalarFieldEnum]
 
 
+export const KfKasiVerifiedApplicationScalarFieldEnum = {
+  id: 'id',
+  listingId: 'listingId',
+  userId: 'userId',
+  status: 'status',
+  submittedAt: 'submittedAt',
+  reviewedAt: 'reviewedAt',
+  reviewedByAdminId: 'reviewedByAdminId',
+  declineNote: 'declineNote',
+  socialFacebook: 'socialFacebook',
+  socialInstagram: 'socialInstagram',
+  socialWebsite: 'socialWebsite',
+  socialOther: 'socialOther'
+} as const
+
+export type KfKasiVerifiedApplicationScalarFieldEnum = (typeof KfKasiVerifiedApplicationScalarFieldEnum)[keyof typeof KfKasiVerifiedApplicationScalarFieldEnum]
+
+
+export const KfKasiVerifiedApplicationReferenceScalarFieldEnum = {
+  id: 'id',
+  applicationId: 'applicationId',
+  fullName: 'fullName',
+  phone: 'phone',
+  sortOrder: 'sortOrder'
+} as const
+
+export type KfKasiVerifiedApplicationReferenceScalarFieldEnum = (typeof KfKasiVerifiedApplicationReferenceScalarFieldEnum)[keyof typeof KfKasiVerifiedApplicationReferenceScalarFieldEnum]
+
+
+export const KfKasiVerifiedApplicationDocumentScalarFieldEnum = {
+  id: 'id',
+  applicationId: 'applicationId',
+  kind: 'kind',
+  storageKey: 'storageKey',
+  originalName: 'originalName',
+  mimeType: 'mimeType',
+  sizeBytes: 'sizeBytes',
+  uploadedAt: 'uploadedAt'
+} as const
+
+export type KfKasiVerifiedApplicationDocumentScalarFieldEnum = (typeof KfKasiVerifiedApplicationDocumentScalarFieldEnum)[keyof typeof KfKasiVerifiedApplicationDocumentScalarFieldEnum]
+
+
 export const KfAdminAuditScalarFieldEnum = {
   id: 'id',
   adminId: 'adminId',
@@ -2223,6 +2491,34 @@ export type ListEnumKfListingAssistanceStatusFieldRefInput<$PrismaModel> = Field
 
 
 /**
+ * Reference to a field of type 'KfKasiVerifiedApplicationStatus'
+ */
+export type EnumKfKasiVerifiedApplicationStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'KfKasiVerifiedApplicationStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'KfKasiVerifiedApplicationStatus[]'
+ */
+export type ListEnumKfKasiVerifiedApplicationStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'KfKasiVerifiedApplicationStatus[]'>
+    
+
+
+/**
+ * Reference to a field of type 'KfKasiVerifiedDocumentKind'
+ */
+export type EnumKfKasiVerifiedDocumentKindFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'KfKasiVerifiedDocumentKind'>
+    
+
+
+/**
+ * Reference to a field of type 'KfKasiVerifiedDocumentKind[]'
+ */
+export type ListEnumKfKasiVerifiedDocumentKindFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'KfKasiVerifiedDocumentKind[]'>
+    
+
+
+/**
  * Reference to a field of type 'KfAnalyticsEventType'
  */
 export type EnumKfAnalyticsEventTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'KfAnalyticsEventType'>
@@ -2439,6 +2735,9 @@ export type GlobalOmitConfig = {
   kfListingAssistanceRequest?: Prisma.KfListingAssistanceRequestOmit
   kfListingAssistanceStatusEvent?: Prisma.KfListingAssistanceStatusEventOmit
   kfListingAssistanceAuditEntry?: Prisma.KfListingAssistanceAuditEntryOmit
+  kfKasiVerifiedApplication?: Prisma.KfKasiVerifiedApplicationOmit
+  kfKasiVerifiedApplicationReference?: Prisma.KfKasiVerifiedApplicationReferenceOmit
+  kfKasiVerifiedApplicationDocument?: Prisma.KfKasiVerifiedApplicationDocumentOmit
   kfAdminAudit?: Prisma.KfAdminAuditOmit
   kfAnalyticsEvent?: Prisma.KfAnalyticsEventOmit
   kfPlatformEvent?: Prisma.KfPlatformEventOmit

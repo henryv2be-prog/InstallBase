@@ -73,6 +73,21 @@ export type KfListingAssistanceStatusEvent = Prisma.KfListingAssistanceStatusEve
  */
 export type KfListingAssistanceAuditEntry = Prisma.KfListingAssistanceAuditEntryModel
 /**
+ * Model KfKasiVerifiedApplication
+ * 
+ */
+export type KfKasiVerifiedApplication = Prisma.KfKasiVerifiedApplicationModel
+/**
+ * Model KfKasiVerifiedApplicationReference
+ * 
+ */
+export type KfKasiVerifiedApplicationReference = Prisma.KfKasiVerifiedApplicationReferenceModel
+/**
+ * Model KfKasiVerifiedApplicationDocument
+ * 
+ */
+export type KfKasiVerifiedApplicationDocument = Prisma.KfKasiVerifiedApplicationDocumentModel
+/**
  * Model KfAdminAudit
  * 
  */

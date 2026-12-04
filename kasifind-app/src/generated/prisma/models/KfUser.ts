@@ -221,6 +221,8 @@ export type KfUserWhereInput = {
   listingAssistanceRequests?: Prisma.KfListingAssistanceRequestListRelationFilter
   listingAssistanceStatusEvents?: Prisma.KfListingAssistanceStatusEventListRelationFilter
   listingAssistanceAuditEntries?: Prisma.KfListingAssistanceAuditEntryListRelationFilter
+  kasiVerifiedApplications?: Prisma.KfKasiVerifiedApplicationListRelationFilter
+  kasiVerifiedReviews?: Prisma.KfKasiVerifiedApplicationListRelationFilter
   adminPushSubscriptions?: Prisma.KfAdminPushSubscriptionListRelationFilter
   notificationPreferences?: Prisma.KfAdminNotificationPreferenceListRelationFilter
   notificationSettings?: Prisma.XOR<Prisma.KfAdminNotificationSettingsNullableScalarRelationFilter, Prisma.KfAdminNotificationSettingsWhereInput> | null
@@ -244,6 +246,8 @@ export type KfUserOrderByWithRelationInput = {
   listingAssistanceRequests?: Prisma.KfListingAssistanceRequestOrderByRelationAggregateInput
   listingAssistanceStatusEvents?: Prisma.KfListingAssistanceStatusEventOrderByRelationAggregateInput
   listingAssistanceAuditEntries?: Prisma.KfListingAssistanceAuditEntryOrderByRelationAggregateInput
+  kasiVerifiedApplications?: Prisma.KfKasiVerifiedApplicationOrderByRelationAggregateInput
+  kasiVerifiedReviews?: Prisma.KfKasiVerifiedApplicationOrderByRelationAggregateInput
   adminPushSubscriptions?: Prisma.KfAdminPushSubscriptionOrderByRelationAggregateInput
   notificationPreferences?: Prisma.KfAdminNotificationPreferenceOrderByRelationAggregateInput
   notificationSettings?: Prisma.KfAdminNotificationSettingsOrderByWithRelationInput
@@ -270,6 +274,8 @@ export type KfUserWhereUniqueInput = Prisma.AtLeast<{
   listingAssistanceRequests?: Prisma.KfListingAssistanceRequestListRelationFilter
   listingAssistanceStatusEvents?: Prisma.KfListingAssistanceStatusEventListRelationFilter
   listingAssistanceAuditEntries?: Prisma.KfListingAssistanceAuditEntryListRelationFilter
+  kasiVerifiedApplications?: Prisma.KfKasiVerifiedApplicationListRelationFilter
+  kasiVerifiedReviews?: Prisma.KfKasiVerifiedApplicationListRelationFilter
   adminPushSubscriptions?: Prisma.KfAdminPushSubscriptionListRelationFilter
   notificationPreferences?: Prisma.KfAdminNotificationPreferenceListRelationFilter
   notificationSettings?: Prisma.XOR<Prisma.KfAdminNotificationSettingsNullableScalarRelationFilter, Prisma.KfAdminNotificationSettingsWhereInput> | null
@@ -323,6 +329,8 @@ export type KfUserCreateInput = {
   listingAssistanceRequests?: Prisma.KfListingAssistanceRequestCreateNestedManyWithoutUserInput
   listingAssistanceStatusEvents?: Prisma.KfListingAssistanceStatusEventCreateNestedManyWithoutAdminInput
   listingAssistanceAuditEntries?: Prisma.KfListingAssistanceAuditEntryCreateNestedManyWithoutAdminInput
+  kasiVerifiedApplications?: Prisma.KfKasiVerifiedApplicationCreateNestedManyWithoutUserInput
+  kasiVerifiedReviews?: Prisma.KfKasiVerifiedApplicationCreateNestedManyWithoutReviewerInput
   adminPushSubscriptions?: Prisma.KfAdminPushSubscriptionCreateNestedManyWithoutAdminInput
   notificationPreferences?: Prisma.KfAdminNotificationPreferenceCreateNestedManyWithoutAdminInput
   notificationSettings?: Prisma.KfAdminNotificationSettingsCreateNestedOneWithoutAdminInput
@@ -346,6 +354,8 @@ export type KfUserUncheckedCreateInput = {
   listingAssistanceRequests?: Prisma.KfListingAssistanceRequestUncheckedCreateNestedManyWithoutUserInput
   listingAssistanceStatusEvents?: Prisma.KfListingAssistanceStatusEventUncheckedCreateNestedManyWithoutAdminInput
   listingAssistanceAuditEntries?: Prisma.KfListingAssistanceAuditEntryUncheckedCreateNestedManyWithoutAdminInput
+  kasiVerifiedApplications?: Prisma.KfKasiVerifiedApplicationUncheckedCreateNestedManyWithoutUserInput
+  kasiVerifiedReviews?: Prisma.KfKasiVerifiedApplicationUncheckedCreateNestedManyWithoutReviewerInput
   adminPushSubscriptions?: Prisma.KfAdminPushSubscriptionUncheckedCreateNestedManyWithoutAdminInput
   notificationPreferences?: Prisma.KfAdminNotificationPreferenceUncheckedCreateNestedManyWithoutAdminInput
   notificationSettings?: Prisma.KfAdminNotificationSettingsUncheckedCreateNestedOneWithoutAdminInput
@@ -369,6 +379,8 @@ export type KfUserUpdateInput = {
   listingAssistanceRequests?: Prisma.KfListingAssistanceRequestUpdateManyWithoutUserNestedInput
   listingAssistanceStatusEvents?: Prisma.KfListingAssistanceStatusEventUpdateManyWithoutAdminNestedInput
   listingAssistanceAuditEntries?: Prisma.KfListingAssistanceAuditEntryUpdateManyWithoutAdminNestedInput
+  kasiVerifiedApplications?: Prisma.KfKasiVerifiedApplicationUpdateManyWithoutUserNestedInput
+  kasiVerifiedReviews?: Prisma.KfKasiVerifiedApplicationUpdateManyWithoutReviewerNestedInput
   adminPushSubscriptions?: Prisma.KfAdminPushSubscriptionUpdateManyWithoutAdminNestedInput
   notificationPreferences?: Prisma.KfAdminNotificationPreferenceUpdateManyWithoutAdminNestedInput
   notificationSettings?: Prisma.KfAdminNotificationSettingsUpdateOneWithoutAdminNestedInput
@@ -392,6 +404,8 @@ export type KfUserUncheckedUpdateInput = {
   listingAssistanceRequests?: Prisma.KfListingAssistanceRequestUncheckedUpdateManyWithoutUserNestedInput
   listingAssistanceStatusEvents?: Prisma.KfListingAssistanceStatusEventUncheckedUpdateManyWithoutAdminNestedInput
   listingAssistanceAuditEntries?: Prisma.KfListingAssistanceAuditEntryUncheckedUpdateManyWithoutAdminNestedInput
+  kasiVerifiedApplications?: Prisma.KfKasiVerifiedApplicationUncheckedUpdateManyWithoutUserNestedInput
+  kasiVerifiedReviews?: Prisma.KfKasiVerifiedApplicationUncheckedUpdateManyWithoutReviewerNestedInput
   adminPushSubscriptions?: Prisma.KfAdminPushSubscriptionUncheckedUpdateManyWithoutAdminNestedInput
   notificationPreferences?: Prisma.KfAdminNotificationPreferenceUncheckedUpdateManyWithoutAdminNestedInput
   notificationSettings?: Prisma.KfAdminNotificationSettingsUncheckedUpdateOneWithoutAdminNestedInput
@@ -592,6 +606,36 @@ export type KfUserUpdateOneRequiredWithoutListingAssistanceAuditEntriesNestedInp
   update?: Prisma.XOR<Prisma.XOR<Prisma.KfUserUpdateToOneWithWhereWithoutListingAssistanceAuditEntriesInput, Prisma.KfUserUpdateWithoutListingAssistanceAuditEntriesInput>, Prisma.KfUserUncheckedUpdateWithoutListingAssistanceAuditEntriesInput>
 }
 
+export type KfUserCreateNestedOneWithoutKasiVerifiedApplicationsInput = {
+  create?: Prisma.XOR<Prisma.KfUserCreateWithoutKasiVerifiedApplicationsInput, Prisma.KfUserUncheckedCreateWithoutKasiVerifiedApplicationsInput>
+  connectOrCreate?: Prisma.KfUserCreateOrConnectWithoutKasiVerifiedApplicationsInput
+  connect?: Prisma.KfUserWhereUniqueInput
+}
+
+export type KfUserCreateNestedOneWithoutKasiVerifiedReviewsInput = {
+  create?: Prisma.XOR<Prisma.KfUserCreateWithoutKasiVerifiedReviewsInput, Prisma.KfUserUncheckedCreateWithoutKasiVerifiedReviewsInput>
+  connectOrCreate?: Prisma.KfUserCreateOrConnectWithoutKasiVerifiedReviewsInput
+  connect?: Prisma.KfUserWhereUniqueInput
+}
+
+export type KfUserUpdateOneRequiredWithoutKasiVerifiedApplicationsNestedInput = {
+  create?: Prisma.XOR<Prisma.KfUserCreateWithoutKasiVerifiedApplicationsInput, Prisma.KfUserUncheckedCreateWithoutKasiVerifiedApplicationsInput>
+  connectOrCreate?: Prisma.KfUserCreateOrConnectWithoutKasiVerifiedApplicationsInput
+  upsert?: Prisma.KfUserUpsertWithoutKasiVerifiedApplicationsInput
+  connect?: Prisma.KfUserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.KfUserUpdateToOneWithWhereWithoutKasiVerifiedApplicationsInput, Prisma.KfUserUpdateWithoutKasiVerifiedApplicationsInput>, Prisma.KfUserUncheckedUpdateWithoutKasiVerifiedApplicationsInput>
+}
+
+export type KfUserUpdateOneWithoutKasiVerifiedReviewsNestedInput = {
+  create?: Prisma.XOR<Prisma.KfUserCreateWithoutKasiVerifiedReviewsInput, Prisma.KfUserUncheckedCreateWithoutKasiVerifiedReviewsInput>
+  connectOrCreate?: Prisma.KfUserCreateOrConnectWithoutKasiVerifiedReviewsInput
+  upsert?: Prisma.KfUserUpsertWithoutKasiVerifiedReviewsInput
+  disconnect?: Prisma.KfUserWhereInput | boolean
+  delete?: Prisma.KfUserWhereInput | boolean
+  connect?: Prisma.KfUserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.KfUserUpdateToOneWithWhereWithoutKasiVerifiedReviewsInput, Prisma.KfUserUpdateWithoutKasiVerifiedReviewsInput>, Prisma.KfUserUncheckedUpdateWithoutKasiVerifiedReviewsInput>
+}
+
 export type KfUserCreateNestedOneWithoutAnalyticsEventsInput = {
   create?: Prisma.XOR<Prisma.KfUserCreateWithoutAnalyticsEventsInput, Prisma.KfUserUncheckedCreateWithoutAnalyticsEventsInput>
   connectOrCreate?: Prisma.KfUserCreateOrConnectWithoutAnalyticsEventsInput
@@ -680,6 +724,8 @@ export type KfUserCreateWithoutListingInput = {
   listingAssistanceRequests?: Prisma.KfListingAssistanceRequestCreateNestedManyWithoutUserInput
   listingAssistanceStatusEvents?: Prisma.KfListingAssistanceStatusEventCreateNestedManyWithoutAdminInput
   listingAssistanceAuditEntries?: Prisma.KfListingAssistanceAuditEntryCreateNestedManyWithoutAdminInput
+  kasiVerifiedApplications?: Prisma.KfKasiVerifiedApplicationCreateNestedManyWithoutUserInput
+  kasiVerifiedReviews?: Prisma.KfKasiVerifiedApplicationCreateNestedManyWithoutReviewerInput
   adminPushSubscriptions?: Prisma.KfAdminPushSubscriptionCreateNestedManyWithoutAdminInput
   notificationPreferences?: Prisma.KfAdminNotificationPreferenceCreateNestedManyWithoutAdminInput
   notificationSettings?: Prisma.KfAdminNotificationSettingsCreateNestedOneWithoutAdminInput
@@ -702,6 +748,8 @@ export type KfUserUncheckedCreateWithoutListingInput = {
   listingAssistanceRequests?: Prisma.KfListingAssistanceRequestUncheckedCreateNestedManyWithoutUserInput
   listingAssistanceStatusEvents?: Prisma.KfListingAssistanceStatusEventUncheckedCreateNestedManyWithoutAdminInput
   listingAssistanceAuditEntries?: Prisma.KfListingAssistanceAuditEntryUncheckedCreateNestedManyWithoutAdminInput
+  kasiVerifiedApplications?: Prisma.KfKasiVerifiedApplicationUncheckedCreateNestedManyWithoutUserInput
+  kasiVerifiedReviews?: Prisma.KfKasiVerifiedApplicationUncheckedCreateNestedManyWithoutReviewerInput
   adminPushSubscriptions?: Prisma.KfAdminPushSubscriptionUncheckedCreateNestedManyWithoutAdminInput
   notificationPreferences?: Prisma.KfAdminNotificationPreferenceUncheckedCreateNestedManyWithoutAdminInput
   notificationSettings?: Prisma.KfAdminNotificationSettingsUncheckedCreateNestedOneWithoutAdminInput
@@ -740,6 +788,8 @@ export type KfUserUpdateWithoutListingInput = {
   listingAssistanceRequests?: Prisma.KfListingAssistanceRequestUpdateManyWithoutUserNestedInput
   listingAssistanceStatusEvents?: Prisma.KfListingAssistanceStatusEventUpdateManyWithoutAdminNestedInput
   listingAssistanceAuditEntries?: Prisma.KfListingAssistanceAuditEntryUpdateManyWithoutAdminNestedInput
+  kasiVerifiedApplications?: Prisma.KfKasiVerifiedApplicationUpdateManyWithoutUserNestedInput
+  kasiVerifiedReviews?: Prisma.KfKasiVerifiedApplicationUpdateManyWithoutReviewerNestedInput
   adminPushSubscriptions?: Prisma.KfAdminPushSubscriptionUpdateManyWithoutAdminNestedInput
   notificationPreferences?: Prisma.KfAdminNotificationPreferenceUpdateManyWithoutAdminNestedInput
   notificationSettings?: Prisma.KfAdminNotificationSettingsUpdateOneWithoutAdminNestedInput
@@ -762,6 +812,8 @@ export type KfUserUncheckedUpdateWithoutListingInput = {
   listingAssistanceRequests?: Prisma.KfListingAssistanceRequestUncheckedUpdateManyWithoutUserNestedInput
   listingAssistanceStatusEvents?: Prisma.KfListingAssistanceStatusEventUncheckedUpdateManyWithoutAdminNestedInput
   listingAssistanceAuditEntries?: Prisma.KfListingAssistanceAuditEntryUncheckedUpdateManyWithoutAdminNestedInput
+  kasiVerifiedApplications?: Prisma.KfKasiVerifiedApplicationUncheckedUpdateManyWithoutUserNestedInput
+  kasiVerifiedReviews?: Prisma.KfKasiVerifiedApplicationUncheckedUpdateManyWithoutReviewerNestedInput
   adminPushSubscriptions?: Prisma.KfAdminPushSubscriptionUncheckedUpdateManyWithoutAdminNestedInput
   notificationPreferences?: Prisma.KfAdminNotificationPreferenceUncheckedUpdateManyWithoutAdminNestedInput
   notificationSettings?: Prisma.KfAdminNotificationSettingsUncheckedUpdateOneWithoutAdminNestedInput
@@ -784,6 +836,8 @@ export type KfUserCreateWithoutReviewsInput = {
   listingAssistanceRequests?: Prisma.KfListingAssistanceRequestCreateNestedManyWithoutUserInput
   listingAssistanceStatusEvents?: Prisma.KfListingAssistanceStatusEventCreateNestedManyWithoutAdminInput
   listingAssistanceAuditEntries?: Prisma.KfListingAssistanceAuditEntryCreateNestedManyWithoutAdminInput
+  kasiVerifiedApplications?: Prisma.KfKasiVerifiedApplicationCreateNestedManyWithoutUserInput
+  kasiVerifiedReviews?: Prisma.KfKasiVerifiedApplicationCreateNestedManyWithoutReviewerInput
   adminPushSubscriptions?: Prisma.KfAdminPushSubscriptionCreateNestedManyWithoutAdminInput
   notificationPreferences?: Prisma.KfAdminNotificationPreferenceCreateNestedManyWithoutAdminInput
   notificationSettings?: Prisma.KfAdminNotificationSettingsCreateNestedOneWithoutAdminInput
@@ -806,6 +860,8 @@ export type KfUserUncheckedCreateWithoutReviewsInput = {
   listingAssistanceRequests?: Prisma.KfListingAssistanceRequestUncheckedCreateNestedManyWithoutUserInput
   listingAssistanceStatusEvents?: Prisma.KfListingAssistanceStatusEventUncheckedCreateNestedManyWithoutAdminInput
   listingAssistanceAuditEntries?: Prisma.KfListingAssistanceAuditEntryUncheckedCreateNestedManyWithoutAdminInput
+  kasiVerifiedApplications?: Prisma.KfKasiVerifiedApplicationUncheckedCreateNestedManyWithoutUserInput
+  kasiVerifiedReviews?: Prisma.KfKasiVerifiedApplicationUncheckedCreateNestedManyWithoutReviewerInput
   adminPushSubscriptions?: Prisma.KfAdminPushSubscriptionUncheckedCreateNestedManyWithoutAdminInput
   notificationPreferences?: Prisma.KfAdminNotificationPreferenceUncheckedCreateNestedManyWithoutAdminInput
   notificationSettings?: Prisma.KfAdminNotificationSettingsUncheckedCreateNestedOneWithoutAdminInput
@@ -844,6 +900,8 @@ export type KfUserUpdateWithoutReviewsInput = {
   listingAssistanceRequests?: Prisma.KfListingAssistanceRequestUpdateManyWithoutUserNestedInput
   listingAssistanceStatusEvents?: Prisma.KfListingAssistanceStatusEventUpdateManyWithoutAdminNestedInput
   listingAssistanceAuditEntries?: Prisma.KfListingAssistanceAuditEntryUpdateManyWithoutAdminNestedInput
+  kasiVerifiedApplications?: Prisma.KfKasiVerifiedApplicationUpdateManyWithoutUserNestedInput
+  kasiVerifiedReviews?: Prisma.KfKasiVerifiedApplicationUpdateManyWithoutReviewerNestedInput
   adminPushSubscriptions?: Prisma.KfAdminPushSubscriptionUpdateManyWithoutAdminNestedInput
   notificationPreferences?: Prisma.KfAdminNotificationPreferenceUpdateManyWithoutAdminNestedInput
   notificationSettings?: Prisma.KfAdminNotificationSettingsUpdateOneWithoutAdminNestedInput
@@ -866,6 +924,8 @@ export type KfUserUncheckedUpdateWithoutReviewsInput = {
   listingAssistanceRequests?: Prisma.KfListingAssistanceRequestUncheckedUpdateManyWithoutUserNestedInput
   listingAssistanceStatusEvents?: Prisma.KfListingAssistanceStatusEventUncheckedUpdateManyWithoutAdminNestedInput
   listingAssistanceAuditEntries?: Prisma.KfListingAssistanceAuditEntryUncheckedUpdateManyWithoutAdminNestedInput
+  kasiVerifiedApplications?: Prisma.KfKasiVerifiedApplicationUncheckedUpdateManyWithoutUserNestedInput
+  kasiVerifiedReviews?: Prisma.KfKasiVerifiedApplicationUncheckedUpdateManyWithoutReviewerNestedInput
   adminPushSubscriptions?: Prisma.KfAdminPushSubscriptionUncheckedUpdateManyWithoutAdminNestedInput
   notificationPreferences?: Prisma.KfAdminNotificationPreferenceUncheckedUpdateManyWithoutAdminNestedInput
   notificationSettings?: Prisma.KfAdminNotificationSettingsUncheckedUpdateOneWithoutAdminNestedInput
@@ -888,6 +948,8 @@ export type KfUserCreateWithoutReportsInput = {
   listingAssistanceRequests?: Prisma.KfListingAssistanceRequestCreateNestedManyWithoutUserInput
   listingAssistanceStatusEvents?: Prisma.KfListingAssistanceStatusEventCreateNestedManyWithoutAdminInput
   listingAssistanceAuditEntries?: Prisma.KfListingAssistanceAuditEntryCreateNestedManyWithoutAdminInput
+  kasiVerifiedApplications?: Prisma.KfKasiVerifiedApplicationCreateNestedManyWithoutUserInput
+  kasiVerifiedReviews?: Prisma.KfKasiVerifiedApplicationCreateNestedManyWithoutReviewerInput
   adminPushSubscriptions?: Prisma.KfAdminPushSubscriptionCreateNestedManyWithoutAdminInput
   notificationPreferences?: Prisma.KfAdminNotificationPreferenceCreateNestedManyWithoutAdminInput
   notificationSettings?: Prisma.KfAdminNotificationSettingsCreateNestedOneWithoutAdminInput
@@ -910,6 +972,8 @@ export type KfUserUncheckedCreateWithoutReportsInput = {
   listingAssistanceRequests?: Prisma.KfListingAssistanceRequestUncheckedCreateNestedManyWithoutUserInput
   listingAssistanceStatusEvents?: Prisma.KfListingAssistanceStatusEventUncheckedCreateNestedManyWithoutAdminInput
   listingAssistanceAuditEntries?: Prisma.KfListingAssistanceAuditEntryUncheckedCreateNestedManyWithoutAdminInput
+  kasiVerifiedApplications?: Prisma.KfKasiVerifiedApplicationUncheckedCreateNestedManyWithoutUserInput
+  kasiVerifiedReviews?: Prisma.KfKasiVerifiedApplicationUncheckedCreateNestedManyWithoutReviewerInput
   adminPushSubscriptions?: Prisma.KfAdminPushSubscriptionUncheckedCreateNestedManyWithoutAdminInput
   notificationPreferences?: Prisma.KfAdminNotificationPreferenceUncheckedCreateNestedManyWithoutAdminInput
   notificationSettings?: Prisma.KfAdminNotificationSettingsUncheckedCreateNestedOneWithoutAdminInput
@@ -948,6 +1012,8 @@ export type KfUserUpdateWithoutReportsInput = {
   listingAssistanceRequests?: Prisma.KfListingAssistanceRequestUpdateManyWithoutUserNestedInput
   listingAssistanceStatusEvents?: Prisma.KfListingAssistanceStatusEventUpdateManyWithoutAdminNestedInput
   listingAssistanceAuditEntries?: Prisma.KfListingAssistanceAuditEntryUpdateManyWithoutAdminNestedInput
+  kasiVerifiedApplications?: Prisma.KfKasiVerifiedApplicationUpdateManyWithoutUserNestedInput
+  kasiVerifiedReviews?: Prisma.KfKasiVerifiedApplicationUpdateManyWithoutReviewerNestedInput
   adminPushSubscriptions?: Prisma.KfAdminPushSubscriptionUpdateManyWithoutAdminNestedInput
   notificationPreferences?: Prisma.KfAdminNotificationPreferenceUpdateManyWithoutAdminNestedInput
   notificationSettings?: Prisma.KfAdminNotificationSettingsUpdateOneWithoutAdminNestedInput
@@ -970,6 +1036,8 @@ export type KfUserUncheckedUpdateWithoutReportsInput = {
   listingAssistanceRequests?: Prisma.KfListingAssistanceRequestUncheckedUpdateManyWithoutUserNestedInput
   listingAssistanceStatusEvents?: Prisma.KfListingAssistanceStatusEventUncheckedUpdateManyWithoutAdminNestedInput
   listingAssistanceAuditEntries?: Prisma.KfListingAssistanceAuditEntryUncheckedUpdateManyWithoutAdminNestedInput
+  kasiVerifiedApplications?: Prisma.KfKasiVerifiedApplicationUncheckedUpdateManyWithoutUserNestedInput
+  kasiVerifiedReviews?: Prisma.KfKasiVerifiedApplicationUncheckedUpdateManyWithoutReviewerNestedInput
   adminPushSubscriptions?: Prisma.KfAdminPushSubscriptionUncheckedUpdateManyWithoutAdminNestedInput
   notificationPreferences?: Prisma.KfAdminNotificationPreferenceUncheckedUpdateManyWithoutAdminNestedInput
   notificationSettings?: Prisma.KfAdminNotificationSettingsUncheckedUpdateOneWithoutAdminNestedInput
@@ -992,6 +1060,8 @@ export type KfUserCreateWithoutListingAssistanceRequestsInput = {
   analyticsEvents?: Prisma.KfAnalyticsEventCreateNestedManyWithoutUserInput
   listingAssistanceStatusEvents?: Prisma.KfListingAssistanceStatusEventCreateNestedManyWithoutAdminInput
   listingAssistanceAuditEntries?: Prisma.KfListingAssistanceAuditEntryCreateNestedManyWithoutAdminInput
+  kasiVerifiedApplications?: Prisma.KfKasiVerifiedApplicationCreateNestedManyWithoutUserInput
+  kasiVerifiedReviews?: Prisma.KfKasiVerifiedApplicationCreateNestedManyWithoutReviewerInput
   adminPushSubscriptions?: Prisma.KfAdminPushSubscriptionCreateNestedManyWithoutAdminInput
   notificationPreferences?: Prisma.KfAdminNotificationPreferenceCreateNestedManyWithoutAdminInput
   notificationSettings?: Prisma.KfAdminNotificationSettingsCreateNestedOneWithoutAdminInput
@@ -1014,6 +1084,8 @@ export type KfUserUncheckedCreateWithoutListingAssistanceRequestsInput = {
   analyticsEvents?: Prisma.KfAnalyticsEventUncheckedCreateNestedManyWithoutUserInput
   listingAssistanceStatusEvents?: Prisma.KfListingAssistanceStatusEventUncheckedCreateNestedManyWithoutAdminInput
   listingAssistanceAuditEntries?: Prisma.KfListingAssistanceAuditEntryUncheckedCreateNestedManyWithoutAdminInput
+  kasiVerifiedApplications?: Prisma.KfKasiVerifiedApplicationUncheckedCreateNestedManyWithoutUserInput
+  kasiVerifiedReviews?: Prisma.KfKasiVerifiedApplicationUncheckedCreateNestedManyWithoutReviewerInput
   adminPushSubscriptions?: Prisma.KfAdminPushSubscriptionUncheckedCreateNestedManyWithoutAdminInput
   notificationPreferences?: Prisma.KfAdminNotificationPreferenceUncheckedCreateNestedManyWithoutAdminInput
   notificationSettings?: Prisma.KfAdminNotificationSettingsUncheckedCreateNestedOneWithoutAdminInput
@@ -1052,6 +1124,8 @@ export type KfUserUpdateWithoutListingAssistanceRequestsInput = {
   analyticsEvents?: Prisma.KfAnalyticsEventUpdateManyWithoutUserNestedInput
   listingAssistanceStatusEvents?: Prisma.KfListingAssistanceStatusEventUpdateManyWithoutAdminNestedInput
   listingAssistanceAuditEntries?: Prisma.KfListingAssistanceAuditEntryUpdateManyWithoutAdminNestedInput
+  kasiVerifiedApplications?: Prisma.KfKasiVerifiedApplicationUpdateManyWithoutUserNestedInput
+  kasiVerifiedReviews?: Prisma.KfKasiVerifiedApplicationUpdateManyWithoutReviewerNestedInput
   adminPushSubscriptions?: Prisma.KfAdminPushSubscriptionUpdateManyWithoutAdminNestedInput
   notificationPreferences?: Prisma.KfAdminNotificationPreferenceUpdateManyWithoutAdminNestedInput
   notificationSettings?: Prisma.KfAdminNotificationSettingsUpdateOneWithoutAdminNestedInput
@@ -1074,6 +1148,8 @@ export type KfUserUncheckedUpdateWithoutListingAssistanceRequestsInput = {
   analyticsEvents?: Prisma.KfAnalyticsEventUncheckedUpdateManyWithoutUserNestedInput
   listingAssistanceStatusEvents?: Prisma.KfListingAssistanceStatusEventUncheckedUpdateManyWithoutAdminNestedInput
   listingAssistanceAuditEntries?: Prisma.KfListingAssistanceAuditEntryUncheckedUpdateManyWithoutAdminNestedInput
+  kasiVerifiedApplications?: Prisma.KfKasiVerifiedApplicationUncheckedUpdateManyWithoutUserNestedInput
+  kasiVerifiedReviews?: Prisma.KfKasiVerifiedApplicationUncheckedUpdateManyWithoutReviewerNestedInput
   adminPushSubscriptions?: Prisma.KfAdminPushSubscriptionUncheckedUpdateManyWithoutAdminNestedInput
   notificationPreferences?: Prisma.KfAdminNotificationPreferenceUncheckedUpdateManyWithoutAdminNestedInput
   notificationSettings?: Prisma.KfAdminNotificationSettingsUncheckedUpdateOneWithoutAdminNestedInput
@@ -1096,6 +1172,8 @@ export type KfUserCreateWithoutListingAssistanceStatusEventsInput = {
   analyticsEvents?: Prisma.KfAnalyticsEventCreateNestedManyWithoutUserInput
   listingAssistanceRequests?: Prisma.KfListingAssistanceRequestCreateNestedManyWithoutUserInput
   listingAssistanceAuditEntries?: Prisma.KfListingAssistanceAuditEntryCreateNestedManyWithoutAdminInput
+  kasiVerifiedApplications?: Prisma.KfKasiVerifiedApplicationCreateNestedManyWithoutUserInput
+  kasiVerifiedReviews?: Prisma.KfKasiVerifiedApplicationCreateNestedManyWithoutReviewerInput
   adminPushSubscriptions?: Prisma.KfAdminPushSubscriptionCreateNestedManyWithoutAdminInput
   notificationPreferences?: Prisma.KfAdminNotificationPreferenceCreateNestedManyWithoutAdminInput
   notificationSettings?: Prisma.KfAdminNotificationSettingsCreateNestedOneWithoutAdminInput
@@ -1118,6 +1196,8 @@ export type KfUserUncheckedCreateWithoutListingAssistanceStatusEventsInput = {
   analyticsEvents?: Prisma.KfAnalyticsEventUncheckedCreateNestedManyWithoutUserInput
   listingAssistanceRequests?: Prisma.KfListingAssistanceRequestUncheckedCreateNestedManyWithoutUserInput
   listingAssistanceAuditEntries?: Prisma.KfListingAssistanceAuditEntryUncheckedCreateNestedManyWithoutAdminInput
+  kasiVerifiedApplications?: Prisma.KfKasiVerifiedApplicationUncheckedCreateNestedManyWithoutUserInput
+  kasiVerifiedReviews?: Prisma.KfKasiVerifiedApplicationUncheckedCreateNestedManyWithoutReviewerInput
   adminPushSubscriptions?: Prisma.KfAdminPushSubscriptionUncheckedCreateNestedManyWithoutAdminInput
   notificationPreferences?: Prisma.KfAdminNotificationPreferenceUncheckedCreateNestedManyWithoutAdminInput
   notificationSettings?: Prisma.KfAdminNotificationSettingsUncheckedCreateNestedOneWithoutAdminInput
@@ -1156,6 +1236,8 @@ export type KfUserUpdateWithoutListingAssistanceStatusEventsInput = {
   analyticsEvents?: Prisma.KfAnalyticsEventUpdateManyWithoutUserNestedInput
   listingAssistanceRequests?: Prisma.KfListingAssistanceRequestUpdateManyWithoutUserNestedInput
   listingAssistanceAuditEntries?: Prisma.KfListingAssistanceAuditEntryUpdateManyWithoutAdminNestedInput
+  kasiVerifiedApplications?: Prisma.KfKasiVerifiedApplicationUpdateManyWithoutUserNestedInput
+  kasiVerifiedReviews?: Prisma.KfKasiVerifiedApplicationUpdateManyWithoutReviewerNestedInput
   adminPushSubscriptions?: Prisma.KfAdminPushSubscriptionUpdateManyWithoutAdminNestedInput
   notificationPreferences?: Prisma.KfAdminNotificationPreferenceUpdateManyWithoutAdminNestedInput
   notificationSettings?: Prisma.KfAdminNotificationSettingsUpdateOneWithoutAdminNestedInput
@@ -1178,6 +1260,8 @@ export type KfUserUncheckedUpdateWithoutListingAssistanceStatusEventsInput = {
   analyticsEvents?: Prisma.KfAnalyticsEventUncheckedUpdateManyWithoutUserNestedInput
   listingAssistanceRequests?: Prisma.KfListingAssistanceRequestUncheckedUpdateManyWithoutUserNestedInput
   listingAssistanceAuditEntries?: Prisma.KfListingAssistanceAuditEntryUncheckedUpdateManyWithoutAdminNestedInput
+  kasiVerifiedApplications?: Prisma.KfKasiVerifiedApplicationUncheckedUpdateManyWithoutUserNestedInput
+  kasiVerifiedReviews?: Prisma.KfKasiVerifiedApplicationUncheckedUpdateManyWithoutReviewerNestedInput
   adminPushSubscriptions?: Prisma.KfAdminPushSubscriptionUncheckedUpdateManyWithoutAdminNestedInput
   notificationPreferences?: Prisma.KfAdminNotificationPreferenceUncheckedUpdateManyWithoutAdminNestedInput
   notificationSettings?: Prisma.KfAdminNotificationSettingsUncheckedUpdateOneWithoutAdminNestedInput
@@ -1200,6 +1284,8 @@ export type KfUserCreateWithoutListingAssistanceAuditEntriesInput = {
   analyticsEvents?: Prisma.KfAnalyticsEventCreateNestedManyWithoutUserInput
   listingAssistanceRequests?: Prisma.KfListingAssistanceRequestCreateNestedManyWithoutUserInput
   listingAssistanceStatusEvents?: Prisma.KfListingAssistanceStatusEventCreateNestedManyWithoutAdminInput
+  kasiVerifiedApplications?: Prisma.KfKasiVerifiedApplicationCreateNestedManyWithoutUserInput
+  kasiVerifiedReviews?: Prisma.KfKasiVerifiedApplicationCreateNestedManyWithoutReviewerInput
   adminPushSubscriptions?: Prisma.KfAdminPushSubscriptionCreateNestedManyWithoutAdminInput
   notificationPreferences?: Prisma.KfAdminNotificationPreferenceCreateNestedManyWithoutAdminInput
   notificationSettings?: Prisma.KfAdminNotificationSettingsCreateNestedOneWithoutAdminInput
@@ -1222,6 +1308,8 @@ export type KfUserUncheckedCreateWithoutListingAssistanceAuditEntriesInput = {
   analyticsEvents?: Prisma.KfAnalyticsEventUncheckedCreateNestedManyWithoutUserInput
   listingAssistanceRequests?: Prisma.KfListingAssistanceRequestUncheckedCreateNestedManyWithoutUserInput
   listingAssistanceStatusEvents?: Prisma.KfListingAssistanceStatusEventUncheckedCreateNestedManyWithoutAdminInput
+  kasiVerifiedApplications?: Prisma.KfKasiVerifiedApplicationUncheckedCreateNestedManyWithoutUserInput
+  kasiVerifiedReviews?: Prisma.KfKasiVerifiedApplicationUncheckedCreateNestedManyWithoutReviewerInput
   adminPushSubscriptions?: Prisma.KfAdminPushSubscriptionUncheckedCreateNestedManyWithoutAdminInput
   notificationPreferences?: Prisma.KfAdminNotificationPreferenceUncheckedCreateNestedManyWithoutAdminInput
   notificationSettings?: Prisma.KfAdminNotificationSettingsUncheckedCreateNestedOneWithoutAdminInput
@@ -1260,6 +1348,8 @@ export type KfUserUpdateWithoutListingAssistanceAuditEntriesInput = {
   analyticsEvents?: Prisma.KfAnalyticsEventUpdateManyWithoutUserNestedInput
   listingAssistanceRequests?: Prisma.KfListingAssistanceRequestUpdateManyWithoutUserNestedInput
   listingAssistanceStatusEvents?: Prisma.KfListingAssistanceStatusEventUpdateManyWithoutAdminNestedInput
+  kasiVerifiedApplications?: Prisma.KfKasiVerifiedApplicationUpdateManyWithoutUserNestedInput
+  kasiVerifiedReviews?: Prisma.KfKasiVerifiedApplicationUpdateManyWithoutReviewerNestedInput
   adminPushSubscriptions?: Prisma.KfAdminPushSubscriptionUpdateManyWithoutAdminNestedInput
   notificationPreferences?: Prisma.KfAdminNotificationPreferenceUpdateManyWithoutAdminNestedInput
   notificationSettings?: Prisma.KfAdminNotificationSettingsUpdateOneWithoutAdminNestedInput
@@ -1282,6 +1372,232 @@ export type KfUserUncheckedUpdateWithoutListingAssistanceAuditEntriesInput = {
   analyticsEvents?: Prisma.KfAnalyticsEventUncheckedUpdateManyWithoutUserNestedInput
   listingAssistanceRequests?: Prisma.KfListingAssistanceRequestUncheckedUpdateManyWithoutUserNestedInput
   listingAssistanceStatusEvents?: Prisma.KfListingAssistanceStatusEventUncheckedUpdateManyWithoutAdminNestedInput
+  kasiVerifiedApplications?: Prisma.KfKasiVerifiedApplicationUncheckedUpdateManyWithoutUserNestedInput
+  kasiVerifiedReviews?: Prisma.KfKasiVerifiedApplicationUncheckedUpdateManyWithoutReviewerNestedInput
+  adminPushSubscriptions?: Prisma.KfAdminPushSubscriptionUncheckedUpdateManyWithoutAdminNestedInput
+  notificationPreferences?: Prisma.KfAdminNotificationPreferenceUncheckedUpdateManyWithoutAdminNestedInput
+  notificationSettings?: Prisma.KfAdminNotificationSettingsUncheckedUpdateOneWithoutAdminNestedInput
+  adminNotifications?: Prisma.KfAdminNotificationUncheckedUpdateManyWithoutAdminNestedInput
+}
+
+export type KfUserCreateWithoutKasiVerifiedApplicationsInput = {
+  id?: string
+  email: string
+  passwordHash?: string | null
+  name?: string | null
+  role?: $Enums.KfUserRole
+  suspended?: boolean
+  lastSeenAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  listing?: Prisma.KfProviderListingCreateNestedOneWithoutUserInput
+  reviews?: Prisma.KfReviewCreateNestedManyWithoutUserInput
+  reports?: Prisma.KfReportCreateNestedManyWithoutReporterInput
+  analyticsEvents?: Prisma.KfAnalyticsEventCreateNestedManyWithoutUserInput
+  listingAssistanceRequests?: Prisma.KfListingAssistanceRequestCreateNestedManyWithoutUserInput
+  listingAssistanceStatusEvents?: Prisma.KfListingAssistanceStatusEventCreateNestedManyWithoutAdminInput
+  listingAssistanceAuditEntries?: Prisma.KfListingAssistanceAuditEntryCreateNestedManyWithoutAdminInput
+  kasiVerifiedReviews?: Prisma.KfKasiVerifiedApplicationCreateNestedManyWithoutReviewerInput
+  adminPushSubscriptions?: Prisma.KfAdminPushSubscriptionCreateNestedManyWithoutAdminInput
+  notificationPreferences?: Prisma.KfAdminNotificationPreferenceCreateNestedManyWithoutAdminInput
+  notificationSettings?: Prisma.KfAdminNotificationSettingsCreateNestedOneWithoutAdminInput
+  adminNotifications?: Prisma.KfAdminNotificationCreateNestedManyWithoutAdminInput
+}
+
+export type KfUserUncheckedCreateWithoutKasiVerifiedApplicationsInput = {
+  id?: string
+  email: string
+  passwordHash?: string | null
+  name?: string | null
+  role?: $Enums.KfUserRole
+  suspended?: boolean
+  lastSeenAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  listing?: Prisma.KfProviderListingUncheckedCreateNestedOneWithoutUserInput
+  reviews?: Prisma.KfReviewUncheckedCreateNestedManyWithoutUserInput
+  reports?: Prisma.KfReportUncheckedCreateNestedManyWithoutReporterInput
+  analyticsEvents?: Prisma.KfAnalyticsEventUncheckedCreateNestedManyWithoutUserInput
+  listingAssistanceRequests?: Prisma.KfListingAssistanceRequestUncheckedCreateNestedManyWithoutUserInput
+  listingAssistanceStatusEvents?: Prisma.KfListingAssistanceStatusEventUncheckedCreateNestedManyWithoutAdminInput
+  listingAssistanceAuditEntries?: Prisma.KfListingAssistanceAuditEntryUncheckedCreateNestedManyWithoutAdminInput
+  kasiVerifiedReviews?: Prisma.KfKasiVerifiedApplicationUncheckedCreateNestedManyWithoutReviewerInput
+  adminPushSubscriptions?: Prisma.KfAdminPushSubscriptionUncheckedCreateNestedManyWithoutAdminInput
+  notificationPreferences?: Prisma.KfAdminNotificationPreferenceUncheckedCreateNestedManyWithoutAdminInput
+  notificationSettings?: Prisma.KfAdminNotificationSettingsUncheckedCreateNestedOneWithoutAdminInput
+  adminNotifications?: Prisma.KfAdminNotificationUncheckedCreateNestedManyWithoutAdminInput
+}
+
+export type KfUserCreateOrConnectWithoutKasiVerifiedApplicationsInput = {
+  where: Prisma.KfUserWhereUniqueInput
+  create: Prisma.XOR<Prisma.KfUserCreateWithoutKasiVerifiedApplicationsInput, Prisma.KfUserUncheckedCreateWithoutKasiVerifiedApplicationsInput>
+}
+
+export type KfUserCreateWithoutKasiVerifiedReviewsInput = {
+  id?: string
+  email: string
+  passwordHash?: string | null
+  name?: string | null
+  role?: $Enums.KfUserRole
+  suspended?: boolean
+  lastSeenAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  listing?: Prisma.KfProviderListingCreateNestedOneWithoutUserInput
+  reviews?: Prisma.KfReviewCreateNestedManyWithoutUserInput
+  reports?: Prisma.KfReportCreateNestedManyWithoutReporterInput
+  analyticsEvents?: Prisma.KfAnalyticsEventCreateNestedManyWithoutUserInput
+  listingAssistanceRequests?: Prisma.KfListingAssistanceRequestCreateNestedManyWithoutUserInput
+  listingAssistanceStatusEvents?: Prisma.KfListingAssistanceStatusEventCreateNestedManyWithoutAdminInput
+  listingAssistanceAuditEntries?: Prisma.KfListingAssistanceAuditEntryCreateNestedManyWithoutAdminInput
+  kasiVerifiedApplications?: Prisma.KfKasiVerifiedApplicationCreateNestedManyWithoutUserInput
+  adminPushSubscriptions?: Prisma.KfAdminPushSubscriptionCreateNestedManyWithoutAdminInput
+  notificationPreferences?: Prisma.KfAdminNotificationPreferenceCreateNestedManyWithoutAdminInput
+  notificationSettings?: Prisma.KfAdminNotificationSettingsCreateNestedOneWithoutAdminInput
+  adminNotifications?: Prisma.KfAdminNotificationCreateNestedManyWithoutAdminInput
+}
+
+export type KfUserUncheckedCreateWithoutKasiVerifiedReviewsInput = {
+  id?: string
+  email: string
+  passwordHash?: string | null
+  name?: string | null
+  role?: $Enums.KfUserRole
+  suspended?: boolean
+  lastSeenAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  listing?: Prisma.KfProviderListingUncheckedCreateNestedOneWithoutUserInput
+  reviews?: Prisma.KfReviewUncheckedCreateNestedManyWithoutUserInput
+  reports?: Prisma.KfReportUncheckedCreateNestedManyWithoutReporterInput
+  analyticsEvents?: Prisma.KfAnalyticsEventUncheckedCreateNestedManyWithoutUserInput
+  listingAssistanceRequests?: Prisma.KfListingAssistanceRequestUncheckedCreateNestedManyWithoutUserInput
+  listingAssistanceStatusEvents?: Prisma.KfListingAssistanceStatusEventUncheckedCreateNestedManyWithoutAdminInput
+  listingAssistanceAuditEntries?: Prisma.KfListingAssistanceAuditEntryUncheckedCreateNestedManyWithoutAdminInput
+  kasiVerifiedApplications?: Prisma.KfKasiVerifiedApplicationUncheckedCreateNestedManyWithoutUserInput
+  adminPushSubscriptions?: Prisma.KfAdminPushSubscriptionUncheckedCreateNestedManyWithoutAdminInput
+  notificationPreferences?: Prisma.KfAdminNotificationPreferenceUncheckedCreateNestedManyWithoutAdminInput
+  notificationSettings?: Prisma.KfAdminNotificationSettingsUncheckedCreateNestedOneWithoutAdminInput
+  adminNotifications?: Prisma.KfAdminNotificationUncheckedCreateNestedManyWithoutAdminInput
+}
+
+export type KfUserCreateOrConnectWithoutKasiVerifiedReviewsInput = {
+  where: Prisma.KfUserWhereUniqueInput
+  create: Prisma.XOR<Prisma.KfUserCreateWithoutKasiVerifiedReviewsInput, Prisma.KfUserUncheckedCreateWithoutKasiVerifiedReviewsInput>
+}
+
+export type KfUserUpsertWithoutKasiVerifiedApplicationsInput = {
+  update: Prisma.XOR<Prisma.KfUserUpdateWithoutKasiVerifiedApplicationsInput, Prisma.KfUserUncheckedUpdateWithoutKasiVerifiedApplicationsInput>
+  create: Prisma.XOR<Prisma.KfUserCreateWithoutKasiVerifiedApplicationsInput, Prisma.KfUserUncheckedCreateWithoutKasiVerifiedApplicationsInput>
+  where?: Prisma.KfUserWhereInput
+}
+
+export type KfUserUpdateToOneWithWhereWithoutKasiVerifiedApplicationsInput = {
+  where?: Prisma.KfUserWhereInput
+  data: Prisma.XOR<Prisma.KfUserUpdateWithoutKasiVerifiedApplicationsInput, Prisma.KfUserUncheckedUpdateWithoutKasiVerifiedApplicationsInput>
+}
+
+export type KfUserUpdateWithoutKasiVerifiedApplicationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumKfUserRoleFieldUpdateOperationsInput | $Enums.KfUserRole
+  suspended?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  listing?: Prisma.KfProviderListingUpdateOneWithoutUserNestedInput
+  reviews?: Prisma.KfReviewUpdateManyWithoutUserNestedInput
+  reports?: Prisma.KfReportUpdateManyWithoutReporterNestedInput
+  analyticsEvents?: Prisma.KfAnalyticsEventUpdateManyWithoutUserNestedInput
+  listingAssistanceRequests?: Prisma.KfListingAssistanceRequestUpdateManyWithoutUserNestedInput
+  listingAssistanceStatusEvents?: Prisma.KfListingAssistanceStatusEventUpdateManyWithoutAdminNestedInput
+  listingAssistanceAuditEntries?: Prisma.KfListingAssistanceAuditEntryUpdateManyWithoutAdminNestedInput
+  kasiVerifiedReviews?: Prisma.KfKasiVerifiedApplicationUpdateManyWithoutReviewerNestedInput
+  adminPushSubscriptions?: Prisma.KfAdminPushSubscriptionUpdateManyWithoutAdminNestedInput
+  notificationPreferences?: Prisma.KfAdminNotificationPreferenceUpdateManyWithoutAdminNestedInput
+  notificationSettings?: Prisma.KfAdminNotificationSettingsUpdateOneWithoutAdminNestedInput
+  adminNotifications?: Prisma.KfAdminNotificationUpdateManyWithoutAdminNestedInput
+}
+
+export type KfUserUncheckedUpdateWithoutKasiVerifiedApplicationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumKfUserRoleFieldUpdateOperationsInput | $Enums.KfUserRole
+  suspended?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  listing?: Prisma.KfProviderListingUncheckedUpdateOneWithoutUserNestedInput
+  reviews?: Prisma.KfReviewUncheckedUpdateManyWithoutUserNestedInput
+  reports?: Prisma.KfReportUncheckedUpdateManyWithoutReporterNestedInput
+  analyticsEvents?: Prisma.KfAnalyticsEventUncheckedUpdateManyWithoutUserNestedInput
+  listingAssistanceRequests?: Prisma.KfListingAssistanceRequestUncheckedUpdateManyWithoutUserNestedInput
+  listingAssistanceStatusEvents?: Prisma.KfListingAssistanceStatusEventUncheckedUpdateManyWithoutAdminNestedInput
+  listingAssistanceAuditEntries?: Prisma.KfListingAssistanceAuditEntryUncheckedUpdateManyWithoutAdminNestedInput
+  kasiVerifiedReviews?: Prisma.KfKasiVerifiedApplicationUncheckedUpdateManyWithoutReviewerNestedInput
+  adminPushSubscriptions?: Prisma.KfAdminPushSubscriptionUncheckedUpdateManyWithoutAdminNestedInput
+  notificationPreferences?: Prisma.KfAdminNotificationPreferenceUncheckedUpdateManyWithoutAdminNestedInput
+  notificationSettings?: Prisma.KfAdminNotificationSettingsUncheckedUpdateOneWithoutAdminNestedInput
+  adminNotifications?: Prisma.KfAdminNotificationUncheckedUpdateManyWithoutAdminNestedInput
+}
+
+export type KfUserUpsertWithoutKasiVerifiedReviewsInput = {
+  update: Prisma.XOR<Prisma.KfUserUpdateWithoutKasiVerifiedReviewsInput, Prisma.KfUserUncheckedUpdateWithoutKasiVerifiedReviewsInput>
+  create: Prisma.XOR<Prisma.KfUserCreateWithoutKasiVerifiedReviewsInput, Prisma.KfUserUncheckedCreateWithoutKasiVerifiedReviewsInput>
+  where?: Prisma.KfUserWhereInput
+}
+
+export type KfUserUpdateToOneWithWhereWithoutKasiVerifiedReviewsInput = {
+  where?: Prisma.KfUserWhereInput
+  data: Prisma.XOR<Prisma.KfUserUpdateWithoutKasiVerifiedReviewsInput, Prisma.KfUserUncheckedUpdateWithoutKasiVerifiedReviewsInput>
+}
+
+export type KfUserUpdateWithoutKasiVerifiedReviewsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumKfUserRoleFieldUpdateOperationsInput | $Enums.KfUserRole
+  suspended?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  listing?: Prisma.KfProviderListingUpdateOneWithoutUserNestedInput
+  reviews?: Prisma.KfReviewUpdateManyWithoutUserNestedInput
+  reports?: Prisma.KfReportUpdateManyWithoutReporterNestedInput
+  analyticsEvents?: Prisma.KfAnalyticsEventUpdateManyWithoutUserNestedInput
+  listingAssistanceRequests?: Prisma.KfListingAssistanceRequestUpdateManyWithoutUserNestedInput
+  listingAssistanceStatusEvents?: Prisma.KfListingAssistanceStatusEventUpdateManyWithoutAdminNestedInput
+  listingAssistanceAuditEntries?: Prisma.KfListingAssistanceAuditEntryUpdateManyWithoutAdminNestedInput
+  kasiVerifiedApplications?: Prisma.KfKasiVerifiedApplicationUpdateManyWithoutUserNestedInput
+  adminPushSubscriptions?: Prisma.KfAdminPushSubscriptionUpdateManyWithoutAdminNestedInput
+  notificationPreferences?: Prisma.KfAdminNotificationPreferenceUpdateManyWithoutAdminNestedInput
+  notificationSettings?: Prisma.KfAdminNotificationSettingsUpdateOneWithoutAdminNestedInput
+  adminNotifications?: Prisma.KfAdminNotificationUpdateManyWithoutAdminNestedInput
+}
+
+export type KfUserUncheckedUpdateWithoutKasiVerifiedReviewsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumKfUserRoleFieldUpdateOperationsInput | $Enums.KfUserRole
+  suspended?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  listing?: Prisma.KfProviderListingUncheckedUpdateOneWithoutUserNestedInput
+  reviews?: Prisma.KfReviewUncheckedUpdateManyWithoutUserNestedInput
+  reports?: Prisma.KfReportUncheckedUpdateManyWithoutReporterNestedInput
+  analyticsEvents?: Prisma.KfAnalyticsEventUncheckedUpdateManyWithoutUserNestedInput
+  listingAssistanceRequests?: Prisma.KfListingAssistanceRequestUncheckedUpdateManyWithoutUserNestedInput
+  listingAssistanceStatusEvents?: Prisma.KfListingAssistanceStatusEventUncheckedUpdateManyWithoutAdminNestedInput
+  listingAssistanceAuditEntries?: Prisma.KfListingAssistanceAuditEntryUncheckedUpdateManyWithoutAdminNestedInput
+  kasiVerifiedApplications?: Prisma.KfKasiVerifiedApplicationUncheckedUpdateManyWithoutUserNestedInput
   adminPushSubscriptions?: Prisma.KfAdminPushSubscriptionUncheckedUpdateManyWithoutAdminNestedInput
   notificationPreferences?: Prisma.KfAdminNotificationPreferenceUncheckedUpdateManyWithoutAdminNestedInput
   notificationSettings?: Prisma.KfAdminNotificationSettingsUncheckedUpdateOneWithoutAdminNestedInput
@@ -1304,6 +1620,8 @@ export type KfUserCreateWithoutAnalyticsEventsInput = {
   listingAssistanceRequests?: Prisma.KfListingAssistanceRequestCreateNestedManyWithoutUserInput
   listingAssistanceStatusEvents?: Prisma.KfListingAssistanceStatusEventCreateNestedManyWithoutAdminInput
   listingAssistanceAuditEntries?: Prisma.KfListingAssistanceAuditEntryCreateNestedManyWithoutAdminInput
+  kasiVerifiedApplications?: Prisma.KfKasiVerifiedApplicationCreateNestedManyWithoutUserInput
+  kasiVerifiedReviews?: Prisma.KfKasiVerifiedApplicationCreateNestedManyWithoutReviewerInput
   adminPushSubscriptions?: Prisma.KfAdminPushSubscriptionCreateNestedManyWithoutAdminInput
   notificationPreferences?: Prisma.KfAdminNotificationPreferenceCreateNestedManyWithoutAdminInput
   notificationSettings?: Prisma.KfAdminNotificationSettingsCreateNestedOneWithoutAdminInput
@@ -1326,6 +1644,8 @@ export type KfUserUncheckedCreateWithoutAnalyticsEventsInput = {
   listingAssistanceRequests?: Prisma.KfListingAssistanceRequestUncheckedCreateNestedManyWithoutUserInput
   listingAssistanceStatusEvents?: Prisma.KfListingAssistanceStatusEventUncheckedCreateNestedManyWithoutAdminInput
   listingAssistanceAuditEntries?: Prisma.KfListingAssistanceAuditEntryUncheckedCreateNestedManyWithoutAdminInput
+  kasiVerifiedApplications?: Prisma.KfKasiVerifiedApplicationUncheckedCreateNestedManyWithoutUserInput
+  kasiVerifiedReviews?: Prisma.KfKasiVerifiedApplicationUncheckedCreateNestedManyWithoutReviewerInput
   adminPushSubscriptions?: Prisma.KfAdminPushSubscriptionUncheckedCreateNestedManyWithoutAdminInput
   notificationPreferences?: Prisma.KfAdminNotificationPreferenceUncheckedCreateNestedManyWithoutAdminInput
   notificationSettings?: Prisma.KfAdminNotificationSettingsUncheckedCreateNestedOneWithoutAdminInput
@@ -1364,6 +1684,8 @@ export type KfUserUpdateWithoutAnalyticsEventsInput = {
   listingAssistanceRequests?: Prisma.KfListingAssistanceRequestUpdateManyWithoutUserNestedInput
   listingAssistanceStatusEvents?: Prisma.KfListingAssistanceStatusEventUpdateManyWithoutAdminNestedInput
   listingAssistanceAuditEntries?: Prisma.KfListingAssistanceAuditEntryUpdateManyWithoutAdminNestedInput
+  kasiVerifiedApplications?: Prisma.KfKasiVerifiedApplicationUpdateManyWithoutUserNestedInput
+  kasiVerifiedReviews?: Prisma.KfKasiVerifiedApplicationUpdateManyWithoutReviewerNestedInput
   adminPushSubscriptions?: Prisma.KfAdminPushSubscriptionUpdateManyWithoutAdminNestedInput
   notificationPreferences?: Prisma.KfAdminNotificationPreferenceUpdateManyWithoutAdminNestedInput
   notificationSettings?: Prisma.KfAdminNotificationSettingsUpdateOneWithoutAdminNestedInput
@@ -1386,6 +1708,8 @@ export type KfUserUncheckedUpdateWithoutAnalyticsEventsInput = {
   listingAssistanceRequests?: Prisma.KfListingAssistanceRequestUncheckedUpdateManyWithoutUserNestedInput
   listingAssistanceStatusEvents?: Prisma.KfListingAssistanceStatusEventUncheckedUpdateManyWithoutAdminNestedInput
   listingAssistanceAuditEntries?: Prisma.KfListingAssistanceAuditEntryUncheckedUpdateManyWithoutAdminNestedInput
+  kasiVerifiedApplications?: Prisma.KfKasiVerifiedApplicationUncheckedUpdateManyWithoutUserNestedInput
+  kasiVerifiedReviews?: Prisma.KfKasiVerifiedApplicationUncheckedUpdateManyWithoutReviewerNestedInput
   adminPushSubscriptions?: Prisma.KfAdminPushSubscriptionUncheckedUpdateManyWithoutAdminNestedInput
   notificationPreferences?: Prisma.KfAdminNotificationPreferenceUncheckedUpdateManyWithoutAdminNestedInput
   notificationSettings?: Prisma.KfAdminNotificationSettingsUncheckedUpdateOneWithoutAdminNestedInput
@@ -1409,6 +1733,8 @@ export type KfUserCreateWithoutAdminPushSubscriptionsInput = {
   listingAssistanceRequests?: Prisma.KfListingAssistanceRequestCreateNestedManyWithoutUserInput
   listingAssistanceStatusEvents?: Prisma.KfListingAssistanceStatusEventCreateNestedManyWithoutAdminInput
   listingAssistanceAuditEntries?: Prisma.KfListingAssistanceAuditEntryCreateNestedManyWithoutAdminInput
+  kasiVerifiedApplications?: Prisma.KfKasiVerifiedApplicationCreateNestedManyWithoutUserInput
+  kasiVerifiedReviews?: Prisma.KfKasiVerifiedApplicationCreateNestedManyWithoutReviewerInput
   notificationPreferences?: Prisma.KfAdminNotificationPreferenceCreateNestedManyWithoutAdminInput
   notificationSettings?: Prisma.KfAdminNotificationSettingsCreateNestedOneWithoutAdminInput
   adminNotifications?: Prisma.KfAdminNotificationCreateNestedManyWithoutAdminInput
@@ -1431,6 +1757,8 @@ export type KfUserUncheckedCreateWithoutAdminPushSubscriptionsInput = {
   listingAssistanceRequests?: Prisma.KfListingAssistanceRequestUncheckedCreateNestedManyWithoutUserInput
   listingAssistanceStatusEvents?: Prisma.KfListingAssistanceStatusEventUncheckedCreateNestedManyWithoutAdminInput
   listingAssistanceAuditEntries?: Prisma.KfListingAssistanceAuditEntryUncheckedCreateNestedManyWithoutAdminInput
+  kasiVerifiedApplications?: Prisma.KfKasiVerifiedApplicationUncheckedCreateNestedManyWithoutUserInput
+  kasiVerifiedReviews?: Prisma.KfKasiVerifiedApplicationUncheckedCreateNestedManyWithoutReviewerInput
   notificationPreferences?: Prisma.KfAdminNotificationPreferenceUncheckedCreateNestedManyWithoutAdminInput
   notificationSettings?: Prisma.KfAdminNotificationSettingsUncheckedCreateNestedOneWithoutAdminInput
   adminNotifications?: Prisma.KfAdminNotificationUncheckedCreateNestedManyWithoutAdminInput
@@ -1469,6 +1797,8 @@ export type KfUserUpdateWithoutAdminPushSubscriptionsInput = {
   listingAssistanceRequests?: Prisma.KfListingAssistanceRequestUpdateManyWithoutUserNestedInput
   listingAssistanceStatusEvents?: Prisma.KfListingAssistanceStatusEventUpdateManyWithoutAdminNestedInput
   listingAssistanceAuditEntries?: Prisma.KfListingAssistanceAuditEntryUpdateManyWithoutAdminNestedInput
+  kasiVerifiedApplications?: Prisma.KfKasiVerifiedApplicationUpdateManyWithoutUserNestedInput
+  kasiVerifiedReviews?: Prisma.KfKasiVerifiedApplicationUpdateManyWithoutReviewerNestedInput
   notificationPreferences?: Prisma.KfAdminNotificationPreferenceUpdateManyWithoutAdminNestedInput
   notificationSettings?: Prisma.KfAdminNotificationSettingsUpdateOneWithoutAdminNestedInput
   adminNotifications?: Prisma.KfAdminNotificationUpdateManyWithoutAdminNestedInput
@@ -1491,6 +1821,8 @@ export type KfUserUncheckedUpdateWithoutAdminPushSubscriptionsInput = {
   listingAssistanceRequests?: Prisma.KfListingAssistanceRequestUncheckedUpdateManyWithoutUserNestedInput
   listingAssistanceStatusEvents?: Prisma.KfListingAssistanceStatusEventUncheckedUpdateManyWithoutAdminNestedInput
   listingAssistanceAuditEntries?: Prisma.KfListingAssistanceAuditEntryUncheckedUpdateManyWithoutAdminNestedInput
+  kasiVerifiedApplications?: Prisma.KfKasiVerifiedApplicationUncheckedUpdateManyWithoutUserNestedInput
+  kasiVerifiedReviews?: Prisma.KfKasiVerifiedApplicationUncheckedUpdateManyWithoutReviewerNestedInput
   notificationPreferences?: Prisma.KfAdminNotificationPreferenceUncheckedUpdateManyWithoutAdminNestedInput
   notificationSettings?: Prisma.KfAdminNotificationSettingsUncheckedUpdateOneWithoutAdminNestedInput
   adminNotifications?: Prisma.KfAdminNotificationUncheckedUpdateManyWithoutAdminNestedInput
@@ -1513,6 +1845,8 @@ export type KfUserCreateWithoutNotificationPreferencesInput = {
   listingAssistanceRequests?: Prisma.KfListingAssistanceRequestCreateNestedManyWithoutUserInput
   listingAssistanceStatusEvents?: Prisma.KfListingAssistanceStatusEventCreateNestedManyWithoutAdminInput
   listingAssistanceAuditEntries?: Prisma.KfListingAssistanceAuditEntryCreateNestedManyWithoutAdminInput
+  kasiVerifiedApplications?: Prisma.KfKasiVerifiedApplicationCreateNestedManyWithoutUserInput
+  kasiVerifiedReviews?: Prisma.KfKasiVerifiedApplicationCreateNestedManyWithoutReviewerInput
   adminPushSubscriptions?: Prisma.KfAdminPushSubscriptionCreateNestedManyWithoutAdminInput
   notificationSettings?: Prisma.KfAdminNotificationSettingsCreateNestedOneWithoutAdminInput
   adminNotifications?: Prisma.KfAdminNotificationCreateNestedManyWithoutAdminInput
@@ -1535,6 +1869,8 @@ export type KfUserUncheckedCreateWithoutNotificationPreferencesInput = {
   listingAssistanceRequests?: Prisma.KfListingAssistanceRequestUncheckedCreateNestedManyWithoutUserInput
   listingAssistanceStatusEvents?: Prisma.KfListingAssistanceStatusEventUncheckedCreateNestedManyWithoutAdminInput
   listingAssistanceAuditEntries?: Prisma.KfListingAssistanceAuditEntryUncheckedCreateNestedManyWithoutAdminInput
+  kasiVerifiedApplications?: Prisma.KfKasiVerifiedApplicationUncheckedCreateNestedManyWithoutUserInput
+  kasiVerifiedReviews?: Prisma.KfKasiVerifiedApplicationUncheckedCreateNestedManyWithoutReviewerInput
   adminPushSubscriptions?: Prisma.KfAdminPushSubscriptionUncheckedCreateNestedManyWithoutAdminInput
   notificationSettings?: Prisma.KfAdminNotificationSettingsUncheckedCreateNestedOneWithoutAdminInput
   adminNotifications?: Prisma.KfAdminNotificationUncheckedCreateNestedManyWithoutAdminInput
@@ -1573,6 +1909,8 @@ export type KfUserUpdateWithoutNotificationPreferencesInput = {
   listingAssistanceRequests?: Prisma.KfListingAssistanceRequestUpdateManyWithoutUserNestedInput
   listingAssistanceStatusEvents?: Prisma.KfListingAssistanceStatusEventUpdateManyWithoutAdminNestedInput
   listingAssistanceAuditEntries?: Prisma.KfListingAssistanceAuditEntryUpdateManyWithoutAdminNestedInput
+  kasiVerifiedApplications?: Prisma.KfKasiVerifiedApplicationUpdateManyWithoutUserNestedInput
+  kasiVerifiedReviews?: Prisma.KfKasiVerifiedApplicationUpdateManyWithoutReviewerNestedInput
   adminPushSubscriptions?: Prisma.KfAdminPushSubscriptionUpdateManyWithoutAdminNestedInput
   notificationSettings?: Prisma.KfAdminNotificationSettingsUpdateOneWithoutAdminNestedInput
   adminNotifications?: Prisma.KfAdminNotificationUpdateManyWithoutAdminNestedInput
@@ -1595,6 +1933,8 @@ export type KfUserUncheckedUpdateWithoutNotificationPreferencesInput = {
   listingAssistanceRequests?: Prisma.KfListingAssistanceRequestUncheckedUpdateManyWithoutUserNestedInput
   listingAssistanceStatusEvents?: Prisma.KfListingAssistanceStatusEventUncheckedUpdateManyWithoutAdminNestedInput
   listingAssistanceAuditEntries?: Prisma.KfListingAssistanceAuditEntryUncheckedUpdateManyWithoutAdminNestedInput
+  kasiVerifiedApplications?: Prisma.KfKasiVerifiedApplicationUncheckedUpdateManyWithoutUserNestedInput
+  kasiVerifiedReviews?: Prisma.KfKasiVerifiedApplicationUncheckedUpdateManyWithoutReviewerNestedInput
   adminPushSubscriptions?: Prisma.KfAdminPushSubscriptionUncheckedUpdateManyWithoutAdminNestedInput
   notificationSettings?: Prisma.KfAdminNotificationSettingsUncheckedUpdateOneWithoutAdminNestedInput
   adminNotifications?: Prisma.KfAdminNotificationUncheckedUpdateManyWithoutAdminNestedInput
@@ -1617,6 +1957,8 @@ export type KfUserCreateWithoutNotificationSettingsInput = {
   listingAssistanceRequests?: Prisma.KfListingAssistanceRequestCreateNestedManyWithoutUserInput
   listingAssistanceStatusEvents?: Prisma.KfListingAssistanceStatusEventCreateNestedManyWithoutAdminInput
   listingAssistanceAuditEntries?: Prisma.KfListingAssistanceAuditEntryCreateNestedManyWithoutAdminInput
+  kasiVerifiedApplications?: Prisma.KfKasiVerifiedApplicationCreateNestedManyWithoutUserInput
+  kasiVerifiedReviews?: Prisma.KfKasiVerifiedApplicationCreateNestedManyWithoutReviewerInput
   adminPushSubscriptions?: Prisma.KfAdminPushSubscriptionCreateNestedManyWithoutAdminInput
   notificationPreferences?: Prisma.KfAdminNotificationPreferenceCreateNestedManyWithoutAdminInput
   adminNotifications?: Prisma.KfAdminNotificationCreateNestedManyWithoutAdminInput
@@ -1639,6 +1981,8 @@ export type KfUserUncheckedCreateWithoutNotificationSettingsInput = {
   listingAssistanceRequests?: Prisma.KfListingAssistanceRequestUncheckedCreateNestedManyWithoutUserInput
   listingAssistanceStatusEvents?: Prisma.KfListingAssistanceStatusEventUncheckedCreateNestedManyWithoutAdminInput
   listingAssistanceAuditEntries?: Prisma.KfListingAssistanceAuditEntryUncheckedCreateNestedManyWithoutAdminInput
+  kasiVerifiedApplications?: Prisma.KfKasiVerifiedApplicationUncheckedCreateNestedManyWithoutUserInput
+  kasiVerifiedReviews?: Prisma.KfKasiVerifiedApplicationUncheckedCreateNestedManyWithoutReviewerInput
   adminPushSubscriptions?: Prisma.KfAdminPushSubscriptionUncheckedCreateNestedManyWithoutAdminInput
   notificationPreferences?: Prisma.KfAdminNotificationPreferenceUncheckedCreateNestedManyWithoutAdminInput
   adminNotifications?: Prisma.KfAdminNotificationUncheckedCreateNestedManyWithoutAdminInput
@@ -1677,6 +2021,8 @@ export type KfUserUpdateWithoutNotificationSettingsInput = {
   listingAssistanceRequests?: Prisma.KfListingAssistanceRequestUpdateManyWithoutUserNestedInput
   listingAssistanceStatusEvents?: Prisma.KfListingAssistanceStatusEventUpdateManyWithoutAdminNestedInput
   listingAssistanceAuditEntries?: Prisma.KfListingAssistanceAuditEntryUpdateManyWithoutAdminNestedInput
+  kasiVerifiedApplications?: Prisma.KfKasiVerifiedApplicationUpdateManyWithoutUserNestedInput
+  kasiVerifiedReviews?: Prisma.KfKasiVerifiedApplicationUpdateManyWithoutReviewerNestedInput
   adminPushSubscriptions?: Prisma.KfAdminPushSubscriptionUpdateManyWithoutAdminNestedInput
   notificationPreferences?: Prisma.KfAdminNotificationPreferenceUpdateManyWithoutAdminNestedInput
   adminNotifications?: Prisma.KfAdminNotificationUpdateManyWithoutAdminNestedInput
@@ -1699,6 +2045,8 @@ export type KfUserUncheckedUpdateWithoutNotificationSettingsInput = {
   listingAssistanceRequests?: Prisma.KfListingAssistanceRequestUncheckedUpdateManyWithoutUserNestedInput
   listingAssistanceStatusEvents?: Prisma.KfListingAssistanceStatusEventUncheckedUpdateManyWithoutAdminNestedInput
   listingAssistanceAuditEntries?: Prisma.KfListingAssistanceAuditEntryUncheckedUpdateManyWithoutAdminNestedInput
+  kasiVerifiedApplications?: Prisma.KfKasiVerifiedApplicationUncheckedUpdateManyWithoutUserNestedInput
+  kasiVerifiedReviews?: Prisma.KfKasiVerifiedApplicationUncheckedUpdateManyWithoutReviewerNestedInput
   adminPushSubscriptions?: Prisma.KfAdminPushSubscriptionUncheckedUpdateManyWithoutAdminNestedInput
   notificationPreferences?: Prisma.KfAdminNotificationPreferenceUncheckedUpdateManyWithoutAdminNestedInput
   adminNotifications?: Prisma.KfAdminNotificationUncheckedUpdateManyWithoutAdminNestedInput
@@ -1721,6 +2069,8 @@ export type KfUserCreateWithoutAdminNotificationsInput = {
   listingAssistanceRequests?: Prisma.KfListingAssistanceRequestCreateNestedManyWithoutUserInput
   listingAssistanceStatusEvents?: Prisma.KfListingAssistanceStatusEventCreateNestedManyWithoutAdminInput
   listingAssistanceAuditEntries?: Prisma.KfListingAssistanceAuditEntryCreateNestedManyWithoutAdminInput
+  kasiVerifiedApplications?: Prisma.KfKasiVerifiedApplicationCreateNestedManyWithoutUserInput
+  kasiVerifiedReviews?: Prisma.KfKasiVerifiedApplicationCreateNestedManyWithoutReviewerInput
   adminPushSubscriptions?: Prisma.KfAdminPushSubscriptionCreateNestedManyWithoutAdminInput
   notificationPreferences?: Prisma.KfAdminNotificationPreferenceCreateNestedManyWithoutAdminInput
   notificationSettings?: Prisma.KfAdminNotificationSettingsCreateNestedOneWithoutAdminInput
@@ -1743,6 +2093,8 @@ export type KfUserUncheckedCreateWithoutAdminNotificationsInput = {
   listingAssistanceRequests?: Prisma.KfListingAssistanceRequestUncheckedCreateNestedManyWithoutUserInput
   listingAssistanceStatusEvents?: Prisma.KfListingAssistanceStatusEventUncheckedCreateNestedManyWithoutAdminInput
   listingAssistanceAuditEntries?: Prisma.KfListingAssistanceAuditEntryUncheckedCreateNestedManyWithoutAdminInput
+  kasiVerifiedApplications?: Prisma.KfKasiVerifiedApplicationUncheckedCreateNestedManyWithoutUserInput
+  kasiVerifiedReviews?: Prisma.KfKasiVerifiedApplicationUncheckedCreateNestedManyWithoutReviewerInput
   adminPushSubscriptions?: Prisma.KfAdminPushSubscriptionUncheckedCreateNestedManyWithoutAdminInput
   notificationPreferences?: Prisma.KfAdminNotificationPreferenceUncheckedCreateNestedManyWithoutAdminInput
   notificationSettings?: Prisma.KfAdminNotificationSettingsUncheckedCreateNestedOneWithoutAdminInput
@@ -1781,6 +2133,8 @@ export type KfUserUpdateWithoutAdminNotificationsInput = {
   listingAssistanceRequests?: Prisma.KfListingAssistanceRequestUpdateManyWithoutUserNestedInput
   listingAssistanceStatusEvents?: Prisma.KfListingAssistanceStatusEventUpdateManyWithoutAdminNestedInput
   listingAssistanceAuditEntries?: Prisma.KfListingAssistanceAuditEntryUpdateManyWithoutAdminNestedInput
+  kasiVerifiedApplications?: Prisma.KfKasiVerifiedApplicationUpdateManyWithoutUserNestedInput
+  kasiVerifiedReviews?: Prisma.KfKasiVerifiedApplicationUpdateManyWithoutReviewerNestedInput
   adminPushSubscriptions?: Prisma.KfAdminPushSubscriptionUpdateManyWithoutAdminNestedInput
   notificationPreferences?: Prisma.KfAdminNotificationPreferenceUpdateManyWithoutAdminNestedInput
   notificationSettings?: Prisma.KfAdminNotificationSettingsUpdateOneWithoutAdminNestedInput
@@ -1803,6 +2157,8 @@ export type KfUserUncheckedUpdateWithoutAdminNotificationsInput = {
   listingAssistanceRequests?: Prisma.KfListingAssistanceRequestUncheckedUpdateManyWithoutUserNestedInput
   listingAssistanceStatusEvents?: Prisma.KfListingAssistanceStatusEventUncheckedUpdateManyWithoutAdminNestedInput
   listingAssistanceAuditEntries?: Prisma.KfListingAssistanceAuditEntryUncheckedUpdateManyWithoutAdminNestedInput
+  kasiVerifiedApplications?: Prisma.KfKasiVerifiedApplicationUncheckedUpdateManyWithoutUserNestedInput
+  kasiVerifiedReviews?: Prisma.KfKasiVerifiedApplicationUncheckedUpdateManyWithoutReviewerNestedInput
   adminPushSubscriptions?: Prisma.KfAdminPushSubscriptionUncheckedUpdateManyWithoutAdminNestedInput
   notificationPreferences?: Prisma.KfAdminNotificationPreferenceUncheckedUpdateManyWithoutAdminNestedInput
   notificationSettings?: Prisma.KfAdminNotificationSettingsUncheckedUpdateOneWithoutAdminNestedInput
@@ -1820,6 +2176,8 @@ export type KfUserCountOutputType = {
   listingAssistanceRequests: number
   listingAssistanceStatusEvents: number
   listingAssistanceAuditEntries: number
+  kasiVerifiedApplications: number
+  kasiVerifiedReviews: number
   adminPushSubscriptions: number
   notificationPreferences: number
   adminNotifications: number
@@ -1832,6 +2190,8 @@ export type KfUserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions
   listingAssistanceRequests?: boolean | KfUserCountOutputTypeCountListingAssistanceRequestsArgs
   listingAssistanceStatusEvents?: boolean | KfUserCountOutputTypeCountListingAssistanceStatusEventsArgs
   listingAssistanceAuditEntries?: boolean | KfUserCountOutputTypeCountListingAssistanceAuditEntriesArgs
+  kasiVerifiedApplications?: boolean | KfUserCountOutputTypeCountKasiVerifiedApplicationsArgs
+  kasiVerifiedReviews?: boolean | KfUserCountOutputTypeCountKasiVerifiedReviewsArgs
   adminPushSubscriptions?: boolean | KfUserCountOutputTypeCountAdminPushSubscriptionsArgs
   notificationPreferences?: boolean | KfUserCountOutputTypeCountNotificationPreferencesArgs
   adminNotifications?: boolean | KfUserCountOutputTypeCountAdminNotificationsArgs
@@ -1892,6 +2252,20 @@ export type KfUserCountOutputTypeCountListingAssistanceAuditEntriesArgs<ExtArgs 
 /**
  * KfUserCountOutputType without action
  */
+export type KfUserCountOutputTypeCountKasiVerifiedApplicationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.KfKasiVerifiedApplicationWhereInput
+}
+
+/**
+ * KfUserCountOutputType without action
+ */
+export type KfUserCountOutputTypeCountKasiVerifiedReviewsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.KfKasiVerifiedApplicationWhereInput
+}
+
+/**
+ * KfUserCountOutputType without action
+ */
 export type KfUserCountOutputTypeCountAdminPushSubscriptionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.KfAdminPushSubscriptionWhereInput
 }
@@ -1928,6 +2302,8 @@ export type KfUserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   listingAssistanceRequests?: boolean | Prisma.KfUser$listingAssistanceRequestsArgs<ExtArgs>
   listingAssistanceStatusEvents?: boolean | Prisma.KfUser$listingAssistanceStatusEventsArgs<ExtArgs>
   listingAssistanceAuditEntries?: boolean | Prisma.KfUser$listingAssistanceAuditEntriesArgs<ExtArgs>
+  kasiVerifiedApplications?: boolean | Prisma.KfUser$kasiVerifiedApplicationsArgs<ExtArgs>
+  kasiVerifiedReviews?: boolean | Prisma.KfUser$kasiVerifiedReviewsArgs<ExtArgs>
   adminPushSubscriptions?: boolean | Prisma.KfUser$adminPushSubscriptionsArgs<ExtArgs>
   notificationPreferences?: boolean | Prisma.KfUser$notificationPreferencesArgs<ExtArgs>
   notificationSettings?: boolean | Prisma.KfUser$notificationSettingsArgs<ExtArgs>
@@ -1980,6 +2356,8 @@ export type KfUserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   listingAssistanceRequests?: boolean | Prisma.KfUser$listingAssistanceRequestsArgs<ExtArgs>
   listingAssistanceStatusEvents?: boolean | Prisma.KfUser$listingAssistanceStatusEventsArgs<ExtArgs>
   listingAssistanceAuditEntries?: boolean | Prisma.KfUser$listingAssistanceAuditEntriesArgs<ExtArgs>
+  kasiVerifiedApplications?: boolean | Prisma.KfUser$kasiVerifiedApplicationsArgs<ExtArgs>
+  kasiVerifiedReviews?: boolean | Prisma.KfUser$kasiVerifiedReviewsArgs<ExtArgs>
   adminPushSubscriptions?: boolean | Prisma.KfUser$adminPushSubscriptionsArgs<ExtArgs>
   notificationPreferences?: boolean | Prisma.KfUser$notificationPreferencesArgs<ExtArgs>
   notificationSettings?: boolean | Prisma.KfUser$notificationSettingsArgs<ExtArgs>
@@ -1999,6 +2377,8 @@ export type $KfUserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     listingAssistanceRequests: Prisma.$KfListingAssistanceRequestPayload<ExtArgs>[]
     listingAssistanceStatusEvents: Prisma.$KfListingAssistanceStatusEventPayload<ExtArgs>[]
     listingAssistanceAuditEntries: Prisma.$KfListingAssistanceAuditEntryPayload<ExtArgs>[]
+    kasiVerifiedApplications: Prisma.$KfKasiVerifiedApplicationPayload<ExtArgs>[]
+    kasiVerifiedReviews: Prisma.$KfKasiVerifiedApplicationPayload<ExtArgs>[]
     adminPushSubscriptions: Prisma.$KfAdminPushSubscriptionPayload<ExtArgs>[]
     notificationPreferences: Prisma.$KfAdminNotificationPreferencePayload<ExtArgs>[]
     notificationSettings: Prisma.$KfAdminNotificationSettingsPayload<ExtArgs> | null
@@ -2415,6 +2795,8 @@ export interface Prisma__KfUserClient<T, Null = never, ExtArgs extends runtime.T
   listingAssistanceRequests<T extends Prisma.KfUser$listingAssistanceRequestsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.KfUser$listingAssistanceRequestsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$KfListingAssistanceRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   listingAssistanceStatusEvents<T extends Prisma.KfUser$listingAssistanceStatusEventsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.KfUser$listingAssistanceStatusEventsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$KfListingAssistanceStatusEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   listingAssistanceAuditEntries<T extends Prisma.KfUser$listingAssistanceAuditEntriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.KfUser$listingAssistanceAuditEntriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$KfListingAssistanceAuditEntryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  kasiVerifiedApplications<T extends Prisma.KfUser$kasiVerifiedApplicationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.KfUser$kasiVerifiedApplicationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$KfKasiVerifiedApplicationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  kasiVerifiedReviews<T extends Prisma.KfUser$kasiVerifiedReviewsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.KfUser$kasiVerifiedReviewsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$KfKasiVerifiedApplicationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   adminPushSubscriptions<T extends Prisma.KfUser$adminPushSubscriptionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.KfUser$adminPushSubscriptionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$KfAdminPushSubscriptionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   notificationPreferences<T extends Prisma.KfUser$notificationPreferencesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.KfUser$notificationPreferencesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$KfAdminNotificationPreferencePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   notificationSettings<T extends Prisma.KfUser$notificationSettingsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.KfUser$notificationSettingsArgs<ExtArgs>>): Prisma.Prisma__KfAdminNotificationSettingsClient<runtime.Types.Result.GetResult<Prisma.$KfAdminNotificationSettingsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
@@ -3010,6 +3392,54 @@ export type KfUser$listingAssistanceAuditEntriesArgs<ExtArgs extends runtime.Typ
   take?: number
   skip?: number
   distinct?: Prisma.KfListingAssistanceAuditEntryScalarFieldEnum | Prisma.KfListingAssistanceAuditEntryScalarFieldEnum[]
+}
+
+/**
+ * KfUser.kasiVerifiedApplications
+ */
+export type KfUser$kasiVerifiedApplicationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the KfKasiVerifiedApplication
+   */
+  select?: Prisma.KfKasiVerifiedApplicationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the KfKasiVerifiedApplication
+   */
+  omit?: Prisma.KfKasiVerifiedApplicationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.KfKasiVerifiedApplicationInclude<ExtArgs> | null
+  where?: Prisma.KfKasiVerifiedApplicationWhereInput
+  orderBy?: Prisma.KfKasiVerifiedApplicationOrderByWithRelationInput | Prisma.KfKasiVerifiedApplicationOrderByWithRelationInput[]
+  cursor?: Prisma.KfKasiVerifiedApplicationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.KfKasiVerifiedApplicationScalarFieldEnum | Prisma.KfKasiVerifiedApplicationScalarFieldEnum[]
+}
+
+/**
+ * KfUser.kasiVerifiedReviews
+ */
+export type KfUser$kasiVerifiedReviewsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the KfKasiVerifiedApplication
+   */
+  select?: Prisma.KfKasiVerifiedApplicationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the KfKasiVerifiedApplication
+   */
+  omit?: Prisma.KfKasiVerifiedApplicationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.KfKasiVerifiedApplicationInclude<ExtArgs> | null
+  where?: Prisma.KfKasiVerifiedApplicationWhereInput
+  orderBy?: Prisma.KfKasiVerifiedApplicationOrderByWithRelationInput | Prisma.KfKasiVerifiedApplicationOrderByWithRelationInput[]
+  cursor?: Prisma.KfKasiVerifiedApplicationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.KfKasiVerifiedApplicationScalarFieldEnum | Prisma.KfKasiVerifiedApplicationScalarFieldEnum[]
 }
 
 /**
