@@ -198,9 +198,9 @@ function GalleryLayer({
 
   useEffect(() => {
     const delivery = buildListingImageDelivery(originalUrl, "card", origin);
-    setSrc(delivery.src);
-    setSrcSet(delivery.srcSet);
-    setSizes(delivery.sizes);
+    setSrc((prev) => (prev === delivery.src ? prev : delivery.src));
+    setSrcSet((prev) => (prev === delivery.srcSet ? prev : delivery.srcSet));
+    setSizes((prev) => (prev === delivery.sizes ? prev : delivery.sizes));
     setRetry(0);
   }, [originalUrl, origin]);
 
@@ -231,7 +231,7 @@ function GalleryLayer({
       style={{ transitionDuration: `${FADE_MS}ms` }}
       loading={priority ? "eager" : "lazy"}
       fetchPriority={priority ? "high" : "auto"}
-      decoding="async"
+      decoding={priority ? "sync" : "async"}
       referrerPolicy="same-origin"
       onError={handleError}
     />
