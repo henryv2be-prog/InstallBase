@@ -560,13 +560,6 @@
   letter-spacing: 0.12em;
 }
 
-.kf-hero-search-title {
-  margin: 0;
-  font-size: var(--kf-text-sm);
-  font-weight: 700;
-  color: var(--kf-charcoal);
-}
-
 .kf-scope-switch-wrap {
   display: flex;
   flex-direction: column;
