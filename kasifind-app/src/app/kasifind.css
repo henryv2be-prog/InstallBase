@@ -276,8 +276,9 @@
 }
 
 /* —— Home landing veil (first visit per session) —— */
+/* Cover hero + search only so browse/LCP cards are not occluded on cold load. */
 .kf-home-landing-veil {
-  position: fixed;
+  position: absolute;
   inset: 0;
   z-index: 60;
   pointer-events: none;
@@ -535,6 +536,8 @@
 }
 
 .kf-home-search-stack {
+  position: relative;
+  isolation: isolate;
   display: flex;
   flex-direction: column;
   gap: var(--kf-space-2);
@@ -1347,6 +1350,13 @@
 /* Homepage LCP: first visible slide on priority cards paints immediately; later slides keep crossfade. */
 .kf-provider-card-gallery--priority .kf-provider-card-gallery__img.is-active {
   transition-property: transform;
+}
+
+/* PSI may attribute LCP before hydration adds .is-active — keep the eager cover frame visible. */
+.kf-provider-card-gallery--priority:not(:has(.is-active))
+  .kf-provider-card-gallery__img[fetchpriority="high"] {
+  opacity: 1;
+  z-index: 1;
 }
 
 .group:hover .kf-provider-card-gallery__img.is-active {

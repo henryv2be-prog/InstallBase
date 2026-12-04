@@ -592,20 +592,6 @@ export function KfHomeClient({
 
   return (
     <div className={`kf-home-landing pb-2${homeRevealed ? " kf-home-landing--revealed" : ""}`}>
-      {landingVeil !== "off" ? (
-        <div
-          className={`kf-home-landing-veil kf-category-flash--page-veil${
-            landingVeil === "fading" ? " kf-home-landing-veil--reveal" : ""
-          }`}
-          style={
-            landingVeil === "fading"
-              ? ({ "--kf-home-landing-fade-ms": `${HOME_LANDING_FADE_MS}ms` } as CSSProperties)
-              : undefined
-          }
-          aria-hidden
-          role="presentation"
-        />
-      ) : null}
       <KfLocationConsentDialog
         open={locationDialogOpen}
         busy={locating}
@@ -634,6 +620,20 @@ export function KfHomeClient({
         areaSearchInitialQuery={location.mode === "manual" ? location.label : ""}
       />
       <div className="kf-home-search-stack">
+      {landingVeil !== "off" ? (
+        <div
+          className={`kf-home-landing-veil kf-category-flash--page-veil${
+            landingVeil === "fading" ? " kf-home-landing-veil--reveal" : ""
+          }`}
+          style={
+            landingVeil === "fading"
+              ? ({ "--kf-home-landing-fade-ms": `${HOME_LANDING_FADE_MS}ms` } as CSSProperties)
+              : undefined
+          }
+          aria-hidden
+          role="presentation"
+        />
+      ) : null}
       <section className="kf-hero kf-hero--landing kf-animate-in">
         <div className="kf-hero-bg" aria-hidden />
         <p className="kf-hero-kicker">Find local. Support local. Grow local.</p>
