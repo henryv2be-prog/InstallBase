@@ -1,7 +1,13 @@
-/** Visible height of the sticky site header (includes listing count row on home). */
+/** Visible height of the sticky site header (includes listing count row when shown). */
 export function measureKfHeaderStackPx(doc: Document = document): number {
   const header = doc.querySelector<HTMLElement>(".kf-header");
-  if (header && header.offsetHeight > 0) return header.offsetHeight;
+  if (header) {
+    if (typeof header.getBoundingClientRect === "function") {
+      const rectH = header.getBoundingClientRect().height;
+      if (rectH > 0) return Math.round(rectH);
+    }
+    if (header.offsetHeight > 0) return header.offsetHeight;
+  }
 
   const style = doc.documentElement.style;
   const custom =
@@ -20,4 +26,11 @@ export function measureKfHeaderStackPx(doc: Document = document): number {
     3.25;
   const fontPx = parseFloat(getComputedStyle(root).fontSize) || 16;
   return Math.round(headerRem * fontPx);
+}
+
+/** Keep CSS pin offset in sync with the live header (listing count row toggles on scroll). */
+export function syncKfHeaderStackCssVar(doc: Document = document): number {
+  const px = measureKfHeaderStackPx(doc);
+  doc.documentElement.style.setProperty("--kf-header-stack-h", `${px}px`);
+  return px;
 }

@@ -111,7 +111,12 @@ function installResultsScrollMocks(opts: {
     configurable: true,
     value: {
       querySelector: (sel: string) => {
-        if (sel === ".kf-header") return { offsetHeight: headerHeight };
+        if (sel === ".kf-header") {
+          return {
+            offsetHeight: headerHeight,
+            getBoundingClientRect: () => ({ height: headerHeight }),
+          };
+        }
         if (sel.includes("data-kf-listing-id")) return listingEl;
         if (sel.includes("kf-home-search-sticky")) return searchBarEl;
         return null;

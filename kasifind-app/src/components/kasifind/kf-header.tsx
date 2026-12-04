@@ -74,7 +74,8 @@ export function KfHeader({
     if (!el || typeof document === "undefined") return;
 
     const syncHeaderStackHeight = () => {
-      document.documentElement.style.setProperty("--kf-header-stack-h", `${el.offsetHeight}px`);
+      const h = Math.round(el.getBoundingClientRect().height) || el.offsetHeight;
+      document.documentElement.style.setProperty("--kf-header-stack-h", `${h}px`);
     };
 
     syncHeaderStackHeight();

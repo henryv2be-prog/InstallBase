@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState, type RefObject } from "react";
-import { measureKfHeaderStackPx } from "@/lib/kasifind/header-stack";
+import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from "react";
+import { measureKfHeaderStackPx, syncKfHeaderStackCssVar } from "@/lib/kasifind/header-stack";
 const SCROLL_DELTA_HIDE = 18;
 const SCROLL_TOP_REVEAL = 48;
 
@@ -86,6 +86,7 @@ export function useHomeSearchBarPin(
 
     const onScroll = () => {
       if (pinStartY.current === null) resolvePinStart();
+      syncKfHeaderStackCssVar();
       const y = window.scrollY;
       const pinAt = (pinStartY.current ?? 0) - measureKfHeaderStackPx();
       const isPinned = y > pinAt;
@@ -140,6 +141,34 @@ export function useHomeSearchBarPin(
       viewport?.removeEventListener("scroll", onViewportChange);
     };
   }, [anchorRef, barRef, options?.suppressHideRef]);
+
+  useLayoutEffect(() => {
+    const bar = barRef.current;
+    if (!bar) return;
+
+    const applyPinnedTop = () => {
+      const px = syncKfHeaderStackCssVar();
+      if (pinned) {
+        bar.style.top = `calc(${px}px + env(safe-area-inset-top, 0px))`;
+      } else {
+        bar.style.top = "";
+      }
+    };
+
+    applyPinnedTop();
+
+    const header = document.querySelector(".kf-header");
+    const resizeObserver =
+      typeof ResizeObserver !== "undefined" && header
+        ? new ResizeObserver(applyPinnedTop)
+        : null;
+    resizeObserver?.observe(header);
+
+    return () => {
+      resizeObserver?.disconnect();
+      bar.style.top = "";
+    };
+  }, [pinned, barRef]);
 
   return { pinned, hidden, placeholderHeight };
 }
