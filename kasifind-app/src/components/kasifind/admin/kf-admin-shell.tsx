@@ -2,6 +2,8 @@
 
 import type { ReactNode } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { KfAdminMobileDashboardShell } from "@/components/kasifind/admin/mobile/kf-admin-mobile-dashboard-shell";
 import { KfAdminMobileNav } from "@/components/kasifind/admin/kf-admin-mobile-nav";
 import { KfAdminNav } from "@/components/kasifind/admin/kf-admin-nav";
 
@@ -11,6 +13,15 @@ type Props = {
 };
 
 export function KfAdminShell({ children, unreadNotificationCount = 0 }: Props) {
+  const pathname = usePathname();
+  if (pathname.startsWith("/admin/mobile")) {
+    return (
+      <KfAdminMobileDashboardShell unreadNotificationCount={unreadNotificationCount}>
+        {children}
+      </KfAdminMobileDashboardShell>
+    );
+  }
+
   return (
     <div className="kf-admin-shell">
       <header className="kf-admin-shell__header kf-admin-hero kf-admin-hero--compact-mobile">
@@ -29,6 +40,9 @@ export function KfAdminShell({ children, unreadNotificationCount = 0 }: Props) {
                 {unreadNotificationCount > 99 ? "99+" : unreadNotificationCount}
               </span>
             ) : null}
+          </Link>
+          <Link href="/admin/mobile" className="kf-btn kf-btn-ghost text-sm">
+            Mobile dashboard
           </Link>
           <Link href="/" className="kf-btn kf-btn-outline text-sm">
             Public site
