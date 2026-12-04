@@ -222,11 +222,16 @@ test("homepage metadata includes absolute canonical", () => {
 });
 
 test("homepage server-seeds nationwide browse for crawlers", () => {
+  const browseRsc = fs.readFileSync(
+    path.join(process.cwd(), "src/components/kasifind/kf-home-browse-rsc.tsx"),
+    "utf8"
+  );
+  assert.match(browseRsc, /searchProvidersBrowse/);
+  assert.match(browseRsc, /initialBrowseResults/);
+  assert.match(browseRsc, /KfHomeBrowseSeoIndex/);
+  assert.match(browseRsc, /buildHomeBrowseItemListJsonLd/);
   const home = fs.readFileSync(path.join(appRoot, "page.tsx"), "utf8");
-  assert.match(home, /searchProvidersBrowse/);
-  assert.match(home, /initialBrowseResults/);
-  assert.match(home, /KfHomeBrowseSeoIndex/);
-  assert.match(home, /buildHomeBrowseItemListJsonLd/);
+  assert.match(home, /KfHomeBrowseRsc/);
 });
 
 test("list-your-business page is public SEO with canonical", () => {
@@ -250,7 +255,10 @@ test("homepage progressive grid keeps full browse seed for SEO", () => {
   );
   assert.match(homeClient, /initialHomeBrowseVisibleCount/);
   assert.match(homeClient, /visibleResults/);
-  const page = fs.readFileSync(path.join(appRoot, "page.tsx"), "utf8");
-  assert.doesNotMatch(page, /initialHomeBrowseVisibleCount/);
-  assert.match(page, /KfHomeBrowseSeoIndex results=\{initialBrowseResults\}/);
+  const browseRsc = fs.readFileSync(
+    path.join(process.cwd(), "src/components/kasifind/kf-home-browse-rsc.tsx"),
+    "utf8"
+  );
+  assert.doesNotMatch(browseRsc, /initialHomeBrowseVisibleCount/);
+  assert.match(browseRsc, /KfHomeBrowseSeoIndex results=\{initialBrowseResults\}/);
 });
