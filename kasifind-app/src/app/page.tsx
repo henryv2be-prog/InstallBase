@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
 import { headers } from "next/headers";
 import { KfHomeBrowseRsc } from "@/components/kasifind/kf-home-browse-rsc";
 import {
@@ -27,23 +26,10 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-/** Reserves vertical space while browse data streams (no full-screen route loader). */
-function KfHomeBrowseStreamFallback() {
-  return (
-    <div
-      className="min-h-[48vh]"
-      role="status"
-      aria-live="polite"
-      aria-busy="true"
-      aria-label="Loading local providers"
-    />
-  );
-}
-
-export default function KasiFindHomePage() {
-  return (
-    <Suspense fallback={<KfHomeBrowseStreamFallback />}>
-      <KfHomeBrowseRsc />
-    </Suspense>
-  );
+/**
+ * Async route page (no segment loading.tsx). Avoids an extra page-local Suspense
+ * fallback + late `$RC("B:1","S:1")` swap; browse SSR streams when DB work finishes.
+ */
+export default async function KasiFindHomePage() {
+  return <KfHomeBrowseRsc />;
 }
