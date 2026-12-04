@@ -94,7 +94,10 @@ export function KfHeader({
   const isRecruitmentPage = pathname.startsWith("/list-your-business");
 
   return (
-    <header ref={headerRef} className="kf-header">
+    <header
+      ref={headerRef}
+      className={`kf-header${!hideListingCount ? " kf-header--with-listing-count" : ""}`}
+    >
       <div className="mx-auto max-w-5xl kf-header-inner">
         <Link href="/" className="kf-brand" onClick={() => setOpen(false)}>
           <BrandMark />
