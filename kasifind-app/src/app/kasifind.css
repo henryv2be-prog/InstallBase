@@ -235,9 +235,13 @@
 }
 
 .kf-header--with-listing-count {
-  background: var(--kf-ivory);
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
+  background: color-mix(in srgb, var(--kf-glass) 94%, var(--kf-ivory));
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.kf-header--with-listing-count .kf-header-listing-count {
+  background: color-mix(in srgb, var(--kf-glass) 88%, var(--kf-ivory));
 }
 
 /* Pinned discovery search: logo row only in header; count returns when scrolled to top. */
@@ -247,7 +251,6 @@ html[data-kf-home-search-pinned="true"] .kf-header-listing-count {
 
 html[data-kf-home-search-pinned="true"] .kf-header--with-listing-count {
   border-bottom-color: transparent;
-  box-shadow: none;
 }
 
 .kf-brand {
