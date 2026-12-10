@@ -15,7 +15,9 @@ import {
   YAxis,
   Cell,
 } from "recharts";
+import { KfAdminUniqueVisitorsPanel } from "@/components/kasifind/admin/kf-admin-unique-visitors-panel";
 import type { AdminDashboardStats } from "@/lib/kasifind/admin-stats";
+import { formatAdminChartCount } from "@/lib/kasifind/admin-chart-numbers";
 import { formatKfChartDay } from "@/lib/kasifind/format-datetime";
 
 const CHART_COLORS = ["#0F4D3A", "#FF8A00", "#F6C945", "#2d6a4f", "#40916c", "#95d5b2"];
@@ -42,16 +44,52 @@ function ChartTooltip({
   return (
     <div className="kf-admin-chart-tooltip">
       <p className="kf-admin-chart-tooltip-title">{title}</p>
-      {value !== undefined ? <p className="kf-admin-chart-tooltip-value">{value}</p> : null}
+      {value !== undefined ? (
+        <p className="kf-admin-chart-tooltip-value">{formatAdminChartCount(value)}</p>
+      ) : null}
+    </div>
+  );
+}
+
+function ActivityMultiSeriesTooltip({
+  active,
+  payload,
+  label,
+}: {
+  active?: boolean;
+  payload?: { name?: string; value?: number; color?: string }[];
+  label?: string;
+}) {
+  if (!active || !payload?.length) return null;
+  return (
+    <div className="kf-admin-chart-tooltip">
+      <p className="kf-admin-chart-tooltip-title">{label}</p>
+      <ul className="kf-admin-chart-tooltip-series">
+        {payload.map((entry) => (
+          <li key={entry.name}>
+            <span
+              className="kf-admin-chart-tooltip-dot"
+              style={{ background: entry.color ?? "var(--kf-forest)" }}
+              aria-hidden
+            />
+            <span className="kf-admin-chart-tooltip-series-name">{entry.name}</span>
+            <span className="kf-admin-chart-tooltip-series-value">
+              {formatAdminChartCount(Number(entry.value ?? 0))}
+            </span>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
 
 export function KfAdminCharts({ charts }: { charts: AdminDashboardStats["charts"] }) {
-  const activityData = charts.dailySeries.map((d) => ({
-    ...d,
-    label: formatKfChartDay(d.date),
-  }));
+  const activityData = [...charts.dailySeries]
+    .sort((a, b) => a.date.localeCompare(b.date))
+    .map((d) => ({
+      ...d,
+      label: formatKfChartDay(d.date),
+    }));
   const signupData = charts.signupSeries.map((d) => ({
     ...d,
     label: formatKfChartDay(d.date),
@@ -99,7 +137,7 @@ export function KfAdminCharts({ charts }: { charts: AdminDashboardStats["charts"
                   tick={{ fontSize: 11 }}
                   width={36}
                 />
-                <Tooltip content={<ChartTooltip />} />
+                <Tooltip content={<ActivityMultiSeriesTooltip />} />
                 <Legend wrapperStyle={{ fontSize: 12 }} />
                 <Line
                   yAxisId="events"
@@ -107,7 +145,8 @@ export function KfAdminCharts({ charts }: { charts: AdminDashboardStats["charts"
                   dataKey="impressions"
                   stroke="#95d5b2"
                   strokeWidth={2}
-                  dot={false}
+                  dot={{ r: 2 }}
+                  activeDot={{ r: 4 }}
                   name="Impressions"
                 />
                 <Line
@@ -116,7 +155,8 @@ export function KfAdminCharts({ charts }: { charts: AdminDashboardStats["charts"
                   dataKey="views"
                   stroke="#0F4D3A"
                   strokeWidth={2}
-                  dot={false}
+                  dot={{ r: 2 }}
+                  activeDot={{ r: 4 }}
                   name="Profile views"
                 />
                 <Line
@@ -125,7 +165,8 @@ export function KfAdminCharts({ charts }: { charts: AdminDashboardStats["charts"
                   dataKey="clicks"
                   stroke="#FF8A00"
                   strokeWidth={2}
-                  dot={false}
+                  dot={{ r: 2 }}
+                  activeDot={{ r: 4 }}
                   name="Clicks"
                 />
                 <Line
@@ -135,14 +176,20 @@ export function KfAdminCharts({ charts }: { charts: AdminDashboardStats["charts"
                   stroke="#5B6EAE"
                   strokeWidth={2}
                   strokeDasharray="4 3"
-                  dot={false}
+                  dot={{ r: 3 }}
+                  activeDot={{ r: 5 }}
                   name="Unique visitors"
                 />
               </LineChart>
             </ResponsiveContainer>
           </div>
         )}
+        <p className="kf-admin-chart-footnote">
+          Hover a day to see all metrics. Daily visitor counts are also in the table below.
+        </p>
       </div>
+
+      <KfAdminUniqueVisitorsPanel rows={activityData} />
 
       <div className="kf-admin-chart-card">
         <h3 className="kf-admin-chart-title">New registrations (30 days)</h3>
