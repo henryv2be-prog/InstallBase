@@ -1,3 +1,5 @@
+import { intentNeedlesForToken } from "@/lib/kasifind/search-intent";
+
 /** Fold text for substring matching (case, apostrophes, light punctuation). */
 export function foldSearchText(value: string): string {
   return value
@@ -17,7 +19,55 @@ const TRADE_WORD_VARIANTS: Record<string, string[]> = {
   repairs: ["repair", "repairing"],
   aluminium: ["aluminum"],
   aluminum: ["aluminium"],
+  electrician: ["electrical", "electricians"],
+  electrical: ["electrician", "electricians"],
+  mechanic: ["mechanics", "mechanical"],
+  mechanics: ["mechanic", "mechanical"],
+  locksmith: ["locksmiths"],
+  locksmiths: ["locksmith"],
+  geyser: ["geysers"],
+  geysers: ["geyser"],
 };
+
+/** Tokens ignored for matching (natural-language queries). */
+const SEARCH_STOP_WORDS = new Set([
+  "a",
+  "an",
+  "and",
+  "at",
+  "for",
+  "from",
+  "i",
+  "in",
+  "is",
+  "it",
+  "me",
+  "my",
+  "need",
+  "near",
+  "of",
+  "on",
+  "or",
+  "someone",
+  "the",
+  "to",
+  "want",
+  "with",
+  "looking",
+  "find",
+  "get",
+  "please",
+  "local",
+  "around",
+  "who",
+  "can",
+  "help",
+  "fix",
+  "fixing",
+  "install",
+  "installing",
+  "installation",
+]);
 
 /** Singular/plural variants for a single token (conservative). */
 export function pluralVariants(token: string): string[] {
@@ -64,6 +114,11 @@ export function tokenizeSearchQuery(query: string): string[] {
     .map((t) => t.toLowerCase());
 }
 
+/** Tokens used for DB filters and relevance (drops filler words). */
+export function effectiveSearchTokens(query: string): string[] {
+  return tokenizeSearchQuery(query).filter((t) => !SEARCH_STOP_WORDS.has(t));
+}
+
 /** All substring needles to try for one token (normalisation + plurals). */
 const MIN_SUBSTRING_NEEDLE_LEN = 4;
 
@@ -79,6 +134,9 @@ export function searchNeedlesForToken(token: string): string[] {
     const folded = foldSearchText(variant);
     if (folded.length >= minLen) needles.add(folded);
     needles.add(variant);
+  }
+  for (const intent of intentNeedlesForToken(token)) {
+    if (intent.length >= minLen) needles.add(intent);
   }
   return [...needles].filter((n) => n.length >= minLen);
 }

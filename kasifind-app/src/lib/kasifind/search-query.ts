@@ -1,9 +1,10 @@
 import type { Prisma } from "@/generated/prisma/client";
-import { searchNeedlesForToken, tokenizeSearchQuery } from "@/lib/kasifind/search-normalize";
+import { effectiveSearchTokens, searchNeedlesForToken } from "@/lib/kasifind/search-normalize";
 
 const PUBLISHED_WHERE = {
   status: "PUBLISHED" as const,
   moderationStatus: "APPROVED" as const,
+  user: { suspended: false },
 };
 
 function needleOrField(needle: string): Prisma.KfProviderListingWhereInput {
@@ -50,7 +51,7 @@ export function buildPublishedListingWhere(input: {
     maxLng: number;
   };
 }): Prisma.KfProviderListingWhereInput {
-  const tokens = tokenizeSearchQuery(input.query);
+  const tokens = effectiveSearchTokens(input.query);
   const and: Prisma.KfProviderListingWhereInput[] = [PUBLISHED_WHERE];
 
   if (input.geo) {

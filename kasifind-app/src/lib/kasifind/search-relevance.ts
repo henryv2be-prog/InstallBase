@@ -84,12 +84,14 @@ export type RankableSearchHit = {
   relevanceTotal: number;
   distanceKm: number;
   featured: boolean;
+  kasiVerified: boolean;
   reviewCount: number;
   averageRating: number | null;
   displayName: string;
 };
 
 const FEATURED_TIEBREAK = 2;
+const KASI_VERIFIED_TIEBREAK = 1.5;
 const REVIEW_TIEBREAK_SCALE = 0.01;
 
 /**
@@ -102,6 +104,9 @@ export function compareSearchRanking(
 ): number {
   if (options.hasQuery) {
     if (a.relevanceTotal !== b.relevanceTotal) return b.relevanceTotal - a.relevanceTotal;
+    const aKv = a.kasiVerified ? KASI_VERIFIED_TIEBREAK : 0;
+    const bKv = b.kasiVerified ? KASI_VERIFIED_TIEBREAK : 0;
+    if (aKv !== bKv) return bKv - aKv;
   } else if (!options.useDistance) {
     if (a.featured !== b.featured) return a.featured ? -1 : 1;
   }
