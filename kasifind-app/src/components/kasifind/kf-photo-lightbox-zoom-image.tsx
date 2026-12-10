@@ -39,7 +39,6 @@ export function KfPhotoLightboxZoomImage({ src, alt, resetKey }: Props) {
   } | null>(null);
   const layoutRef = useRef({ viewportW: 0, viewportH: 0, imageW: 0, imageH: 0 });
   const lastTapAtRef = useRef(0);
-  const fitScaleRef = useRef(1);
 
   const [scale, setScale] = useState(1);
   const [pan, setPan] = useState<Pan>({ x: 0, y: 0 });
@@ -84,23 +83,11 @@ export function KfPhotoLightboxZoomImage({ src, alt, resetKey }: Props) {
     panRef.current = { x: 0, y: 0 };
     pinchRef.current = null;
     dragRef.current = null;
-    fitScaleRef.current = 1;
     lastTapAtRef.current = 0;
     setScale(1);
     setPan({ x: 0, y: 0 });
     setIsDragging(false);
   }, [resetKey]);
-
-  const computeFitScale = useCallback(() => {
-    const wrap = wrapRef.current;
-    const img = scalerRef.current?.querySelector("img");
-    if (!wrap || !img || !img.naturalWidth || !img.naturalHeight) return 1;
-    const vw = wrap.clientWidth;
-    const vh = wrap.clientHeight;
-    if (vw <= 0 || vh <= 0) return 1;
-    const fit = Math.min(vw / img.naturalWidth, vh / img.naturalHeight, MAX_SCALE);
-    return Math.max(MIN_SCALE, fit);
-  }, []);
 
   useEffect(() => {
     const el = wrapRef.current;
@@ -130,8 +117,9 @@ export function KfPhotoLightboxZoomImage({ src, alt, resetKey }: Props) {
       const now = Date.now();
       if (now - lastTapAtRef.current < DOUBLE_TAP_MS) {
         lastTapAtRef.current = 0;
-        const fit = fitScaleRef.current;
-        applyScale(scaleRef.current > fit * 1.1 ? fit : Math.min(MAX_SCALE, fit * DOUBLE_TAP_ZOOM));
+        applyScale(
+          scaleRef.current > 1.1 ? MIN_SCALE : Math.min(MAX_SCALE, DOUBLE_TAP_ZOOM)
+        );
         return;
       }
       lastTapAtRef.current = now;
@@ -195,11 +183,7 @@ export function KfPhotoLightboxZoomImage({ src, alt, resetKey }: Props) {
 
   const onImageLoad = (event: SyntheticEvent<HTMLImageElement>) => {
     measureLayout();
-    const fit = computeFitScale();
-    fitScaleRef.current = fit;
-    if (fit > 1.08) {
-      applyScale(fit);
-    } else if (scaleRef.current > 1) {
+    if (scaleRef.current > 1) {
       applyPan(panRef.current.x, panRef.current.y, scaleRef.current);
     }
     void event;
