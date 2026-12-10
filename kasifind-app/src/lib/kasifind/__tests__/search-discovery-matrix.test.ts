@@ -122,7 +122,8 @@ describe("search discovery matrix", () => {
 
   it("verified tie-break only when relevance is equal", () => {
     const verified = {
-      relevanceTotal: RELEVANCE_TIER.serviceName,
+      relevanceCore: RELEVANCE_TIER.serviceName,
+      qualityBoost: 0,
       distanceKm: 5,
       featured: false,
       kasiVerified: true,
@@ -135,10 +136,10 @@ describe("search discovery matrix", () => {
       compareSearchRanking(verified, plain, { hasQuery: true, useDistance: true }) < 0
     );
 
-    const weakVerified = { ...verified, relevanceTotal: 20 };
+    const weakVerified = { ...verified, relevanceCore: 20 };
     const strongPlain = {
       ...plain,
-      relevanceTotal: RELEVANCE_TIER.serviceName * 2,
+      relevanceCore: RELEVANCE_TIER.serviceName * 2,
       distanceKm: 20,
     };
     assert.ok(

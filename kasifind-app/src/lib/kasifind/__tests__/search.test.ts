@@ -136,7 +136,8 @@ test("relevance tiers prefer service name over business name for service token",
 
 test("compareSearchRanking: relevance before distance", () => {
   const closerIrrelevant = {
-    relevanceTotal: 0,
+    relevanceCore: 0,
+    qualityBoost: 0,
     distanceKm: 1,
     featured: true,
     kasiVerified: true,
@@ -145,7 +146,8 @@ test("compareSearchRanking: relevance before distance", () => {
     displayName: "Z",
   };
   const fartherRelevant = {
-    relevanceTotal: RELEVANCE_TIER.serviceName * 2,
+    relevanceCore: RELEVANCE_TIER.serviceName * 2,
+    qualityBoost: 0,
     distanceKm: 12,
     featured: false,
     kasiVerified: false,
@@ -163,7 +165,8 @@ test("compareSearchRanking: relevance before distance", () => {
 
 test("compareSearchRanking: distance breaks tie on comparable relevance", () => {
   const near = {
-    relevanceTotal: 100,
+    relevanceCore: 100,
+    qualityBoost: 0,
     distanceKm: 2,
     featured: false,
     kasiVerified: false,
@@ -172,7 +175,8 @@ test("compareSearchRanking: distance breaks tie on comparable relevance", () => 
     displayName: "Near",
   };
   const far = {
-    relevanceTotal: 100,
+    relevanceCore: 100,
+    qualityBoost: 0,
     distanceKm: 15,
     featured: true,
     kasiVerified: false,
@@ -187,7 +191,8 @@ test("compareSearchRanking: distance breaks tie on comparable relevance", () => 
 
 test("compareSearchRanking: nationwide browse features featured before reviews", () => {
   const featured = {
-    relevanceTotal: 0,
+    relevanceCore: 0,
+    qualityBoost: 0,
     distanceKm: Number.NaN,
     featured: true,
     kasiVerified: false,
@@ -196,7 +201,8 @@ test("compareSearchRanking: nationwide browse features featured before reviews",
     displayName: "Featured Co",
   };
   const popular = {
-    relevanceTotal: 0,
+    relevanceCore: 0,
+    qualityBoost: 0,
     distanceKm: Number.NaN,
     featured: false,
     kasiVerified: false,
@@ -211,7 +217,8 @@ test("compareSearchRanking: nationwide browse features featured before reviews",
 
 test("compareSearchRanking: no query uses distance first", () => {
   const a = {
-    relevanceTotal: 0,
+    relevanceCore: 0,
+    qualityBoost: 0,
     distanceKm: 3,
     featured: false,
     kasiVerified: false,
@@ -220,7 +227,8 @@ test("compareSearchRanking: no query uses distance first", () => {
     displayName: "A",
   };
   const b = {
-    relevanceTotal: 0,
+    relevanceCore: 0,
+    qualityBoost: 0,
     distanceKm: 8,
     featured: true,
     kasiVerified: false,

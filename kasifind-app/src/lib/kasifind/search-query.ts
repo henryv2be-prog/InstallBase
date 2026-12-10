@@ -1,7 +1,8 @@
 import type { Prisma } from "@/generated/prisma/client";
 import { effectiveSearchTokens, searchNeedlesForToken } from "@/lib/kasifind/search-normalize";
 
-const PUBLISHED_WHERE = {
+/** Published listings in public search, browse, SEO hubs, and listing count. */
+export const PUBLISHED_DISCOVERY_LISTING_WHERE = {
   status: "PUBLISHED" as const,
   moderationStatus: "APPROVED" as const,
   user: { suspended: false },
@@ -52,7 +53,7 @@ export function buildPublishedListingWhere(input: {
   };
 }): Prisma.KfProviderListingWhereInput {
   const tokens = effectiveSearchTokens(input.query);
-  const and: Prisma.KfProviderListingWhereInput[] = [PUBLISHED_WHERE];
+  const and: Prisma.KfProviderListingWhereInput[] = [PUBLISHED_DISCOVERY_LISTING_WHERE];
 
   if (input.geo) {
     and.push({

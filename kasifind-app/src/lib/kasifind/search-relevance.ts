@@ -81,7 +81,10 @@ export function scoreListingRelevance(
 }
 
 export type RankableSearchHit = {
-  relevanceTotal: number;
+  /** Text relevance from scoreListingRelevance (no listing-quality boost). */
+  relevanceCore: number;
+  /** Small boost for photos/services/description completeness. */
+  qualityBoost: number;
   distanceKm: number;
   featured: boolean;
   kasiVerified: boolean;
@@ -91,7 +94,6 @@ export type RankableSearchHit = {
 };
 
 const FEATURED_TIEBREAK = 2;
-const KASI_VERIFIED_TIEBREAK = 1.5;
 const REVIEW_TIEBREAK_SCALE = 0.01;
 
 /**
@@ -103,10 +105,9 @@ export function compareSearchRanking(
   options: { hasQuery: boolean; useDistance: boolean }
 ): number {
   if (options.hasQuery) {
-    if (a.relevanceTotal !== b.relevanceTotal) return b.relevanceTotal - a.relevanceTotal;
-    const aKv = a.kasiVerified ? KASI_VERIFIED_TIEBREAK : 0;
-    const bKv = b.kasiVerified ? KASI_VERIFIED_TIEBREAK : 0;
-    if (aKv !== bKv) return bKv - aKv;
+    if (a.relevanceCore !== b.relevanceCore) return b.relevanceCore - a.relevanceCore;
+    if (a.qualityBoost !== b.qualityBoost) return b.qualityBoost - a.qualityBoost;
+    if (a.kasiVerified !== b.kasiVerified) return a.kasiVerified ? -1 : 1;
   } else if (!options.useDistance) {
     if (a.featured !== b.featured) return a.featured ? -1 : 1;
   }

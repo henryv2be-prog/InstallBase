@@ -40,14 +40,10 @@ const INTENT_GROUPS: readonly IntentGroup[] = [
   },
   {
     triggers: ["mechanic", "mechanics", "automotive", "vehicle", "vehicles", "car", "cars"],
-    also: ["servicing", "service", "brakes", "clutch", "panel", "beating"],
+    also: ["servicing", "brakes", "clutch", "panel", "beating"],
   },
   {
-    triggers: ["servicing", "service", "services"],
-    also: ["mechanic", "mechanics", "car", "automotive", "vehicle"],
-  },
-  {
-    triggers: ["gas", "lpg", "lp"],
+    triggers: ["gas", "lpg"],
     also: ["refill", "refills", "bottle", "bottles", "cylinder"],
   },
   {

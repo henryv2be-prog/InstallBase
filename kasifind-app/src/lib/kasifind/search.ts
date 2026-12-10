@@ -46,7 +46,8 @@ export type ProviderSearchHit = {
 type ListingRow = Awaited<ReturnType<typeof fetchListingCandidates>>[number];
 
 type ScoredListingRow = ProviderSearchHit & {
-  relevanceTotal: number;
+  relevanceCore: number;
+  qualityBoost: number;
   featured: boolean;
 };
 
@@ -146,7 +147,8 @@ function mapListingToHit(
       listing.longitude,
       listing.hideExactLocation
     ),
-    relevanceTotal: relevance.total + qualityBoost,
+    relevanceCore: relevance.total,
+    qualityBoost,
     featured: listing.featured,
     kasiVerified: listing.kasiVerified,
   };
@@ -165,7 +167,7 @@ async function finalizeSearchHits(
 ): Promise<ProviderSearchHit[]> {
   const sliced = scoredRaw.slice(0, limit);
   return Promise.all(
-    sliced.map(async ({ relevanceTotal: _r, featured: _f, ...rest }) => ({
+    sliced.map(async ({ relevanceCore: _rc, qualityBoost: _qb, featured: _f, ...rest }) => ({
       ...rest,
       photoUrls: await filterReachableUploadUrls(rest.photoUrls),
       profileImageUrl: await resolvePublicUploadUrl(rest.profileImageUrl),
