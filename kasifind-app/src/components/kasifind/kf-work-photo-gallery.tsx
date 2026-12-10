@@ -192,6 +192,7 @@ export function KfWorkPhotoGallery({
                   alt={active.alt ?? "Work photo"}
                   resetKey={`${openIndex}:${active.src}`}
                 />
+                <p className="kf-photo-lightbox-zoom-hint">Pinch or double-tap to zoom</p>
               </div>
             </div>,
             document.body
