@@ -81,9 +81,13 @@ export function scoreListingRelevance(
 }
 
 export type RankableSearchHit = {
-  relevanceTotal: number;
+  /** Text relevance from scoreListingRelevance (no listing-quality boost). */
+  relevanceCore: number;
+  /** Small boost for photos/services/description completeness. */
+  qualityBoost: number;
   distanceKm: number;
   featured: boolean;
+  kasiVerified: boolean;
   reviewCount: number;
   averageRating: number | null;
   displayName: string;
@@ -101,7 +105,9 @@ export function compareSearchRanking(
   options: { hasQuery: boolean; useDistance: boolean }
 ): number {
   if (options.hasQuery) {
-    if (a.relevanceTotal !== b.relevanceTotal) return b.relevanceTotal - a.relevanceTotal;
+    if (a.relevanceCore !== b.relevanceCore) return b.relevanceCore - a.relevanceCore;
+    if (a.qualityBoost !== b.qualityBoost) return b.qualityBoost - a.qualityBoost;
+    if (a.kasiVerified !== b.kasiVerified) return a.kasiVerified ? -1 : 1;
   } else if (!options.useDistance) {
     if (a.featured !== b.featured) return a.featured ? -1 : 1;
   }

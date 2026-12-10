@@ -17,7 +17,7 @@ import {
   type PublicMapLocation,
 } from "@/lib/kasifind/location-display";
 import { buildPublishedListingWhere } from "@/lib/kasifind/search-query";
-import { tokenizeSearchQuery } from "@/lib/kasifind/search-normalize";
+import { effectiveSearchTokens } from "@/lib/kasifind/search-normalize";
 import {
   compareSearchRanking,
   listingMatchesSearchTokens,
@@ -46,7 +46,8 @@ export type ProviderSearchHit = {
 type ListingRow = Awaited<ReturnType<typeof fetchListingCandidates>>[number];
 
 type ScoredListingRow = ProviderSearchHit & {
-  relevanceTotal: number;
+  relevanceCore: number;
+  qualityBoost: number;
   featured: boolean;
 };
 
@@ -114,6 +115,10 @@ function mapListingToHit(
   }
 
   const relevance = scoreListingRelevance(fields, input.tokens);
+  const qualityBoost =
+    (listing.services.length >= 2 ? 2 : 0) +
+    (listing.photos.length >= 1 ? 2 : 0) +
+    (listing.description.trim().length >= 100 ? 1 : 0);
   const ratings = listing.reviews.map((r) => r.rating);
   const reviewCount = ratings.length;
   const averageRating =
@@ -142,7 +147,8 @@ function mapListingToHit(
       listing.longitude,
       listing.hideExactLocation
     ),
-    relevanceTotal: relevance.total,
+    relevanceCore: relevance.total,
+    qualityBoost,
     featured: listing.featured,
     kasiVerified: listing.kasiVerified,
   };
@@ -161,7 +167,7 @@ async function finalizeSearchHits(
 ): Promise<ProviderSearchHit[]> {
   const sliced = scoredRaw.slice(0, limit);
   return Promise.all(
-    sliced.map(async ({ relevanceTotal: _r, featured: _f, ...rest }) => ({
+    sliced.map(async ({ relevanceCore: _rc, qualityBoost: _qb, featured: _f, ...rest }) => ({
       ...rest,
       photoUrls: await filterReachableUploadUrls(rest.photoUrls),
       profileImageUrl: await resolvePublicUploadUrl(rest.profileImageUrl),
@@ -175,13 +181,13 @@ async function fetchScoredGeoListings(input: {
   maxRadiusKm?: number;
   categorySlug?: string | null;
 }): Promise<ScoredListingRow[]> {
-  const tokens = tokenizeSearchQuery(input.query);
+  const tokens = effectiveSearchTokens(input.query);
   const geo =
     input.maxRadiusKm !== undefined
       ? boundingBox(input.center, input.maxRadiusKm)
       : undefined;
   const listings = await fetchListingCandidates({
-    query: input.query,
+    query: tokens.join(" "),
     categorySlug: input.categorySlug,
     geo,
   });
@@ -217,7 +223,7 @@ export async function searchProviders(input: {
 }): Promise<{ results: ProviderSearchHit[]; radiusKm: number; expanded: boolean }> {
   const radiusKm = parseRadiusKm(input.radiusKm);
   const limit = normalizeSearchResultLimit(input.limit, "geo");
-  const hasQuery = tokenizeSearchQuery(input.query).length > 0;
+  const hasQuery = effectiveSearchTokens(input.query).length > 0;
 
   const scoredRaw = await fetchScoredGeoListings({
     query: input.query,
@@ -242,11 +248,11 @@ export async function searchProvidersBrowse(input: {
   limit?: number;
 }): Promise<{ results: ProviderSearchHit[]; radiusKm: 0; expanded: false; browse: true }> {
   const limit = normalizeSearchResultLimit(input.limit, "browse");
-  const tokens = tokenizeSearchQuery(input.query);
+  const tokens = effectiveSearchTokens(input.query);
   const hasQuery = tokens.length > 0;
 
   const listings = await fetchListingCandidates({
-    query: input.query,
+    query: tokens.join(" "),
     categorySlug: input.categorySlug,
   });
 
@@ -305,7 +311,7 @@ export async function searchWithProgressiveFallback(input: {
   limit?: number;
 }): Promise<ProgressiveSearchResult> {
   const limit = normalizeSearchResultLimit(input.limit, "geo");
-  const hasQuery = tokenizeSearchQuery(input.query).length > 0;
+  const hasQuery = effectiveSearchTokens(input.query).length > 0;
 
   const scoredRaw = await fetchScoredGeoListings({
     query: input.query,

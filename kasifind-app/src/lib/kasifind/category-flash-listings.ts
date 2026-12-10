@@ -11,6 +11,7 @@ import {
   weightedRandomPick,
 } from "@/lib/kasifind/category-flash-selection";
 import { resolvePublicUploadUrl } from "@/lib/kasifind/upload-asset";
+import { PUBLISHED_DISCOVERY_LISTING_WHERE } from "@/lib/kasifind/search-query";
 
 type ListingPick = {
   listingId: string;
@@ -75,8 +76,7 @@ export async function getCategoryFlashSlidesFromListings(): Promise<CategoryFlas
   const kf = getKasiFindPrisma();
   const rows = await kf.kfProviderListing.findMany({
     where: {
-      status: "PUBLISHED",
-      moderationStatus: "APPROVED",
+      ...PUBLISHED_DISCOVERY_LISTING_WHERE,
       photos: { some: {} },
     },
     include: {

@@ -18,20 +18,25 @@ describe("KasiVerified", () => {
     assert.equal(formatAdminAuditActionLabel("listing.kasi_unverified"), "Removed KasiVerified");
   });
 
-  test("kasiVerified does not change search ranking", () => {
+  test("kasiVerified breaks ties on equal relevance only", () => {
     const base = {
-      relevanceTotal: 12,
+      relevanceCore: 12,
+      qualityBoost: 0,
       distanceKm: 4,
       featured: false,
       reviewCount: 3,
       averageRating: 4.5,
       displayName: "Same Biz",
     };
-    const verified = { ...base };
-    const unverified = { ...base };
-    assert.equal(
-      compareSearchRanking(verified, unverified, { hasQuery: true, useDistance: true }),
-      0
+    const verified = { ...base, kasiVerified: true };
+    const unverified = { ...base, kasiVerified: false };
+    assert.ok(
+      compareSearchRanking(verified, unverified, { hasQuery: true, useDistance: true }) < 0
+    );
+    const weakerVerified = { ...verified, relevanceCore: 5 };
+    const stronger = { ...unverified, relevanceCore: 100 };
+    assert.ok(
+      compareSearchRanking(stronger, weakerVerified, { hasQuery: true, useDistance: true }) < 0
     );
   });
 });

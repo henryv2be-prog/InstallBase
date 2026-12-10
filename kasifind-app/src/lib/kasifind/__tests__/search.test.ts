@@ -136,17 +136,21 @@ test("relevance tiers prefer service name over business name for service token",
 
 test("compareSearchRanking: relevance before distance", () => {
   const closerIrrelevant = {
-    relevanceTotal: 0,
+    relevanceCore: 0,
+    qualityBoost: 0,
     distanceKm: 1,
     featured: true,
+    kasiVerified: true,
     reviewCount: 50,
     averageRating: 5,
     displayName: "Z",
   };
   const fartherRelevant = {
-    relevanceTotal: RELEVANCE_TIER.serviceName * 2,
+    relevanceCore: RELEVANCE_TIER.serviceName * 2,
+    qualityBoost: 0,
     distanceKm: 12,
     featured: false,
+    kasiVerified: false,
     reviewCount: 0,
     averageRating: null,
     displayName: "A",
@@ -161,17 +165,21 @@ test("compareSearchRanking: relevance before distance", () => {
 
 test("compareSearchRanking: distance breaks tie on comparable relevance", () => {
   const near = {
-    relevanceTotal: 100,
+    relevanceCore: 100,
+    qualityBoost: 0,
     distanceKm: 2,
     featured: false,
+    kasiVerified: false,
     reviewCount: 0,
     averageRating: null,
     displayName: "Near",
   };
   const far = {
-    relevanceTotal: 100,
+    relevanceCore: 100,
+    qualityBoost: 0,
     distanceKm: 15,
     featured: true,
+    kasiVerified: false,
     reviewCount: 99,
     averageRating: 5,
     displayName: "Far",
@@ -183,17 +191,21 @@ test("compareSearchRanking: distance breaks tie on comparable relevance", () => 
 
 test("compareSearchRanking: nationwide browse features featured before reviews", () => {
   const featured = {
-    relevanceTotal: 0,
+    relevanceCore: 0,
+    qualityBoost: 0,
     distanceKm: Number.NaN,
     featured: true,
+    kasiVerified: false,
     reviewCount: 0,
     averageRating: null,
     displayName: "Featured Co",
   };
   const popular = {
-    relevanceTotal: 0,
+    relevanceCore: 0,
+    qualityBoost: 0,
     distanceKm: Number.NaN,
     featured: false,
+    kasiVerified: false,
     reviewCount: 200,
     averageRating: 5,
     displayName: "Popular Co",
@@ -205,17 +217,21 @@ test("compareSearchRanking: nationwide browse features featured before reviews",
 
 test("compareSearchRanking: no query uses distance first", () => {
   const a = {
-    relevanceTotal: 0,
+    relevanceCore: 0,
+    qualityBoost: 0,
     distanceKm: 3,
     featured: false,
+    kasiVerified: false,
     reviewCount: 0,
     averageRating: null,
     displayName: "A",
   };
   const b = {
-    relevanceTotal: 0,
+    relevanceCore: 0,
+    qualityBoost: 0,
     distanceKm: 8,
     featured: true,
+    kasiVerified: false,
     reviewCount: 100,
     averageRating: 5,
     displayName: "B",
