@@ -48,7 +48,7 @@ const INTENT_SIZES: Record<ListingImageWidthIntent, string> = {
   thumb: "(max-width: 640px) 33vw, 160px",
   gallery: "(max-width: 640px) 45vw, 280px",
   hero: "(max-width: 768px) 100vw, 800px",
-  full: "(max-width: 1024px) 100vw, 1400px",
+  full: "100vw",
 };
 
 function variantWidthsForIntent(intent: ListingImageWidthIntent): readonly ListingImageVariantWidth[] {
@@ -101,9 +101,13 @@ export function buildListingImageDelivery(
 
   const defaultW = INTENT_DEFAULT_WIDTH[intent];
   const defaultPath = listingImageVariantPublicPath(filename, defaultW);
+  const primarySrc =
+    intent === "full"
+      ? resolved
+      : resolveListingImageSrc(defaultPath, origin);
 
   return {
-    src: resolveListingImageSrc(defaultPath, origin),
+    src: primarySrc,
     srcSet,
     sizes: INTENT_SIZES[intent],
     canonicalOriginal: storedPath,

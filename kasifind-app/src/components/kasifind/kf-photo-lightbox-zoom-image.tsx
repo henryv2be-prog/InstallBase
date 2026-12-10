@@ -12,7 +12,9 @@ import { clampLightboxPan } from "@/lib/kasifind/kf-photo-lightbox-pan";
 import { pinchDistanceFromTouches } from "@/components/kasifind/kf-photo-lightbox-lock";
 
 const MIN_SCALE = 1;
-const MAX_SCALE = 4;
+const MAX_SCALE = 5;
+const DOUBLE_TAP_MS = 320;
+const DOUBLE_TAP_ZOOM = 2.5;
 
 type Props = {
   src: string;
@@ -36,6 +38,8 @@ export function KfPhotoLightboxZoomImage({ src, alt, resetKey }: Props) {
     panY: number;
   } | null>(null);
   const layoutRef = useRef({ viewportW: 0, viewportH: 0, imageW: 0, imageH: 0 });
+  const lastTapAtRef = useRef(0);
+  const fitScaleRef = useRef(1);
 
   const [scale, setScale] = useState(1);
   const [pan, setPan] = useState<Pan>({ x: 0, y: 0 });
@@ -80,10 +84,23 @@ export function KfPhotoLightboxZoomImage({ src, alt, resetKey }: Props) {
     panRef.current = { x: 0, y: 0 };
     pinchRef.current = null;
     dragRef.current = null;
+    fitScaleRef.current = 1;
+    lastTapAtRef.current = 0;
     setScale(1);
     setPan({ x: 0, y: 0 });
     setIsDragging(false);
   }, [resetKey]);
+
+  const computeFitScale = useCallback(() => {
+    const wrap = wrapRef.current;
+    const img = scalerRef.current?.querySelector("img");
+    if (!wrap || !img || !img.naturalWidth || !img.naturalHeight) return 1;
+    const vw = wrap.clientWidth;
+    const vh = wrap.clientHeight;
+    if (vw <= 0 || vh <= 0) return 1;
+    const fit = Math.min(vw / img.naturalWidth, vh / img.naturalHeight, MAX_SCALE);
+    return Math.max(MIN_SCALE, fit);
+  }, []);
 
   useEffect(() => {
     const el = wrapRef.current;
@@ -107,20 +124,37 @@ export function KfPhotoLightboxZoomImage({ src, alt, resetKey }: Props) {
       applyScale(pinchRef.current.startScale * (dist / pinchRef.current.startDist));
     };
 
-    const onTouchEnd = () => {
+    const onTouchEnd = (e: TouchEvent) => {
       pinchRef.current = null;
+      if (e.touches.length > 0) return;
+      const now = Date.now();
+      if (now - lastTapAtRef.current < DOUBLE_TAP_MS) {
+        lastTapAtRef.current = 0;
+        const fit = fitScaleRef.current;
+        applyScale(scaleRef.current > fit * 1.1 ? fit : Math.min(MAX_SCALE, fit * DOUBLE_TAP_ZOOM));
+        return;
+      }
+      lastTapAtRef.current = now;
+    };
+
+    const onWheel = (e: WheelEvent) => {
+      e.preventDefault();
+      const delta = e.deltaY > 0 ? -0.12 : 0.12;
+      applyScale(scaleRef.current + delta);
     };
 
     el.addEventListener("touchstart", onTouchStart, { passive: true });
     el.addEventListener("touchmove", onTouchMove, { passive: false });
     el.addEventListener("touchend", onTouchEnd);
     el.addEventListener("touchcancel", onTouchEnd);
+    el.addEventListener("wheel", onWheel, { passive: false });
 
     return () => {
       el.removeEventListener("touchstart", onTouchStart);
       el.removeEventListener("touchmove", onTouchMove);
       el.removeEventListener("touchend", onTouchEnd);
       el.removeEventListener("touchcancel", onTouchEnd);
+      el.removeEventListener("wheel", onWheel);
     };
   }, [applyScale]);
 
@@ -161,7 +195,11 @@ export function KfPhotoLightboxZoomImage({ src, alt, resetKey }: Props) {
 
   const onImageLoad = (event: SyntheticEvent<HTMLImageElement>) => {
     measureLayout();
-    if (scaleRef.current > 1) {
+    const fit = computeFitScale();
+    fitScaleRef.current = fit;
+    if (fit > 1.08) {
+      applyScale(fit);
+    } else if (scaleRef.current > 1) {
       applyPan(panRef.current.x, panRef.current.y, scaleRef.current);
     }
     void event;

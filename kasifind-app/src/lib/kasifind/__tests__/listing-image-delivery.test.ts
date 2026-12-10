@@ -32,10 +32,11 @@ describe("listing image delivery helpers", () => {
     assert.equal(delivery.sizes, "(max-width: 480px) 100vw, 420px");
   });
 
-  it("uses 1400 default for full intent", () => {
+  it("uses original upload as primary src for full intent", () => {
     const delivery = buildListingImageDelivery("/uploads/x.png", "full", null);
-    assert.match(delivery.src, /\/uploads\/x\.w1400\.webp$/);
-    assert.match(delivery.sizes ?? "", /1400px/);
+    assert.match(delivery.src, /\/uploads\/x\.png$/);
+    assert.ok(!delivery.src.includes(".w1400"));
+    assert.equal(delivery.sizes, "100vw");
   });
 
   it("resolves variants from absolute upload URLs", () => {
@@ -67,7 +68,7 @@ describe("listing image delivery helpers", () => {
 
   it("limits lightbox srcset to 800 and 1400", () => {
     const delivery = buildListingImageDelivery("/uploads/work.jpg", "full", null);
-    assert.match(delivery.src, /w1400\.webp/);
+    assert.match(delivery.src, /\/uploads\/work\.jpg$/);
     const srcSet = delivery.srcSet ?? "";
     assert.ok(!/\b400w\b/.test(srcSet));
     assert.ok(srcSet.includes("800w"));

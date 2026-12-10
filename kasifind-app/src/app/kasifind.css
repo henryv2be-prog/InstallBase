@@ -3428,7 +3428,7 @@ html[data-kf-home-search-pinned="true"] .kf-header--with-listing-count {
 .kf-listing-profile-hero {
   width: 100%;
   aspect-ratio: 16 / 9;
-  max-height: min(40vw, 12.5rem);
+  max-height: min(52vw, 17rem);
   background: var(--kf-stone);
   overflow: hidden;
 }
@@ -3459,7 +3459,7 @@ html[data-kf-home-search-pinned="true"] .kf-header--with-listing-count {
 
 @media (min-width: 640px) {
   .kf-listing-profile-hero {
-    max-height: 17.5rem;
+    max-height: 20rem;
     aspect-ratio: 21 / 9;
   }
 
@@ -8287,7 +8287,9 @@ html.kf-photo-lightbox-open body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  width: min(100%, 42rem);
+  justify-content: center;
+  width: min(100%, 48rem);
+  height: min(92dvh, 44rem);
   max-height: 100%;
 }
 
@@ -8351,7 +8353,9 @@ html.kf-photo-lightbox-open body {
 
 .kf-photo-lightbox-image-wrap {
   width: 100%;
-  max-height: min(78dvh, 36rem);
+  height: 100%;
+  flex: 1;
+  min-height: 0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -8360,6 +8364,22 @@ html.kf-photo-lightbox-open body {
 .kf-photo-lightbox-image-wrap--zoomable {
   touch-action: none;
   overflow: hidden;
+}
+
+.kf-photo-lightbox-zoom-hint {
+  position: absolute;
+  bottom: 0.35rem;
+  left: 50%;
+  z-index: 2;
+  margin: 0;
+  padding: 0.35rem 0.65rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.92);
+  background: rgba(31, 41, 55, 0.55);
+  border-radius: var(--kf-radius-full);
+  transform: translateX(-50%);
+  pointer-events: none;
 }
 
 .kf-photo-lightbox-image-wrap--zoomable.is-zoomed {
@@ -8374,19 +8394,31 @@ html.kf-photo-lightbox-open body {
   display: flex;
   align-items: center;
   justify-content: center;
+  width: 100%;
+  height: 100%;
   transform-origin: center center;
   will-change: transform;
 }
 
 .kf-photo-lightbox-image {
+  display: block;
+  width: 100%;
+  height: 100%;
   max-width: 100%;
-  max-height: min(78dvh, 36rem);
-  width: auto;
-  height: auto;
+  max-height: 100%;
   object-fit: contain;
   border-radius: var(--kf-radius-md);
   -webkit-user-drag: none;
   user-select: none;
+}
+
+.kf-listing-profile-hero--zoomable {
+  cursor: zoom-in;
+  border: none;
+  padding: 0;
+  text-align: inherit;
+  font: inherit;
+  color: inherit;
 }
 
 /* —— Activity Map (listing coverage) —— */
