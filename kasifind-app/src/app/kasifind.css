@@ -2652,14 +2652,33 @@ html[data-kf-home-search-pinned="true"] .kf-header--with-listing-count {
 
 .kf-category-check {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: var(--kf-space-2);
+  min-width: 0;
+  max-width: 100%;
   padding: var(--kf-space-2) var(--kf-space-3);
   font-size: var(--kf-text-sm);
   border: 1px solid var(--kf-border);
   border-radius: var(--kf-radius-md);
   background: var(--kf-surface);
   transition: border-color var(--kf-duration) var(--kf-ease);
+  box-sizing: border-box;
+}
+
+.kf-category-check input {
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+}
+
+.kf-category-check-label {
+  min-width: 0;
+  flex: 1;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.kf-category-check--sub {
+  margin-inline-start: 0.75rem;
 }
 
 .kf-category-check:has(input:checked) {
@@ -4854,6 +4873,51 @@ html[data-kf-home-search-pinned="true"] .kf-header--with-listing-count {
 
   .kf-admin-listings-detail .kf-listing-flow--embedded .kf-wizard-card,
   .kf-admin-assistance-detail .kf-listing-flow--embedded .kf-wizard-card {
+    max-width: 100%;
+    overflow-x: clip;
+    box-sizing: border-box;
+  }
+
+  .kf-admin-listings-detail .kf-listing-flow--embedded .kf-wizard-fieldset--categories,
+  .kf-admin-assistance-detail .kf-listing-flow--embedded .kf-wizard-fieldset--categories {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .kf-admin-listings-detail .kf-listing-flow--embedded .kf-wizard-category-scroll,
+  .kf-admin-assistance-detail .kf-listing-flow--embedded .kf-wizard-category-scroll {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    overflow-x: clip;
+    overflow-y: auto;
+    max-height: min(14rem, 42dvh);
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    margin-top: 0.35rem;
+    padding: 0.35rem 0.4rem 0.35rem 0.3rem;
+    border: 1px solid var(--kf-border);
+    border-radius: var(--kf-radius-md);
+    background: var(--kf-ivory);
+  }
+
+  .kf-admin-listings-detail .kf-listing-flow--embedded .kf-wizard-category-grid--embedded,
+  .kf-admin-assistance-detail .kf-listing-flow--embedded .kf-wizard-category-grid--embedded {
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+    min-width: 0;
+    margin-top: 0;
+  }
+
+  .kf-admin-listings-detail .kf-listing-flow--embedded .kf-wizard-fields,
+  .kf-admin-assistance-detail .kf-listing-flow--embedded .kf-wizard-fields {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .kf-admin-listings-detail .kf-listing-flow--embedded #kf-step-services,
+  .kf-admin-assistance-detail .kf-listing-flow--embedded #kf-step-services {
+    min-width: 0;
     max-width: 100%;
     overflow-x: clip;
   }

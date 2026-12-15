@@ -90,6 +90,17 @@ function getAdminMobileMqSnapshot() {
   return window.matchMedia(ADMIN_MOBILE_MQ).matches;
 }
 
+function listingCategoryOptions(categories: KfCategory[]) {
+  const options: { id: string; name: string; subcategory: boolean }[] = [];
+  for (const parent of categories) {
+    options.push({ id: parent.id, name: parent.name, subcategory: false });
+    for (const child of parent.children) {
+      options.push({ id: child.id, name: child.name, subcategory: true });
+    }
+  }
+  return options;
+}
+
 function useAdminMobileUnfold(adminEmbedded: boolean) {
   const isAdminMobile = useSyncExternalStore(
     subscribeAdminMobileMq,
@@ -599,18 +610,25 @@ export function KfListingForm({
                 Categories
               </KfHelpLegend>
               <div className="kf-wizard-category-scroll">
-                <div className="kf-wizard-category-grid mt-2 grid gap-2 sm:grid-cols-2">
-                {categories.map((c) => (
-                  <label key={c.id} className="kf-category-check">
-                    <input
-                      type="checkbox"
-                      name="categoryId"
-                      value={c.id}
-                      defaultChecked={listing?.categoryIds.includes(c.id)}
-                    />
-                    {c.name}
-                  </label>
-                ))}
+                <div
+                  className={`kf-wizard-category-grid mt-2 grid gap-2 ${
+                    adminEmbedded ? "kf-wizard-category-grid--embedded grid-cols-1" : "grid-cols-1 sm:grid-cols-2"
+                  }`}
+                >
+                  {listingCategoryOptions(categories).map((c) => (
+                    <label
+                      key={c.id}
+                      className={`kf-category-check${c.subcategory ? " kf-category-check--sub" : ""}`}
+                    >
+                      <input
+                        type="checkbox"
+                        name="categoryId"
+                        value={c.id}
+                        defaultChecked={listing?.categoryIds.includes(c.id)}
+                      />
+                      <span className="kf-category-check-label">{c.name}</span>
+                    </label>
+                  ))}
                 </div>
               </div>
             </fieldset>
