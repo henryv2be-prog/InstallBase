@@ -77,7 +77,7 @@ describe("aggregatePwaUsageFromEvents", () => {
     assert.equal(agg.returningStandaloneVisitors, 1);
   });
 
-  it("measures returning standalone visitors with two or more sessions", () => {
+  it("measures returning standalone visitors with two or more session events in the window", () => {
     const t = new Date("2026-01-10T12:00:00Z");
     const agg = aggregatePwaUsageFromEvents([
       { eventType: "PWA_STANDALONE_SESSION", visitorId: "v1", createdAt: t },
@@ -86,6 +86,37 @@ describe("aggregatePwaUsageFromEvents", () => {
     ]);
     assert.equal(agg.returningStandaloneVisitors, 1);
     assert.equal(agg.uniqueStandaloneVisitors, 2);
+  });
+
+  it("counts returning visitors from same-day sessions (not separate calendar days)", () => {
+    const morning = new Date("2026-01-10T08:00:00Z");
+    const afternoon = new Date("2026-01-10T16:00:00Z");
+    const agg = aggregatePwaUsageFromEvents([
+      { eventType: "PWA_STANDALONE_SESSION", visitorId: "same-day", createdAt: morning },
+      { eventType: "PWA_STANDALONE_SESSION", visitorId: "same-day", createdAt: afternoon },
+    ]);
+    assert.equal(agg.returningStandaloneVisitors, 1);
+    assert.equal(agg.standaloneSessions, 2);
+  });
+
+  it("does not count a single-session visitor as returning", () => {
+    const t = new Date("2026-01-10T12:00:00Z");
+    const agg = aggregatePwaUsageFromEvents([
+      { eventType: "PWA_STANDALONE_SESSION", visitorId: "once", createdAt: t },
+    ]);
+    assert.equal(agg.returningStandaloneVisitors, 0);
+    assert.equal(agg.uniqueStandaloneVisitors, 1);
+  });
+
+  it("ignores unknown event types in aggregation", () => {
+    const t = new Date("2026-01-10T12:00:00Z");
+    const agg = aggregatePwaUsageFromEvents([
+      { eventType: "LISTING_VIEW", visitorId: "x", createdAt: t },
+      { eventType: "PWA_INSTALL_CONFIRMED", visitorId: "x", createdAt: t },
+    ]);
+    assert.equal(agg.confirmedInstalls, 1);
+    assert.equal(agg.standaloneSessions, 0);
+    assert.equal(agg.uniqueStandaloneVisitors, 0);
   });
 });
 

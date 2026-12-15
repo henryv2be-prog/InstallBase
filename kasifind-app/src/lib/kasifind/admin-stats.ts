@@ -213,7 +213,7 @@ export async function getAdminDashboardStats() {
     createdAt: true as const,
   };
 
-  const [pwaEvents7, pwaEvents30, pwaEventsAll] = await Promise.all([
+  const [pwaEvents7, pwaEvents30] = await Promise.all([
     kf.kfAnalyticsEvent.findMany({
       where: withAnalyticsAudience({
         eventType: { in: ["PWA_INSTALL_CONFIRMED", "PWA_STANDALONE_SESSION"] },
@@ -228,17 +228,10 @@ export async function getAdminDashboardStats() {
       }),
       select: pwaEventSelect,
     }),
-    kf.kfAnalyticsEvent.findMany({
-      where: withAnalyticsAudience({
-        eventType: { in: ["PWA_INSTALL_CONFIRMED", "PWA_STANDALONE_SESSION"] },
-      }),
-      select: pwaEventSelect,
-    }),
   ]);
 
   const pwaUsage7 = aggregatePwaUsageFromEvents(pwaEvents7);
   const pwaUsage30 = aggregatePwaUsageFromEvents(pwaEvents30);
-  const pwaUsageAll = aggregatePwaUsageFromEvents(pwaEventsAll);
 
   return {
     generatedAt: now.toISOString(),
@@ -270,7 +263,6 @@ export async function getAdminDashboardStats() {
       pwa: {
         confirmedInstalls7: pwaUsage7.confirmedInstalls,
         confirmedInstalls30: pwaUsage30.confirmedInstalls,
-        confirmedInstallsAll: pwaUsageAll.confirmedInstalls,
         standaloneSessions7: pwaUsage7.standaloneSessions,
         standaloneSessions30: pwaUsage30.standaloneSessions,
         uniqueStandaloneVisitors7: pwaUsage7.uniqueStandaloneVisitors,

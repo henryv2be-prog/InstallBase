@@ -78,6 +78,7 @@ export function aggregatePwaUsageFromEvents(
   }
 
   const uniqueStandaloneVisitors = standaloneByVisitor.size;
+  /** Visitors with ≥2 standalone session events in the filtered window (not separate calendar days). */
   let returningStandaloneVisitors = 0;
   for (const count of standaloneByVisitor.values()) {
     if (count >= 2) returningStandaloneVisitors += 1;
