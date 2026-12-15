@@ -89,18 +89,39 @@ export async function KfAdminListingsDetail({ data, categories }: Props) {
       </header>
 
       <section className="kf-admin-listings-detail__pinned">
-        <h4 className="kf-admin-listings-detail__section-title">Quick actions</h4>
+        <h4 className="kf-admin-listings-detail__section-title">Review decision</h4>
+        <p className="kf-admin-listings-detail__review-hint text-sm text-[var(--kf-muted)]">
+          Approve when the listing looks accurate. Open the editor below only if you need to fix
+          something for the provider.
+        </p>
         <KfAdminListingQuickActions
           listingId={listing.id}
           featured={listing.featured}
           kasiVerified={listing.kasiVerified}
+          reviewLayout
         />
       </section>
 
+      <section className="kf-admin-listings-detail__snapshot" aria-labelledby="listing-snapshot">
+        <h4 id="listing-snapshot" className="kf-admin-listings-detail__section-title">
+          Listing snapshot
+        </h4>
+        <p className="text-sm leading-relaxed whitespace-pre-wrap">{listing.description}</p>
+        <ul className="kf-admin-listings-detail__snapshot-list">
+          <li>
+            <strong>Services:</strong>{" "}
+            {listing.services.map((s) => s.name).join(", ") || "—"}
+          </li>
+          <li>
+            <strong>Photos:</strong> {listing.photos.length} work ·{" "}
+            {listing.profileImageUrl ? "profile set" : "no profile photo"}
+          </li>
+        </ul>
+      </section>
+
       <details className="kf-admin-details kf-admin-listings-detail__accordion">
-        <summary>Listing copy & details</summary>
-        <p className="mt-3 whitespace-pre-wrap text-sm leading-relaxed">{listing.description}</p>
-        <dl className="mt-4 grid gap-2 text-sm sm:grid-cols-2">
+        <summary>More details (contact & metrics)</summary>
+        <dl className="mt-3 grid gap-2 text-sm sm:grid-cols-2">
           <div>
             <dt className="font-medium">Phone</dt>
             <dd>{listing.phone}</dd>
@@ -167,9 +188,9 @@ export async function KfAdminListingsDetail({ data, categories }: Props) {
         </details>
       ) : null}
 
-      <section className="kf-admin-listings-detail__editor">
-        <h4 className="kf-admin-listings-detail__section-title">Edit listing (admin)</h4>
-        <p className="mb-4 text-sm text-[var(--kf-muted)]">
+      <details className="kf-admin-listings-detail__editor-panel kf-admin-details">
+        <summary className="kf-admin-listings-detail__editor-summary">Edit listing fields (admin)</summary>
+        <p className="mb-4 mt-3 text-sm text-[var(--kf-muted)]">
           Uses the provider editor with lifecycle preserved. Each field change is recorded in the admin audit
           log (separate from listing assistance).
         </p>
@@ -184,7 +205,7 @@ export async function KfAdminListingsDetail({ data, categories }: Props) {
           userEmail={listing.user.email}
           adminEdit={{ listingId: listing.id }}
         />
-      </section>
+      </details>
     </div>
   );
 }
