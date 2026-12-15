@@ -88,7 +88,7 @@ export default async function KasiFindProviderPage({ params }: Props) {
   const sessionUser = await getKasiFindSessionUser();
   const resolved = await resolveProviderListingPage(id, sessionUser?.id ?? null);
   if (!resolved) notFound();
-  const { listing, ownerPreview } = resolved;
+  const { listing, ownerPreview, viewerIsOwner } = resolved;
 
   const serviceHint = listing.services[0]?.name;
   const waPhone = (listing.whatsapp || listing.phone || "").trim();
@@ -171,6 +171,7 @@ export default async function KasiFindProviderPage({ params }: Props) {
         hoursNote={listing.hoursNote}
         map={listing.map}
         ownerPreview={ownerPreview}
+        viewerIsOwner={viewerIsOwner}
         averageRating={listing.averageRating}
         reviewCount={listing.reviewCount}
         kasiVerified={listing.kasiVerified}
