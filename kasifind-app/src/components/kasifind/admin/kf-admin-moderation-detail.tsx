@@ -168,6 +168,7 @@ export async function KfAdminModerationDetail({ tab, itemId }: Props) {
           listingId={listing.id}
           featured={listing.featured}
           kasiVerified={listing.kasiVerified}
+          reviewLayout
         />
         <Link
           href={buildAdminListingsDetailHref(listing.id, {})}

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState, useTransition } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, useTransition } from "react";
 import { ArrowLeft, ArrowRight, Camera, Loader2 } from "lucide-react";
 import {
   kfAddListingPhoto,
@@ -80,22 +80,23 @@ const LAST_STEP = LISTING_FORM_STEPS.length - 1;
 
 const ADMIN_MOBILE_MQ = "(max-width: 1023px)";
 
+function subscribeAdminMobileMq(onStoreChange: () => void) {
+  const mq = window.matchMedia(ADMIN_MOBILE_MQ);
+  mq.addEventListener("change", onStoreChange);
+  return () => mq.removeEventListener("change", onStoreChange);
+}
+
+function getAdminMobileMqSnapshot() {
+  return window.matchMedia(ADMIN_MOBILE_MQ).matches;
+}
+
 function useAdminMobileUnfold(adminEmbedded: boolean) {
-  const [unfold, setUnfold] = useState(false);
-
-  useEffect(() => {
-    if (!adminEmbedded) {
-      setUnfold(false);
-      return undefined;
-    }
-    const mq = window.matchMedia(ADMIN_MOBILE_MQ);
-    const sync = () => setUnfold(mq.matches);
-    sync();
-    mq.addEventListener("change", sync);
-    return () => mq.removeEventListener("change", sync);
-  }, [adminEmbedded]);
-
-  return unfold;
+  const isAdminMobile = useSyncExternalStore(
+    subscribeAdminMobileMq,
+    getAdminMobileMqSnapshot,
+    () => false
+  );
+  return adminEmbedded && isAdminMobile;
 }
 
 function stepPanelClass(active: boolean) {
@@ -853,6 +854,23 @@ export function KfListingForm({
             </div>
           ) : null}
         </section>
+        {adminEmbedded && adminMobileUnfold ? (
+          <div className="kf-admin-embedded-save-bar">
+            <button type="submit" className="kf-btn kf-btn-primary w-full min-h-[2.75rem]" disabled={formBusy}>
+              {pending ? (
+                <>
+                  <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
+                  Saving…
+                </>
+              ) : (
+                "Save listing changes"
+              )}
+            </button>
+            <p className="kf-admin-embedded-save-hint">
+              Saves edits for the provider. Use Approve above when the listing is ready to go live.
+            </p>
+          </div>
+        ) : null}
         </form>
       </div>
 
