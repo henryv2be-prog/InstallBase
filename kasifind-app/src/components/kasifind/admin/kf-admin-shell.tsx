@@ -32,7 +32,7 @@ export function KfAdminShell({ children, unreadNotificationCount = 0 }: Props) {
             Manage providers, listings, and community activity.
           </p>
         </div>
-        <div className="flex shrink-0 flex-wrap items-center gap-2">
+        <div className="kf-admin-shell__header-actions flex shrink-0 flex-wrap items-center gap-2">
           <Link href="/admin/notifications" className="kf-btn kf-btn-outline relative text-sm">
             Alerts
             {unreadNotificationCount > 0 ? (

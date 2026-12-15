@@ -20,16 +20,20 @@ export type ListingImageVariantHealth = {
   originalsMissing: number;
   withRequiredVariants: number;
   withoutVariants: number;
+  /** Up to 12 stored paths still missing w400 or w800 (for admin troubleshooting). */
+  needingVariantPaths: string[];
 };
 
 export type ListingImageBackfillBatchResult = {
   processed: number;
   generatedVariantFiles: number;
   skippedVariantFiles: number;
+  /** Paths still missing w400 or w800 after this batch. */
   errors: number;
   lastPath: string | null;
   hasMore: boolean;
   errorSamples: string[];
+  failedPaths: string[];
 };
 
 export async function listListingImageUploadPaths(): Promise<string[]> {
@@ -86,12 +90,16 @@ export async function getListingImageVariantHealth(): Promise<ListingImageVarian
   let originalsOnDisk = 0;
   let originalsMissing = 0;
   let withRequiredVariants = 0;
+  const needingVariantPaths: string[] = [];
 
   for (const storedPath of paths) {
     const onDisk = await originalFileExists(uploadDir, storedPath);
     if (onDisk) originalsOnDisk += 1;
     else originalsMissing += 1;
-    if (onDisk && (await hasRequiredVariants(uploadDir, storedPath))) withRequiredVariants += 1;
+    if (!onDisk) continue;
+    const complete = await hasRequiredVariants(uploadDir, storedPath);
+    if (complete) withRequiredVariants += 1;
+    else if (needingVariantPaths.length < 12) needingVariantPaths.push(storedPath);
   }
 
   const withoutVariants = Math.max(0, originalsOnDisk - withRequiredVariants);
@@ -104,6 +112,7 @@ export async function getListingImageVariantHealth(): Promise<ListingImageVarian
     originalsMissing,
     withRequiredVariants,
     withoutVariants,
+    needingVariantPaths,
   };
 }
 
@@ -120,6 +129,7 @@ export async function runListingImageVariantBackfillBatch(input: {
       lastPath: null,
       hasMore: false,
       errorSamples: ["KASIFIND_IMAGE_VARIANTS is disabled."],
+      failedPaths: [],
     };
   }
 
@@ -136,6 +146,7 @@ export async function runListingImageVariantBackfillBatch(input: {
   let skippedVariantFiles = 0;
   let errors = 0;
   const errorSamples: string[] = [];
+  const failedPaths: string[] = [];
   let lastPath: string | null = null;
 
   for (const storedPath of batch) {
@@ -146,18 +157,28 @@ export async function runListingImageVariantBackfillBatch(input: {
     const exists = await originalFileExists(uploadDir, storedPath);
     if (!exists) {
       errors += 1;
-      if (errorSamples.length < 5) errorSamples.push(`Missing original: ${storedPath}`);
+      failedPaths.push(storedPath);
+      if (errorSamples.length < 8) errorSamples.push(`Missing original on disk: ${storedPath}`);
       continue;
     }
 
     const result = await generateListingImageVariants(uploadDir, filename, { skipExisting: true });
     generatedVariantFiles += result.generated.length;
     skippedVariantFiles += result.skipped.length;
-    if (result.errors.length > 0) {
-      errors += result.errors.length;
+
+    const requiredOk = await hasRequiredVariants(uploadDir, storedPath);
+    if (!requiredOk) {
+      errors += 1;
+      failedPaths.push(storedPath);
+      const detail =
+        result.errors.length > 0
+          ? result.errors.map((e) => `${e.variant}: ${e.message}`).join("; ")
+          : "w400 or w800 still missing after encode (check file format or permissions).";
+      if (errorSamples.length < 8) errorSamples.push(`${storedPath} — ${detail}`);
+    } else if (result.errors.length > 0) {
       for (const err of result.errors) {
-        if (errorSamples.length < 5) {
-          errorSamples.push(`${err.variant}: ${err.message}`);
+        if (errorSamples.length < 8) {
+          errorSamples.push(`${storedPath} (optional w1400): ${err.variant}: ${err.message}`);
         }
       }
     }
@@ -172,6 +193,7 @@ export async function runListingImageVariantBackfillBatch(input: {
     lastPath,
     hasMore: nextIndex < queue.length,
     errorSamples,
+    failedPaths,
   };
 }
 

@@ -17,6 +17,7 @@ export function KfAdminImageVariantPanel({ initialHealth, disabled }: Props) {
   const [health, setHealth] = useState<ListingImageVariantHealth | null>(initialHealth);
   const [afterPath, setAfterPath] = useState<string | null>(null);
   const [lastMessage, setLastMessage] = useState<string | null>(null);
+  const [errorSamples, setErrorSamples] = useState<string[]>([]);
   const [pending, startTransition] = useTransition();
 
   const refreshHealth = useCallback(() => {
@@ -30,6 +31,7 @@ export function KfAdminImageVariantPanel({ initialHealth, disabled }: Props) {
     if (afterPath) formData.set("afterPath", afterPath);
     startTransition(async () => {
       setLastMessage(null);
+      setErrorSamples([]);
       const res = await kfAdminBackfillListingImageVariants(formData);
       if ("error" in res && res.error) {
         setLastMessage(res.error);
@@ -43,10 +45,15 @@ export function KfAdminImageVariantPanel({ initialHealth, disabled }: Props) {
         `${r.generatedVariantFiles} new variant files written.`,
       ];
       if (r.skippedVariantFiles > 0) parts.push(`${r.skippedVariantFiles} already existed.`);
-      if (r.errors > 0) parts.push(`${r.errors} error(s).`);
+      if (r.errors > 0) parts.push(`${r.errors} photo(s) still missing w400/w800.`);
       if (r.hasMore) parts.push("Run again to continue.");
-      else parts.push("Backfill queue complete for referenced uploads.");
+      else if (!r.hasMore && r.errors > 0) {
+        parts.push("Batch finished — re-upload or replace the files listed below.");
+      } else if (!r.hasMore && r.errors === 0) {
+        parts.push("Backfill queue complete for referenced uploads.");
+      }
       setLastMessage(parts.join(" "));
+      setErrorSamples(r.errorSamples ?? []);
       refreshHealth();
     });
   };
@@ -89,6 +96,23 @@ export function KfAdminImageVariantPanel({ initialHealth, disabled }: Props) {
             {health.referencedOriginals} unique paths in the database · {health.withoutVariants} need
             variants · {health.originalsMissing} missing originals on disk
           </p>
+          {health.needingVariantPaths.length > 0 ? (
+            <details className="mt-2 text-xs text-[var(--kf-muted)]">
+              <summary className="cursor-pointer font-medium text-[var(--kf-charcoal)]">
+                Paths still missing w400/w800 ({health.withoutVariants})
+              </summary>
+              <ul className="mt-1 max-h-28 overflow-auto pl-4 list-disc">
+                {health.needingVariantPaths.map((p) => (
+                  <li key={p} className="break-all">
+                    {p}
+                  </li>
+                ))}
+              </ul>
+              {health.withoutVariants > health.needingVariantPaths.length ? (
+                <p className="mt-1">…and {health.withoutVariants - health.needingVariantPaths.length} more.</p>
+              ) : null}
+            </details>
+          ) : null}
           {!health.variantsEnabled ? (
             <p className="text-[var(--kf-muted)]">
               Upload-time variants are disabled (KASIFIND_IMAGE_VARIANTS). New uploads will not get WebP
@@ -143,6 +167,15 @@ export function KfAdminImageVariantPanel({ initialHealth, disabled }: Props) {
         <p className="mt-2 text-sm text-[var(--kf-muted)]" role="status">
           {lastMessage}
         </p>
+      ) : null}
+      {errorSamples.length > 0 ? (
+        <ul className="mt-2 space-y-1 text-xs text-[var(--kf-muted)]" aria-label="Backfill errors">
+          {errorSamples.map((line) => (
+            <li key={line} className="break-all rounded-md bg-[var(--kf-stone)] px-2 py-1">
+              {line}
+            </li>
+          ))}
+        </ul>
       ) : null}
     </section>
   );
