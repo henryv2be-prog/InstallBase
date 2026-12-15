@@ -1367,11 +1367,6 @@ html[data-kf-home-search-pinned="true"] .kf-header--with-listing-count {
   z-index: 1;
 }
 
-/* Homepage LCP: first visible slide on priority cards paints immediately; later slides keep crossfade. */
-.kf-provider-card-gallery--priority .kf-provider-card-gallery__img.is-active {
-  transition-property: transform;
-}
-
 /* PSI may attribute LCP before hydration adds .is-active — keep the eager cover frame visible. */
 .kf-provider-card-gallery--priority:not(:has(.is-active))
   .kf-provider-card-gallery__img[fetchpriority="high"] {
