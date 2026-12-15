@@ -8503,6 +8503,44 @@ body.kf-listing-flow-active .kf-classic-wizard-body {
   border-radius: var(--kf-radius-md);
 }
 
+/* Four tabs — share row width on narrow phones so Reviews stays on-screen */
+@media (max-width: 639px) {
+  .kf-listing-tabs-scroll {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.15rem;
+    overflow-x: visible;
+    touch-action: pan-y;
+    padding: 0.35rem 0.4rem 0;
+    scroll-padding-inline: 0.4rem;
+  }
+
+  .kf-listing-tab {
+    flex: none;
+    width: 100%;
+    min-width: 0;
+    justify-content: center;
+    padding: 0.32rem 0.15rem;
+    font-size: 0.7rem;
+    gap: 0.2rem;
+    min-height: 2.35rem;
+  }
+
+  .kf-listing-tab > span:first-of-type {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 100%;
+  }
+
+  .kf-listing-tab-count {
+    min-width: 1.05rem;
+    padding: 0.05rem 0.28rem;
+    font-size: 0.62rem;
+    flex-shrink: 0;
+  }
+}
+
 @media (min-width: 640px) {
   .kf-listing-tabs-scroll {
     gap: 0.25rem;
