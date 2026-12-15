@@ -20,6 +20,7 @@ import {
 import { validatePassword } from "@/lib/shared/auth-validation";
 import { safeRecordPlatformEvent } from "@/lib/kasifind/platform-events";
 import { reorderListingCoverPhoto } from "@/lib/kasifind/listing-photo-order";
+import { isOwnListingReviewBlocked } from "@/lib/kasifind/review-submit-guards";
 
 function dbGuard() {
   if (!isKasiFindDbConfigured()) {
@@ -267,6 +268,9 @@ export async function kfSubmitReview(formData: FormData) {
   if (!listing) return { error: "Listing not found." };
 
   const sessionUser = await getKasiFindSessionUser();
+  if (isOwnListingReviewBlocked(sessionUser?.id, listing.userId)) {
+    return { error: "You can't review your own business listing." };
+  }
 
   await kf.kfReview.create({
     data: {

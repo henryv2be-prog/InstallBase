@@ -130,14 +130,28 @@ export async function getOwnerPreviewListing(
 export async function resolveProviderListingPage(
   id: string,
   viewerUserId: string | null
-): Promise<{ listing: PublicListingView; ownerPreview: boolean } | null> {
-  const publicListing = await getPublicListing(id);
-  if (publicListing) return { listing: publicListing, ownerPreview: false };
+): Promise<{ listing: PublicListingView; ownerPreview: boolean; viewerIsOwner: boolean } | null> {
+  const kf = getKasiFindPrisma();
+  const row = await fetchListingRow(kf, { id });
+  if (!row) return null;
 
-  if (!viewerUserId) return null;
+  const viewerIsOwner = viewerUserId != null && row.userId === viewerUserId;
+  const isPublic = row.status === "PUBLISHED" && row.moderationStatus === "APPROVED";
 
-  const ownerListing = await getOwnerPreviewListing(id, viewerUserId);
-  if (!ownerListing) return null;
+  if (isPublic) {
+    return {
+      listing: await toPublicListingView(row),
+      ownerPreview: false,
+      viewerIsOwner,
+    };
+  }
 
-  return { listing: ownerListing, ownerPreview: true };
+  if (!viewerIsOwner) return null;
+  if (row.status !== "DRAFT" && row.status !== "PUBLISHED") return null;
+
+  return {
+    listing: await toPublicListingView(row),
+    ownerPreview: true,
+    viewerIsOwner: true,
+  };
 }

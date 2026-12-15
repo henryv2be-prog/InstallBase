@@ -26,6 +26,7 @@ export type KfListingPublicContentProps = {
   hoursNote: string | null;
   map: PublicMapLocation | null;
   ownerPreview: boolean;
+  viewerIsOwner?: boolean;
   averageRating?: number | null;
   reviewCount?: number;
   kasiVerified?: boolean;
@@ -60,6 +61,7 @@ export function KfListingPublicContent({
   hoursNote,
   map,
   ownerPreview,
+  viewerIsOwner = ownerPreview,
   averageRating = null,
   reviewCount = 0,
   kasiVerified = false,
@@ -115,7 +117,7 @@ export function KfListingPublicContent({
       <KfListingDetailTabs
         listingId={listingId}
         displayName={displayName}
-        ownerPreview={ownerPreview}
+        viewerIsOwner={viewerIsOwner}
         description={description}
         categories={categories}
         services={services}

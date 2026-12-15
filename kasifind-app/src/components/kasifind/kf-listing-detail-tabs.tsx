@@ -21,10 +21,13 @@ type PhotoRow = {
   alt: string;
 };
 
+const OWN_LISTING_REVIEW_MESSAGE = "You can't review your own business listing.";
+
 type Props = {
   listingId: string;
   displayName: string;
-  ownerPreview: boolean;
+  /** Signed-in viewer owns this listing (includes published live listings). */
+  viewerIsOwner: boolean;
   description: string;
   categories: { slug: string; name: string }[];
   services: { name: string }[];
@@ -63,7 +66,7 @@ function hashForTab(tab: KfListingDetailTab): string {
 export function KfListingDetailTabs({
   listingId,
   displayName,
-  ownerPreview,
+  viewerIsOwner,
   description,
   categories,
   services,
@@ -251,10 +254,8 @@ export function KfListingDetailTabs({
               ))
             )}
           </ul>
-          {ownerPreview ? (
-            <p className="mt-4 text-sm text-[var(--kf-muted)]">
-              Reviews open once your listing is live for everyone.
-            </p>
+          {viewerIsOwner ? (
+            <p className="mt-4 text-sm text-[var(--kf-muted)]">{OWN_LISTING_REVIEW_MESSAGE}</p>
           ) : (
             <KfReviewForm listingId={listingId} />
           )}
