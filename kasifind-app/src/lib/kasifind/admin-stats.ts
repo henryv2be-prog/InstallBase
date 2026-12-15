@@ -3,6 +3,7 @@ import { kfDateKeyInSast } from "@/lib/kasifind/format-datetime";
 import { getKasiFindPrisma } from "@/lib/kasifind/prisma";
 import { isListingClickEvent } from "@/lib/kasifind/analytics";
 import { withAnalyticsAudience } from "@/lib/kasifind/analytics-audience";
+import { aggregatePwaUsageFromEvents } from "@/lib/kasifind/pwa-analytics";
 
 function daysAgo(n: number) {
   const d = new Date();
@@ -206,6 +207,39 @@ export async function getAdminDashboardStats() {
   const contactRate =
     totalViews > 0 ? Math.round((totalClicks / totalViews) * 1000) / 10 : 0;
 
+  const pwaEventSelect = {
+    eventType: true as const,
+    visitorId: true as const,
+    createdAt: true as const,
+  };
+
+  const [pwaEvents7, pwaEvents30, pwaEventsAll] = await Promise.all([
+    kf.kfAnalyticsEvent.findMany({
+      where: withAnalyticsAudience({
+        eventType: { in: ["PWA_INSTALL_CONFIRMED", "PWA_STANDALONE_SESSION"] },
+        createdAt: { gte: weekAgo },
+      }),
+      select: pwaEventSelect,
+    }),
+    kf.kfAnalyticsEvent.findMany({
+      where: withAnalyticsAudience({
+        eventType: { in: ["PWA_INSTALL_CONFIRMED", "PWA_STANDALONE_SESSION"] },
+        createdAt: { gte: monthAgo },
+      }),
+      select: pwaEventSelect,
+    }),
+    kf.kfAnalyticsEvent.findMany({
+      where: withAnalyticsAudience({
+        eventType: { in: ["PWA_INSTALL_CONFIRMED", "PWA_STANDALONE_SESSION"] },
+      }),
+      select: pwaEventSelect,
+    }),
+  ]);
+
+  const pwaUsage7 = aggregatePwaUsageFromEvents(pwaEvents7);
+  const pwaUsage30 = aggregatePwaUsageFromEvents(pwaEvents30);
+  const pwaUsageAll = aggregatePwaUsageFromEvents(pwaEventsAll);
+
   return {
     generatedAt: now.toISOString(),
     cards: {
@@ -233,6 +267,17 @@ export async function getAdminDashboardStats() {
       anonymousClicks,
       profileOpenRate,
       contactRate,
+      pwa: {
+        confirmedInstalls7: pwaUsage7.confirmedInstalls,
+        confirmedInstalls30: pwaUsage30.confirmedInstalls,
+        confirmedInstallsAll: pwaUsageAll.confirmedInstalls,
+        standaloneSessions7: pwaUsage7.standaloneSessions,
+        standaloneSessions30: pwaUsage30.standaloneSessions,
+        uniqueStandaloneVisitors7: pwaUsage7.uniqueStandaloneVisitors,
+        returningStandaloneVisitors7: pwaUsage7.returningStandaloneVisitors,
+        uniqueStandaloneVisitors30: pwaUsage30.uniqueStandaloneVisitors,
+        returningStandaloneVisitors30: pwaUsage30.returningStandaloneVisitors,
+      },
     },
     charts: {
       dailySeries,

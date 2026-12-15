@@ -10,7 +10,9 @@ export type ClientAnalyticsEvent =
   | "LISTING_NEARBY_SECTION_VIEW"
   | "LISTING_DISCOVERY_CLICK"
   | "SEARCH"
-  | "CATEGORY_BROWSE";
+  | "CATEGORY_BROWSE"
+  | "PWA_INSTALL_CONFIRMED"
+  | "PWA_STANDALONE_SESSION";
 
 export function trackKfEvent(
   eventType: ClientAnalyticsEvent,

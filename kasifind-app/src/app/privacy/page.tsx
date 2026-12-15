@@ -76,6 +76,12 @@ export default function PrivacyPage() {
           region label supplied by the app; listing and category identifiers where relevant.
         </li>
         <li>
+          <strong>PWA install and app usage</strong> — when you install KasiFind to your home screen or
+          open the installed app, we may record a confirmed install (supported browsers only), when the
+          installed app starts a new session, and a coarse device platform label (for example Android, iOS
+          or desktop). We do not store your full browser user-agent string for this.
+        </li>
+        <li>
           <strong>Anonymous visitor identifier</strong> — a random ID in an httpOnly cookie (
           <code>kf_vid</code>) used to correlate analytics events before or without sign-in.
         </li>

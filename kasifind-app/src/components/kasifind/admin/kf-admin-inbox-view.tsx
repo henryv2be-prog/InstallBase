@@ -8,6 +8,7 @@ import {
   ListChecks,
   Megaphone,
   ShieldAlert,
+  Smartphone,
 } from "lucide-react";
 import { KfAdminCharts } from "@/components/kasifind/kf-admin-charts";
 import { KfAdminInboxActivityPanel } from "@/components/kasifind/admin/kf-admin-inbox-activity-panel";
@@ -285,6 +286,39 @@ export function KfAdminInboxView({
             <ShieldAlert className="h-4 w-4" aria-hidden />
             <span>
               <strong>{stats.cards.clicksLast7.toLocaleString()}</strong> contact taps
+            </span>
+          </li>
+        </ul>
+        <h4 className="kf-admin-inbox-panel__title mt-4 text-sm font-semibold">Installed app (7 days)</h4>
+        <p className="mb-2 text-xs text-[var(--kf-muted)]">
+          Product routes only. Installs are confirmed on Android/desktop Chrome; iOS usage is counted
+          via standalone sessions.
+        </p>
+        <ul className="kf-admin-inbox-pulse">
+          <li>
+            <Smartphone className="h-4 w-4" aria-hidden />
+            <span>
+              <strong>{stats.cards.pwa.confirmedInstalls7.toLocaleString()}</strong> confirmed installs
+            </span>
+          </li>
+          <li>
+            <Smartphone className="h-4 w-4" aria-hidden />
+            <span>
+              <strong>{stats.cards.pwa.standaloneSessions7.toLocaleString()}</strong> standalone sessions
+            </span>
+          </li>
+          <li>
+            <Smartphone className="h-4 w-4" aria-hidden />
+            <span>
+              <strong>{stats.cards.pwa.uniqueStandaloneVisitors7.toLocaleString()}</strong> standalone
+              visitors
+            </span>
+          </li>
+          <li>
+            <Smartphone className="h-4 w-4" aria-hidden />
+            <span>
+              <strong>{stats.cards.pwa.returningStandaloneVisitors7.toLocaleString()}</strong> returning
+              standalone visitors
             </span>
           </li>
         </ul>
