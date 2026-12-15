@@ -3546,6 +3546,12 @@ html[data-kf-home-search-pinned="true"] .kf-header--with-listing-count {
   .kf-admin-shell__header {
     flex-direction: column;
     align-items: stretch;
+    justify-content: flex-start;
+  }
+
+  /* Column flex: 12rem basis applies to height and created a large empty gap. */
+  .kf-admin-shell__header-main {
+    flex: 0 0 auto;
   }
 
   .kf-admin-shell__header-actions {
@@ -9063,8 +9069,12 @@ main.admin-main:has(.kf-activity-map-page) {
 
   .kf-admin-hero--compact-mobile .kf-admin-hero-title {
     font-size: 1.15rem;
+    margin-top: 0.15rem;
   }
 
+  .kf-admin-hero--compact-mobile .kf-admin-hero-kicker {
+    line-height: 1.2;
+  }
 }
 
 /* Admin embedded listing editor: normal page scroll (not full-viewport wizard) */
