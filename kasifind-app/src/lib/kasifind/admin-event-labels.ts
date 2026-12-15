@@ -21,6 +21,10 @@ export function formatAdminEventTypeLabel(eventType: KfAnalyticsEventType): stri
       return "Search";
     case "CATEGORY_BROWSE":
       return "Category browse";
+    case "PWA_INSTALL_CONFIRMED":
+      return "PWA install (confirmed)";
+    case "PWA_STANDALONE_SESSION":
+      return "PWA standalone session";
     default: {
       const _exhaustive: never = eventType;
       return String(_exhaustive).replace(/_/g, " ");

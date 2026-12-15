@@ -76,6 +76,14 @@ export default function PrivacyPage() {
           region label supplied by the app; listing and category identifiers where relevant.
         </li>
         <li>
+          <strong>PWA install and app usage</strong> — on Chromium browsers (such as Android Chrome and
+          desktop Chrome), we may record a <strong>confirmed install</strong> when the browser reports a
+          successful add-to-home-screen or install. On other platforms (including iOS Safari), we do not
+          receive a confirmed install signal; we only record an <strong>inferred</strong> standalone app
+          session when you open KasiFind from your home screen. We also record a coarse device platform
+          label (Android, iOS or desktop), not your full browser user-agent string.
+        </li>
+        <li>
           <strong>Anonymous visitor identifier</strong> — a random ID in an httpOnly cookie (
           <code>kf_vid</code>) used to correlate analytics events before or without sign-in.
         </li>

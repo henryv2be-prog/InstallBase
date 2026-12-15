@@ -32,6 +32,9 @@ test("privacy page references actual cookies and POPIA caveat", () => {
   assert.match(text, /Information Officer/);
   assert.match(text, /KF_SUPPORT_EMAIL/);
   assert.equal(KF_SUPPORT_EMAIL, "henry@dsiprojects.co.za");
+  assert.match(text, /confirmed install/i);
+  assert.match(text, /inferred/i);
+  assert.match(text, /iOS Safari/i);
 });
 
 test("contact support links are clickable formats", () => {
