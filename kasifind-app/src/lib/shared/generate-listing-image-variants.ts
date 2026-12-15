@@ -7,6 +7,16 @@ import {
 } from "@/lib/kasifind/listing-image-variants";
 
 const WEBP_QUALITY = 82;
+/** ~16k × 16k — avoids sharp abort on huge uploads while supporting normal photos. */
+const SHARP_MAX_INPUT_PIXELS = 268_402_689;
+
+function openListingSource(sourcePath: string) {
+  return sharp(sourcePath, {
+    limitInputPixels: SHARP_MAX_INPUT_PIXELS,
+    failOn: "none",
+    animated: false,
+  });
+}
 
 export type GenerateListingImageVariantsResult = {
   generated: string[];
@@ -35,7 +45,7 @@ export async function generateListingImageVariants(
 
   let metadata: sharp.Metadata;
   try {
-    metadata = await sharp(sourcePath).metadata();
+    metadata = await openListingSource(sourcePath).metadata();
   } catch (err) {
     const message = err instanceof Error ? err.message : "Could not read image";
     errors.push({ variant: originalFilename, message });
@@ -66,7 +76,7 @@ export async function generateListingImageVariants(
     }
 
     try {
-      await sharp(sourcePath)
+      await openListingSource(sourcePath)
         .rotate()
         .resize({ width, withoutEnlargement: true })
         .webp({ quality: WEBP_QUALITY, effort: 4 })
