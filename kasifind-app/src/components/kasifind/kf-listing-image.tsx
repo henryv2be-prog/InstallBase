@@ -72,7 +72,8 @@ export function KfListingImage({
   onLoad,
 }: Props) {
   const originalSrc = src.trim();
-  const origin = typeof window !== "undefined" ? window.location.origin : null;
+  /** Site-relative `/uploads/...` URLs so SSR HTML matches hydration (shared links / cold load). */
+  const origin: string | null = null;
   const { ref, shouldLoad } = useShouldLoadImage(priority);
   const [useResponsive, setUseResponsive] = useState(true);
   const [retryCount, setRetryCount] = useState(0);
