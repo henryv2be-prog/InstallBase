@@ -1,5 +1,6 @@
 import type { Prisma } from "@/generated/prisma/client";
 import { effectiveSearchTokens, searchNeedlesForToken } from "@/lib/kasifind/search-normalize";
+import { SEARCH_SUBSTRING_MIN_LEN } from "@/lib/kasifind/search-word-match";
 
 /** Published listings in public search, browse, SEO hubs, and listing count. */
 export const PUBLISHED_DISCOVERY_LISTING_WHERE = {
@@ -9,10 +10,13 @@ export const PUBLISHED_DISCOVERY_LISTING_WHERE = {
 };
 
 function needleOrField(needle: string): Prisma.KfProviderListingWhereInput {
+  const allowDescriptionSubstring = needle.length >= SEARCH_SUBSTRING_MIN_LEN;
   return {
     OR: [
       { displayName: { contains: needle, mode: "insensitive" } },
-      { description: { contains: needle, mode: "insensitive" } },
+      ...(allowDescriptionSubstring
+        ? [{ description: { contains: needle, mode: "insensitive" as const } }]
+        : []),
       { locationLabel: { contains: needle, mode: "insensitive" } },
       {
         services: {

@@ -1,7 +1,9 @@
+import { searchNeedlesForToken } from "@/lib/kasifind/search-normalize";
 import {
-  foldedFieldIncludes,
-  searchNeedlesForToken,
-} from "@/lib/kasifind/search-normalize";
+  classifyNeedleInField,
+  fieldMatchTier,
+  fieldMatchesSearchNeedle,
+} from "@/lib/kasifind/search-word-match";
 
 export type ListingSearchFields = {
   displayName: string;
@@ -40,18 +42,25 @@ function bestTierForToken(
     if (tier > best) best = tier;
   };
 
-  for (const needle of needles) {
-    if (foldedFieldIncludes(fields.displayName, needle)) bump(RELEVANCE_TIER.businessName);
-    for (const s of fields.services) {
-      if (foldedFieldIncludes(s.name, needle)) bump(RELEVANCE_TIER.serviceName);
-      if (foldedFieldIncludes(s.keywords, needle)) bump(RELEVANCE_TIER.serviceKeyword);
+  const scoreField = (text: string, baseTier: number) => {
+    for (const needle of needles) {
+      if (!fieldMatchesSearchNeedle(text, needle)) continue;
+      const kind = classifyNeedleInField(text, needle);
+      const score = Math.round((baseTier * fieldMatchTier(kind)) / 100);
+      bump(score);
     }
-    if (foldedFieldIncludes(fields.description, needle)) bump(RELEVANCE_TIER.description);
-    for (const c of fields.categories) {
-      if (foldedFieldIncludes(c.name, needle)) bump(RELEVANCE_TIER.category);
-    }
-    if (foldedFieldIncludes(fields.locationLabel, needle)) bump(RELEVANCE_TIER.location);
+  };
+
+  scoreField(fields.displayName, RELEVANCE_TIER.businessName);
+  for (const s of fields.services) {
+    scoreField(s.name, RELEVANCE_TIER.serviceName);
+    scoreField(s.keywords, RELEVANCE_TIER.serviceKeyword);
   }
+  scoreField(fields.description, RELEVANCE_TIER.description);
+  for (const c of fields.categories) {
+    scoreField(c.name, RELEVANCE_TIER.category);
+  }
+  scoreField(fields.locationLabel, RELEVANCE_TIER.location);
 
   return best;
 }
