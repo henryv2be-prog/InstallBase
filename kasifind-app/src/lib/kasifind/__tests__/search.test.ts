@@ -77,6 +77,17 @@ test("plural handling gates / gate", () => {
   assert.ok(!needles.includes("gat"), "gat must not match inside Negative");
 });
 
+test("ider does not match provider description", () => {
+  const providerListing = {
+    displayName: "SJE CREDIT SOLUTIONS PTY",
+    description: "We are a trusted credit provider helping clients in Durban.",
+    locationLabel: "Queensburgh, Durban",
+    services: [{ name: "Debt review", keywords: "credit" }],
+    categories: [{ name: "Professional and business services" }],
+  };
+  assert.equal(listingMatchesSearchTokens(providerListing, ["ider"]), false);
+});
+
 test("gates query does not match credit listing via Negative substring", () => {
   const sjeCredit = {
     displayName: "SJE CREDIT SOLUTIONS PTY",
@@ -118,8 +129,9 @@ test("empty query matches any listing", () => {
   assert.equal(listingMatchesSearchTokens(johnsWelding, []), true);
 });
 
-test("single-character token can match", () => {
-  assert.equal(listingMatchesSearchTokens(gasSupplier, ["g"]), true);
+test("short token uses word rules not arbitrary substrings", () => {
+  assert.equal(listingMatchesSearchTokens(gasSupplier, ["gas"]), true);
+  assert.equal(listingMatchesSearchTokens(gasSupplier, ["g"]), false);
 });
 
 test("relevance ranks service above unrelated featured proximity", () => {

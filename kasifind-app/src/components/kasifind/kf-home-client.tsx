@@ -27,6 +27,7 @@ import {
 import { useDiscoveryScrollRestore } from "@/components/kasifind/use-discovery-scroll-restore";
 import { scheduleScrollDiscoveryToTop } from "@/lib/kasifind/discovery-scroll";
 import { useHomeSearchBarPin } from "@/components/kasifind/use-home-search-bar-pin";
+import { KfSearchAutocomplete } from "@/components/kasifind/kf-search-autocomplete";
 import {
   DISCOVERY_RADIUS_CHIPS_KM,
   formatDiscoveryResultsSubtitle,
@@ -53,6 +54,8 @@ import {
   markHomeLandingVeilPlayed,
   shouldPlayHomeLandingVeil,
 } from "@/lib/kasifind/category-flash-intro";
+
+const KF_HOME_SEARCH_INPUT_ID = "kf-home-search-input";
 
 const DEFAULT_CENTER = { lat: -26.2041, lng: 28.0473 };
 const BROWSE_LOCATION_LABEL = "Browsing all areas";
@@ -723,9 +726,10 @@ export function KfHomeClient({
             areaHint={manualAreaHint}
             onSelect={handleScopeSelect}
           />
-          <div className="kf-search-shell kf-search-shell--home-row">
+          <div className="kf-search-shell kf-search-shell--home-row kf-search-shell--suggest">
             <Search className="h-5 w-5 shrink-0 text-[var(--kf-forest)]" aria-hidden />
             <input
+              id={KF_HOME_SEARCH_INPUT_ID}
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
@@ -734,6 +738,16 @@ export function KfHomeClient({
               autoComplete="off"
               enterKeyHint="search"
               aria-label="Search for a service"
+              aria-autocomplete="list"
+            />
+            <KfSearchAutocomplete
+              query={query}
+              enabled={dbConfigured && !loading}
+              inputId={KF_HOME_SEARCH_INPUT_ID}
+              onSelect={(q) => {
+                setQuery(q);
+                void runSearch({ preferAutoExpand: true, query: q });
+              }}
             />
             {query ? (
               <button

@@ -1,4 +1,5 @@
 import { intentNeedlesForToken } from "@/lib/kasifind/search-intent";
+import { extraTokensFromProblemQuery } from "@/lib/kasifind/search-problem-phrases";
 
 /** Fold text for substring matching (case, apostrophes, light punctuation). */
 export function foldSearchText(value: string): string {
@@ -116,7 +117,10 @@ export function tokenizeSearchQuery(query: string): string[] {
 
 /** Tokens used for DB filters and relevance (drops filler words). */
 export function effectiveSearchTokens(query: string): string[] {
-  return tokenizeSearchQuery(query).filter((t) => !SEARCH_STOP_WORDS.has(t));
+  const base = tokenizeSearchQuery(query).filter((t) => !SEARCH_STOP_WORDS.has(t));
+  const extra = extraTokensFromProblemQuery(query).filter((t) => !SEARCH_STOP_WORDS.has(t));
+  if (extra.length === 0) return base;
+  return [...new Set([...base, ...extra])];
 }
 
 /** All substring needles to try for one token (normalisation + plurals). */
