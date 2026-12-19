@@ -15,9 +15,22 @@ export function KfSearchAutocomplete({ query, enabled, onSelect, inputId }: Prop
   const [suggestions, setSuggestions] = useState<SearchSuggestion[]>([]);
   const [loading, setLoading] = useState(false);
   const [activeIndex, setActiveIndex] = useState(-1);
+  const [focused, setFocused] = useState(false);
+  const [dismissed, setDismissed] = useState(false);
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const abortRef = useRef<AbortController | null>(null);
-  const open = enabled && query.trim().length >= 2 && (loading || suggestions.length > 0);
+
+  const dismissPanel = useCallback(() => {
+    abortRef.current?.abort();
+    setDismissed(true);
+    setSuggestions([]);
+    setLoading(false);
+    setActiveIndex(-1);
+  }, []);
+
+  const canSuggest =
+    enabled && focused && !dismissed && query.trim().length >= 2;
+  const open = canSuggest && (loading || suggestions.length > 0);
 
   const fetchSuggestions = useCallback(async (q: string) => {
     abortRef.current?.abort();
@@ -43,10 +56,39 @@ export function KfSearchAutocomplete({ query, enabled, onSelect, inputId }: Prop
   }, []);
 
   useEffect(() => {
-    if (!enabled || query.trim().length < 2) {
-      setSuggestions([]);
-      setLoading(false);
-      setActiveIndex(-1);
+    const input = document.getElementById(inputId);
+    if (!input) return;
+
+    const onFocus = () => {
+      setFocused(true);
+      setDismissed(false);
+    };
+    const onBlur = () => {
+      setFocused(false);
+      dismissPanel();
+    };
+    const form = input.closest("form");
+    const onSubmit = () => dismissPanel();
+
+    input.addEventListener("focus", onFocus);
+    input.addEventListener("blur", onBlur);
+    form?.addEventListener("submit", onSubmit);
+
+    return () => {
+      input.removeEventListener("focus", onFocus);
+      input.removeEventListener("blur", onBlur);
+      form?.removeEventListener("submit", onSubmit);
+    };
+  }, [dismissPanel, inputId]);
+
+  useEffect(() => {
+    if (!canSuggest) {
+      if (!focused || dismissed || query.trim().length < 2) {
+        abortRef.current?.abort();
+        setSuggestions([]);
+        setLoading(false);
+        setActiveIndex(-1);
+      }
       return;
     }
     if (debounceRef.current) clearTimeout(debounceRef.current);
@@ -56,7 +98,14 @@ export function KfSearchAutocomplete({ query, enabled, onSelect, inputId }: Prop
     return () => {
       if (debounceRef.current) clearTimeout(debounceRef.current);
     };
-  }, [query, enabled, fetchSuggestions]);
+  }, [query, canSuggest, focused, dismissed, fetchSuggestions]);
+
+  useEffect(() => {
+    if (!open) return;
+    const onScroll = () => dismissPanel();
+    window.addEventListener("scroll", onScroll, { passive: true, capture: true });
+    return () => window.removeEventListener("scroll", onScroll, { capture: true });
+  }, [open, dismissPanel]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -71,15 +120,15 @@ export function KfSearchAutocomplete({ query, enabled, onSelect, inputId }: Prop
         setActiveIndex((i) => (i <= 0 ? suggestions.length - 1 : i - 1));
       } else if (e.key === "Enter" && activeIndex >= 0) {
         e.preventDefault();
+        dismissPanel();
         onSelect(suggestions[activeIndex]!.query);
       } else if (e.key === "Escape") {
-        setSuggestions([]);
-        setActiveIndex(-1);
+        dismissPanel();
       }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [open, suggestions, activeIndex, onSelect, inputId]);
+  }, [open, suggestions, activeIndex, onSelect, inputId, dismissPanel]);
 
   if (!open) return null;
 
@@ -97,7 +146,10 @@ export function KfSearchAutocomplete({ query, enabled, onSelect, inputId }: Prop
               type="button"
               className={`kf-search-suggest-item${index === activeIndex ? " is-active" : ""}`}
               onMouseDown={(e) => e.preventDefault()}
-              onClick={() => onSelect(s.query)}
+              onClick={() => {
+                dismissPanel();
+                onSelect(s.query);
+              }}
             >
               <span className="kf-search-suggest-label">{s.label}</span>
               {s.kind === "problem" ? (
