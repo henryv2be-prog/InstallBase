@@ -744,8 +744,65 @@ html[data-kf-home-search-pinned="true"] .kf-header--with-listing-count {
 }
 
 .kf-home-provider-cta {
-  padding: var(--kf-space-1) 0 0;
+  padding: var(--kf-space-3) 0 0;
+  margin-top: var(--kf-space-2);
   border-top: 1px solid color-mix(in srgb, var(--kf-border) 85%, transparent);
+}
+
+.kf-home-provider-promo-btn {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: var(--kf-touch-min);
+  font-weight: 600;
+  border-color: color-mix(in srgb, var(--kf-forest) 35%, var(--kf-border));
+  color: var(--kf-forest);
+  background: color-mix(in srgb, var(--kf-forest-soft) 55%, var(--kf-surface));
+}
+
+.kf-hero-provider-inline {
+  margin: var(--kf-space-3) 0 0;
+}
+
+.kf-hero-provider-inline-link {
+  display: inline-flex;
+  max-width: 100%;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.65rem;
+  font-size: var(--kf-text-sm);
+  font-weight: 600;
+  color: var(--kf-forest);
+  text-decoration: none;
+  border-radius: var(--kf-radius-full);
+  border: 1px solid color-mix(in srgb, var(--kf-forest) 22%, var(--kf-border));
+  background: color-mix(in srgb, var(--kf-surface) 92%, var(--kf-forest-soft));
+  min-height: var(--kf-touch-min);
+}
+
+.kf-hero-provider-inline-badge {
+  flex-shrink: 0;
+  padding: 0.1rem 0.4rem;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--kf-forest);
+  background: var(--kf-yellow-soft);
+  border-radius: var(--kf-radius-full);
+}
+
+.kf-header-mobile-list-cta {
+  margin-left: auto;
+  margin-right: 0.15rem;
+  min-height: var(--kf-touch-min);
+  padding-inline: 0.65rem;
+  font-size: var(--kf-text-sm);
+  font-weight: 600;
+  gap: 0.35rem;
+  white-space: nowrap;
 }
 
 .kf-home-provider-cta .kf-provider-listing-actions {
@@ -855,6 +912,22 @@ html[data-kf-home-search-pinned="true"] .kf-header--with-listing-count {
   .kf-home-search-sticky--pinned {
     padding-left: max(var(--kf-space-3), env(safe-area-inset-left, 0px));
     padding-right: max(var(--kf-space-3), env(safe-area-inset-right, 0px));
+  }
+
+  .kf-hero-provider-inline {
+    margin-top: var(--kf-space-2);
+  }
+
+  .kf-home-provider-cta {
+    padding-top: var(--kf-space-2);
+    margin-top: var(--kf-space-1);
+  }
+}
+
+@media (min-width: 640px) {
+  .kf-hero-provider-inline,
+  .kf-home-provider-cta {
+    display: none;
   }
 }
 

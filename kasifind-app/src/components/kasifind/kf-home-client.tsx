@@ -10,7 +10,15 @@ import {
   useState,
   type CSSProperties,
 } from "react";
-import { ChevronDown, Loader2, Search, SlidersHorizontal, Store, X } from "lucide-react";
+import {
+  ChevronDown,
+  Loader2,
+  PlusCircle,
+  Search,
+  SlidersHorizontal,
+  Store,
+  X,
+} from "lucide-react";
 import type { KfCategory, KfSearchResult } from "@/components/kasifind/types";
 import { categoryIconForSlug } from "@/components/kasifind/category-icons";
 import { KfProviderCard } from "@/components/kasifind/kf-provider-card";
@@ -115,10 +123,13 @@ function initialHomeRevealed(): boolean {
 export function KfHomeClient({
   dbConfigured,
   initialBrowseResults = [],
+  providerPromo = null,
 }: {
   dbConfigured: boolean;
   /** Server-rendered nationwide browse (SEO + first paint). */
   initialBrowseResults?: KfSearchResult[];
+  /** Recruitment CTA for visitors and providers without a listing yet. */
+  providerPromo?: { href: string; label: string } | null;
 }) {
   const hasInitialBrowse = initialBrowseResults.length > 0;
   const [location, setLocation] = useState<LocationState>({
@@ -653,6 +664,15 @@ export function KfHomeClient({
         <div className="kf-hero-bg" aria-hidden />
         <p className="kf-hero-kicker">Find local. Support local. Grow local.</p>
         <h1 className="kf-hero-title">Your next great local find is closer than you think.</h1>
+        {providerPromo ? (
+          <p className="kf-hero-provider-inline">
+            <Link href={providerPromo.href} className="kf-hero-provider-inline-link">
+              <PlusCircle className="h-4 w-4 shrink-0" aria-hidden />
+              {providerPromo.label}
+              <span className="kf-hero-provider-inline-badge">Free</span>
+            </Link>
+          </p>
+        ) : null}
       </section>
 
       {hasActiveFilters ? (
@@ -766,6 +786,15 @@ export function KfHomeClient({
               Search
             </button>
           </div>
+          {providerPromo ? (
+            <div className="kf-home-provider-cta">
+              <Link href={providerPromo.href} className="kf-btn kf-btn-outline kf-home-provider-promo-btn">
+                <PlusCircle className="h-5 w-5 shrink-0" aria-hidden />
+                {providerPromo.label}
+              </Link>
+              <p className="kf-home-provider-hint">Free listing on KasiFind — no monthly fees or commissions.</p>
+            </div>
+          ) : null}
         </form>
       </div>
 

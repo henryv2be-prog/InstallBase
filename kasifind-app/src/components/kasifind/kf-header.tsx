@@ -138,6 +138,16 @@ export function KfHeader({
           </Link>
         </nav>
 
+        {isHome && !(signedIn && hasListing) ? (
+          <Link
+            href={providerNav.href}
+            className={`kf-btn kf-btn-primary kf-header-mobile-list-cta ${mobileMenuBtnClass}`}
+          >
+            <PlusCircle className="h-4 w-4 shrink-0" aria-hidden />
+            <span>List free</span>
+          </Link>
+        ) : null}
+
         <button
           type="button"
           className={`kf-btn kf-btn-ghost ${mobileMenuBtnClass}`}

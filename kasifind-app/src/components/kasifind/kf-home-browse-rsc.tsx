@@ -7,6 +7,9 @@ import { BROWSE_LISTING_LIMIT } from "@/lib/kasifind/discovery-config";
 import { buildHomeBrowseItemListJsonLd } from "@/lib/kasifind/home-browse-json-ld";
 import { isKasiFindDbConfigured } from "@/lib/kasifind/prisma";
 import { searchProvidersBrowse } from "@/lib/kasifind/search";
+import { resolveProviderNavLink } from "@/lib/kasifind/provider-nav";
+import { getListingForUser } from "@/lib/kasifind/provider-listing";
+import { getKasiFindSessionUser } from "@/lib/kasifind/session";
 import { resolvePublicSiteOrigin } from "@/lib/kasifind/site-config";
 
 /**
@@ -32,10 +35,24 @@ export async function KfHomeBrowseRsc() {
       ? buildHomeBrowseItemListJsonLd(siteOrigin, initialBrowseResults)
       : null;
 
+  const sessionUser = dbConfigured ? await getKasiFindSessionUser().catch(() => null) : null;
+  const hasListing =
+    sessionUser && dbConfigured
+      ? Boolean(await getListingForUser(sessionUser.id).catch(() => null))
+      : false;
+  const providerPromo =
+    sessionUser && hasListing
+      ? null
+      : resolveProviderNavLink({ signedIn: Boolean(sessionUser), hasListing });
+
   return (
     <>
       {browseJsonLd ? <KfListingJsonLd data={browseJsonLd} /> : null}
-      <KfHomeClient dbConfigured={dbConfigured} initialBrowseResults={initialBrowseResults} />
+      <KfHomeClient
+        dbConfigured={dbConfigured}
+        initialBrowseResults={initialBrowseResults}
+        providerPromo={providerPromo}
+      />
       <KfHomeBrowseSeoIndex results={initialBrowseResults} />
     </>
   );
