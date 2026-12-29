@@ -786,15 +786,6 @@ export function KfHomeClient({
               Search
             </button>
           </div>
-          {providerPromo ? (
-            <div className="kf-home-provider-cta">
-              <Link href={providerPromo.href} className="kf-btn kf-btn-outline kf-home-provider-promo-btn">
-                <PlusCircle className="h-5 w-5 shrink-0" aria-hidden />
-                {providerPromo.label}
-              </Link>
-              <p className="kf-home-provider-hint">Free listing on KasiFind — no monthly fees or commissions.</p>
-            </div>
-          ) : null}
         </form>
       </div>
 
